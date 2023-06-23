@@ -1,9 +1,9 @@
 import { StyledEngineProvider, ThemeProvider } from '@mui/material/styles'
 import GlobalModal from './components/Modals'
 import { Provider } from 'react-redux'
-import Home from './pages/Home/Home'
 import { styled } from '@mui/system'
 import { Box } from '@mui/material'
+import AppRouter from './router'
 import store from './store'
 import theme from './theme'
 import React from 'react'
@@ -24,7 +24,7 @@ const App: React.FC = () => {
          <StyledEngineProvider injectFirst>
             <ThemeProvider theme={theme}>
                <AppContainer>
-                  <Home />
+                  <AppRouter />
                   <GlobalModal />
                </AppContainer>
             </ThemeProvider>

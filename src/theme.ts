@@ -1,6 +1,7 @@
-import { createTheme } from '@mui/material'
+import { createTheme, Theme } from '@mui/material'
+import { IPalette, ISize } from './models/ITheme'
 
-const size = {
+const size: ISize = {
    xs: '480px',
    sm: '768px',
    md: '1024px',
@@ -18,7 +19,7 @@ export const device = {
    xxl: `(max-width: ${size.xxl})`,
 }
 
-const palette = {
+const palette: IPalette = {
    mode: 'dark',
    transparent: 'transparent',
    black: { primary: '#000', secondary: '#202123' },
@@ -34,10 +35,8 @@ const palette = {
    border: '#4d4d4f',
 }
 
-const theme = createTheme({
-   // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-   // @ts-ignore
-   palette,
+const theme: Theme = createTheme({
+   palette: palette as any, // You'll have to use a type assertion here because MUI's Palette type doesn't align with our custom Palette
 })
 
 export default theme
