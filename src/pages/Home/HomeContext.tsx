@@ -1,13 +1,21 @@
 import { IGlobalState } from '../../models/storeModels'
+import React, { useState, ReactNode } from 'react'
 import { CombinedState } from '@reduxjs/toolkit'
 import { useSelector } from 'react-redux'
-import React, { useState } from 'react'
 
-const HomeContext = React.createContext({})
+interface HomeContextProps {
+   currentChat: string
+   setCurrentChat: React.Dispatch<React.SetStateAction<string>>
+   list: any // Replace 'any' with the appropriate type for your list
+}
 
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore
-function HomeProvider({ children }) {
+const HomeContext = React.createContext<HomeContextProps | undefined>(undefined)
+
+interface HomeProviderProps {
+   children: ReactNode
+}
+
+function HomeProvider({ children }: HomeProviderProps) {
    const [currentChat, setCurrentChat] = useState('')
    const list = useSelector(
       (state: CombinedState<IGlobalState>) => state.dialog.list
