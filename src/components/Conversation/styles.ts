@@ -1,10 +1,8 @@
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore
 import { ReactComponent as Send } from '@material-design-icons/svg/filled/send.svg'
 import { Box, Input } from '@mui/material'
 import { styled } from '@mui/system'
 
-export const DialogBoxContainer = styled(Box)`
+export const ConversationContainer = styled(Box)`
    background-color: ${({ theme }) => theme.palette.gray.primary};
    width: 100%;
    display: flex;

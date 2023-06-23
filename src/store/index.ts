@@ -10,7 +10,7 @@ import modalSlice from './slices/modalSlice'
 
 const reducers = combineReducers({
    modal: modalSlice,
-   dialog: dialogSlice,
+   conversation: dialogSlice,
 })
 
 const rootReducer = (

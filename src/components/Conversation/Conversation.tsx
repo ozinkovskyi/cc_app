@@ -1,8 +1,8 @@
-import { DialogBoxContainer, DialogInput, SendBtn } from './styles'
+import { ConversationContainer, DialogInput, SendBtn } from './styles'
 import React, { useState, ChangeEvent } from 'react'
 import Message from '../Message/Message'
 
-const DialogBox: React.FC = () => {
+const Conversation: React.FC = () => {
    const [messageText, setMessageText] = useState<string>('')
    const [messages, setMessages] = useState<string[]>([])
 
@@ -18,7 +18,7 @@ const DialogBox: React.FC = () => {
    }
 
    return (
-      <DialogBoxContainer>
+      <ConversationContainer>
          {messages.map((msg, i) => (
             <React.Fragment key={i}>
                <Message text={msg} />
@@ -30,8 +30,8 @@ const DialogBox: React.FC = () => {
             onChange={handleMessageChange}
          />
          <SendBtn onClick={handleMessageSubmit}>Send</SendBtn>
-      </DialogBoxContainer>
+      </ConversationContainer>
    )
 }
 
-export default DialogBox
+export default Conversation

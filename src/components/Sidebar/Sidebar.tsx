@@ -9,7 +9,7 @@ import React from 'react'
 
 const Sidebar: React.FC = () => {
    const list = useSelector(
-      (state: CombinedState<IGlobalState>) => state.dialog.list
+      (state: CombinedState<IGlobalState>) => state.conversation.list
    )
    const dispatch = useDispatch()
    const handleAddChat = () => {

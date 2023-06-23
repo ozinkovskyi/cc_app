@@ -4,7 +4,7 @@ import { useDispatch } from 'react-redux'
 import { styled } from '@mui/system'
 import React from 'react'
 
-const SignUpContainer = styled(Box)`
+const UnauthorizedContainer = styled(Box)`
    background-color: ${({ theme }) => theme.palette.gray.primary};
    box-sizing: border-box;
    display: flex;
@@ -23,7 +23,7 @@ const SignUpBtn = styled(Button)`
 
 const LoginBtn = styled(SignUpBtn)``
 
-const SignUp: React.FC = () => {
+const Unauthorized: React.FC = () => {
    const dispatch = useDispatch()
    const params = {
       email: 'vladislav.ozinkovskyi@gmail.com',
@@ -46,11 +46,11 @@ const SignUp: React.FC = () => {
    }
 
    return (
-      <SignUpContainer>
+      <UnauthorizedContainer>
          <LoginBtn onClick={handleClick}>login</LoginBtn>
          <SignUpBtn>sign up</SignUpBtn>
-      </SignUpContainer>
+      </UnauthorizedContainer>
    )
 }
 
-export default SignUp
+export default Unauthorized
