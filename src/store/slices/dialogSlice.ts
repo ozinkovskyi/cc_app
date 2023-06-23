@@ -1,15 +1,7 @@
+import { IDialogState } from '../../models/storeModels/IDialog'
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 
-export interface ListItem {
-   dialogName: string
-   messages: string[]
-}
-
-export interface DialogState {
-   list: ListItem[]
-}
-
-const initialState: DialogState = {
+const initialState: IDialogState = {
    list: [],
 }
 

@@ -1,9 +1,10 @@
 import { StyledEngineProvider, ThemeProvider } from '@mui/material/styles'
+import GlobalModal from './components/Modals'
 import { Provider } from 'react-redux'
 import Home from './pages/Home/Home'
 import { styled } from '@mui/system'
 import { Box } from '@mui/material'
-import index from './store'
+import store from './store'
 import theme from './theme'
 import React from 'react'
 import 'normalize.css'
@@ -19,11 +20,12 @@ const AppContainer = styled(Box)`
 
 const App: React.FC = () => {
    return (
-      <Provider store={index}>
+      <Provider store={store}>
          <StyledEngineProvider injectFirst>
             <ThemeProvider theme={theme}>
                <AppContainer>
                   <Home />
+                  <GlobalModal />
                </AppContainer>
             </ThemeProvider>
          </StyledEngineProvider>

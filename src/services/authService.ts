@@ -1,23 +1,31 @@
-import { AuthResponse } from '../models/response/authResponse'
-import { AxiosResponse } from 'axios'
-import api from '../http'
+const ACCESS_TOKEN = ''
+const REFRESH_TOKEN = ''
+const ID_TOKEN = 'dapple-id-token'
 
-export default class AuthService {
-   static async registration(
-      email: string,
-      password: string
-   ): Promise<AxiosResponse<AuthResponse>> {
-      return api.post<AuthResponse>('/registration', { email, password })
-   }
+export const logout = () => {
+   localStorage.removeItem(ACCESS_TOKEN)
+   localStorage.removeItem(REFRESH_TOKEN)
+}
 
-   static async login(
-      email: string,
-      password: string
-   ): Promise<AxiosResponse<AuthResponse>> {
-      return api.post<AuthResponse>('/login', { email, password })
-   }
+export const isAuthenticated = () => getAccessToken() !== null
 
-   static async logout(): Promise<void> {
-      return api.post('/logout')
-   }
+export const setAccessToken = (token: string) =>
+   localStorage.setItem(ACCESS_TOKEN, token)
+
+export const setIdToken = (token: string) =>
+   localStorage.setItem(ID_TOKEN, token)
+
+export const getIdToken = () => localStorage.getItem(ID_TOKEN)
+
+export const getAccessToken = () => localStorage.getItem(ACCESS_TOKEN)
+
+export const setRefreshToken = (token: string) =>
+   localStorage.setItem(REFRESH_TOKEN, token)
+
+export const getRefreshToken = () => localStorage.getItem(REFRESH_TOKEN)
+
+export const clearTokens = () => {
+   localStorage.removeItem(ACCESS_TOKEN)
+   localStorage.removeItem(REFRESH_TOKEN)
+   localStorage.removeItem(ID_TOKEN)
 }

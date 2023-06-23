@@ -1,5 +1,5 @@
+import { IGlobalState } from '../../models/storeModels'
 import { CombinedState } from '@reduxjs/toolkit'
-import { IGlobalState } from '../../store'
 import { useSelector } from 'react-redux'
 import React, { useState } from 'react'
 

@@ -1,8 +1,9 @@
-import { ListItem, setNewChat } from '../../store/slices/dialogSlice'
+import { IListItem } from '../../models/storeModels/IDialog'
+import { setNewChat } from '../../store/slices/dialogSlice'
+import { IGlobalState } from '../../models/storeModels'
 import { useDispatch, useSelector } from 'react-redux'
 import { AddBtn, SidebarContainer } from './styles'
 import { CombinedState } from '@reduxjs/toolkit'
-import { IGlobalState } from '../../store'
 import { Button } from '@mui/material'
 import React from 'react'
 
@@ -21,7 +22,7 @@ const Sidebar: React.FC = () => {
    return (
       <SidebarContainer>
          <AddBtn onClick={handleAddChat}>add new chat</AddBtn>
-         {list.map((item: ListItem, i: number) => (
+         {list.map((item: IListItem, i: number) => (
             <React.Fragment key={i}>
                <Button>{item.dialogName}</Button>
             </React.Fragment>
