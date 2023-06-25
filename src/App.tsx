@@ -20,16 +20,18 @@ const AppContainer = styled(Box)`
 
 const App: React.FC = () => {
    return (
-      <Provider store={store}>
-         <StyledEngineProvider injectFirst>
-            <ThemeProvider theme={theme}>
-               <AppContainer>
-                  <AppRouter />
-                  <GlobalModal />
-               </AppContainer>
-            </ThemeProvider>
-         </StyledEngineProvider>
-      </Provider>
+      <React.StrictMode>
+         <Provider store={store}>
+            <StyledEngineProvider injectFirst>
+               <ThemeProvider theme={theme}>
+                  <AppContainer>
+                     <AppRouter />
+                     <GlobalModal />
+                  </AppContainer>
+               </ThemeProvider>
+            </StyledEngineProvider>
+         </Provider>
+      </React.StrictMode>
    )
 }
 

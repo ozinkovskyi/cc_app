@@ -4,20 +4,19 @@ import {
    combineReducers,
    configureStore,
 } from '@reduxjs/toolkit'
-import dialogSlice from './slices/conversationSlice'
+import conversationSlice from './slices/conversationSlice'
 import { IGlobalState } from '../models/storeModels'
 import modalSlice from './slices/modalSlice'
-
 const reducers = combineReducers({
    modal: modalSlice,
-   conversation: dialogSlice,
+   conversation: conversationSlice,
 })
 
 const rootReducer = (
    state: CombinedState<IGlobalState> | undefined,
    action: AnyAction
 ): CombinedState<IGlobalState> => {
-   if (action.type === 'users/logout') {
+   if (action.type === 'user/logout') {
       state = undefined
    }
    return reducers(state, action)
@@ -27,4 +26,7 @@ const store = configureStore({
    reducer: rootReducer,
    devTools: true,
 })
+
+export type AppDispatch = typeof store.dispatch
+export type RootState = ReturnType<typeof store.getState>
 export default store

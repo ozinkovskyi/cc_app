@@ -1,4 +1,4 @@
-export interface IListItem {
+export interface IConversation {
    id: number
    user_id: number
 
@@ -7,6 +7,30 @@ export interface IListItem {
    updatedAt: string
 }
 
+export const [IDLE, LOADING, SUCCEEDED, FAILED] = [
+   'idle',
+   'loading',
+   'succeeded',
+   'failed',
+] as const
+
+export type LoadingStatus =
+   | typeof IDLE
+   | typeof LOADING
+   | typeof SUCCEEDED
+   | typeof FAILED
+
+export interface ConversationLoadingStatus {
+   fetchStatus: LoadingStatus
+   addStatus: LoadingStatus
+   deleteStatus: LoadingStatus
+   error: string | null
+}
+
 export interface IConversationState {
-   list: IListItem[]
+   list: IConversation[]
+   fetchStatus: LoadingStatus
+   addStatus: LoadingStatus
+   deleteStatus: LoadingStatus
+   error: string | null
 }

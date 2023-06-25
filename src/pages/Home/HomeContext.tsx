@@ -1,4 +1,4 @@
-import { IListItem } from '../../models/storeModels/IConveration'
+import { IConversation } from '../../models/storeModels/IConveration'
 import { IGlobalState } from '../../models/storeModels'
 import React, { ReactNode, useState } from 'react'
 import { CombinedState } from '@reduxjs/toolkit'
@@ -7,7 +7,7 @@ import { useSelector } from 'react-redux'
 interface HomeContextProps {
    currentChat: string
    setCurrentChat: React.Dispatch<React.SetStateAction<string>>
-   list: IListItem[]
+   list: IConversation[]
 }
 
 const HomeContext = React.createContext<HomeContextProps | null>(null)

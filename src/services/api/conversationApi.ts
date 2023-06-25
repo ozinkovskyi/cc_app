@@ -1,10 +1,7 @@
 import api from '../apiService'
 
-export const createConversation = async (
-   userId: number,
-   interlocutor: string
-) => {
-   return api.post('/conversation', { user_id: userId, interlocutor })
+export const createConversation = async (interlocutor: string) => {
+   return api.post('/conversation', { interlocutor })
 }
 
 export const getAllConversations = async () => {

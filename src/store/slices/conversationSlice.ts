@@ -1,30 +1,17 @@
 import {
+   ConversationLoadingStatus,
+   FAILED,
+   IConversationState,
+   IDLE,
+   LOADING,
+   SUCCEEDED,
+} from '../../models/storeModels/IConveration'
+import {
    createConversation,
    deleteConversation,
    getAllConversations,
 } from '../../services/api/conversationApi'
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
-import { IConversationState } from '../../models/storeModels/IConveration'
-
-const [IDLE, LOADING, SUCCEEDED, FAILED] = [
-   'idle',
-   'loading',
-   'succeeded',
-   'failed',
-] as const
-
-type LoadingStatus =
-   | typeof IDLE
-   | typeof LOADING
-   | typeof SUCCEEDED
-   | typeof FAILED
-
-interface ConversationLoadingStatus {
-   fetchStatus: LoadingStatus
-   addStatus: LoadingStatus
-   deleteStatus: LoadingStatus
-   error: string | null
-}
 
 const initialState: IConversationState & ConversationLoadingStatus = {
    list: [],
@@ -44,15 +31,16 @@ export const fetchConversations = createAsyncThunk(
 
 export const addConversation = createAsyncThunk(
    'conversation/addConversation',
-   async ({
-      userId,
-      interlocutor,
-   }: {
-      userId: number
-      interlocutor: string
-   }) => {
-      const response = await createConversation(userId, interlocutor)
-      return response.data
+   async (interlocutor: string, { rejectWithValue }) => {
+      try {
+         const response = await createConversation(interlocutor)
+         return response.data
+      } catch (e) {
+         if (e instanceof Error) {
+            return rejectWithValue(e.message)
+         }
+         return rejectWithValue('An unknown error occurred')
+      }
    }
 )
 

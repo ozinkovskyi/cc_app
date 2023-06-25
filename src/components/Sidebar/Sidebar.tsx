@@ -1,34 +1,52 @@
-import { IListItem } from '../../models/storeModels/IConveration'
-import { setNewChat } from '../../store/slices/conversationSlice'
+import {
+   addConversation,
+   fetchConversations,
+} from '../../store/slices/conversationSlice'
+import React, { ChangeEvent, FormEvent, useEffect, useState } from 'react'
+import { IConversation } from '../../models/storeModels/IConveration'
+import { useAppDispatch, useAppSelector } from '../../hooks'
 import { IGlobalState } from '../../models/storeModels'
-import { useDispatch, useSelector } from 'react-redux'
 import { AddBtn, SidebarContainer } from './styles'
+import { Button, TextField } from '@mui/material'
 import { CombinedState } from '@reduxjs/toolkit'
-import { Button } from '@mui/material'
-import React from 'react'
 
-const Sidebar: React.FC = () => {
-   const list = useSelector(
+const Sidebar: React.FC = React.memo(() => {
+   const [interlocutor, setInterlocutor] = useState<string>('')
+   const list = useAppSelector(
       (state: CombinedState<IGlobalState>) => state.conversation.list
    )
-   const dispatch = useDispatch()
-   const handleAddChat = () => {
-      const chatName = prompt('Enter the name of the new chat-mates:')
-      if (chatName) {
-         dispatch(setNewChat(chatName))
+   const dispatch = useAppDispatch()
+
+   useEffect(() => {
+      dispatch(fetchConversations())
+   }, [dispatch])
+   const handleSubmit = (e: FormEvent) => {
+      e.preventDefault()
+      if (interlocutor) {
+         dispatch(addConversation(interlocutor)).then(() => setInterlocutor(''))
       }
+   }
+
+   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+      setInterlocutor(e.target.value)
    }
 
    return (
       <SidebarContainer>
-         <AddBtn onClick={handleAddChat}>add new chat</AddBtn>
-         {list.map((item: IListItem, i: number) => (
+         <TextField
+            label="Interlocutor"
+            variant="outlined"
+            value={interlocutor}
+            onChange={handleChange}
+         />
+         <AddBtn onClick={handleSubmit}>add new chat</AddBtn>
+         {list.map((item: IConversation, i: number) => (
             <React.Fragment key={i}>
                <Button>{item.interlocutor}</Button>
             </React.Fragment>
          ))}
       </SidebarContainer>
    )
-}
+})
 
 export default Sidebar
