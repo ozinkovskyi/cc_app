@@ -9,9 +9,9 @@ const Home: React.FC = () => {
    return (
       <HomeContainer>
          <HomeProvider>
-            {/*<Sidebar />*/}
-            {/*<Conversation />*/}
-            <Unauthorized />
+            <Sidebar />
+            <Conversation />
+            {/*<Unauthorized />*/}
          </HomeProvider>
       </HomeContainer>
    )

@@ -1,4 +1,5 @@
-const ACCESS_TOKEN = ''
+const ACCESS_TOKEN =
+   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InZsYWRpc2xhdi5vemlua292c2t5aUBnbWFpbC5jb20iLCJpZCI6MTksImlzQWN0aXZhdGVkIjpmYWxzZSwiaWF0IjoxNjg3Njg4MzYwLCJleHAiOjE2ODc2OTAxNjB9.rfO8EGkJLRMMF644dp0DQVC78iYhsBAs9i9I2MWA7Ls'
 const REFRESH_TOKEN = ''
 const ID_TOKEN = 'dapple-id-token'
 

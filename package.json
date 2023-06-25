@@ -31,7 +31,7 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "clean": "npm cache clean --force",
+    "clean": "rm -rf node_modules && rm package-lock.json && npm cache clean --force && && npm install",
     "lint": "eslint src",
     "lint:fix": "eslint --fix src",
     "format": "prettier --write \"src/**/*.+(js|jsx|ts|tsx|json|yml|yaml|css|less|scss|md)\"",

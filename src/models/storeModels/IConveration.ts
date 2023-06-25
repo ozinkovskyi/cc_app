@@ -1,6 +1,10 @@
 export interface IListItem {
-   dialogName: string
-   messages: string[]
+   id: number
+   user_id: number
+
+   interlocutor: string
+   createdAt: string
+   updatedAt: string
 }
 
 export interface IConversationState {

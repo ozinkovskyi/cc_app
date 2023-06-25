@@ -24,7 +24,7 @@ const Sidebar: React.FC = () => {
          <AddBtn onClick={handleAddChat}>add new chat</AddBtn>
          {list.map((item: IListItem, i: number) => (
             <React.Fragment key={i}>
-               <Button>{item.dialogName}</Button>
+               <Button>{item.interlocutor}</Button>
             </React.Fragment>
          ))}
       </SidebarContainer>
