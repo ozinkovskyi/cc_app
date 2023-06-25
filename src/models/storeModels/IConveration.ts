@@ -3,6 +3,6 @@ export interface IListItem {
    messages: string[]
 }
 
-export interface IDialogState {
+export interface IConversationState {
    list: IListItem[]
 }

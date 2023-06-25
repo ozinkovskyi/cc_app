@@ -1,5 +1,5 @@
-import { IListItem } from '../../models/storeModels/IDialog'
-import { setNewChat } from '../../store/slices/dialogSlice'
+import { IListItem } from '../../models/storeModels/IConveration'
+import { setNewChat } from '../../store/slices/conversationSlice'
 import { IGlobalState } from '../../models/storeModels'
 import { useDispatch, useSelector } from 'react-redux'
 import { AddBtn, SidebarContainer } from './styles'

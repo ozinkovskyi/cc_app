@@ -1,4 +1,4 @@
-import { IListItem } from '../../models/storeModels/IDialog'
+import { IListItem } from '../../models/storeModels/IConveration'
 import { IGlobalState } from '../../models/storeModels'
 import React, { ReactNode, useState } from 'react'
 import { CombinedState } from '@reduxjs/toolkit'
@@ -10,7 +10,7 @@ interface HomeContextProps {
    list: IListItem[]
 }
 
-const HomeContext = React.createContext<HomeContextProps | undefined>(undefined)
+const HomeContext = React.createContext<HomeContextProps | null>(null)
 
 interface HomeProviderProps {
    children: ReactNode

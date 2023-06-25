@@ -4,8 +4,8 @@ import {
    combineReducers,
    configureStore,
 } from '@reduxjs/toolkit'
+import dialogSlice from './slices/conversationSlice'
 import { IGlobalState } from '../models/storeModels'
-import dialogSlice from './slices/dialogSlice'
 import modalSlice from './slices/modalSlice'
 
 const reducers = combineReducers({

@@ -1,7 +1,7 @@
-import { IDialogState } from './IDialog'
+import { IConversationState } from './IConveration'
 import { IModalState } from './IModal'
 
 export interface IGlobalState {
-   conversation: IDialogState
+   conversation: IConversationState
    modal: IModalState
 }
