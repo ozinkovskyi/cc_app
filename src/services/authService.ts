@@ -1,6 +1,5 @@
-const ACCESS_TOKEN =
-   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InZsYWRpc2xhdi5vemlua292c2t5aUBnbWFpbC5jb20iLCJpZCI6MTksImlzQWN0aXZhdGVkIjpmYWxzZSwiaWF0IjoxNjg3Njg4MzYwLCJleHAiOjE2ODc2OTAxNjB9.rfO8EGkJLRMMF644dp0DQVC78iYhsBAs9i9I2MWA7Ls'
-const REFRESH_TOKEN = ''
+const ACCESS_TOKEN = 'token'
+const REFRESH_TOKEN = 'refresh-token'
 const ID_TOKEN = 'dapple-id-token'
 
 export const logout = () => {
@@ -15,8 +14,6 @@ export const setAccessToken = (token: string) =>
 
 export const setIdToken = (token: string) =>
    localStorage.setItem(ID_TOKEN, token)
-
-export const getIdToken = () => localStorage.getItem(ID_TOKEN)
 
 export const getAccessToken = () => localStorage.getItem(ACCESS_TOKEN)
 
