@@ -44,7 +44,7 @@ const Conversation: React.FC = () => {
       <ConversationContainer>
          {list.map((msg, i) => (
             <React.Fragment key={i}>
-               <Message text={msg.text} />
+               <Message content={msg.text} id={msg.id} />
             </React.Fragment>
          ))}
          <DialogInput

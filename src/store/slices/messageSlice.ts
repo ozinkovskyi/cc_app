@@ -1,4 +1,9 @@
 import {
+   IAddMessageParams,
+   IRemoveMessageParams,
+   IRemoveMessageResponse,
+} from '../../models/response/messageResponse'
+import {
    createMessage,
    deleteMessage,
    getAllMessages,
@@ -27,13 +32,7 @@ export const fetchMessages = createAsyncThunk(
 
 export const addMessage = createAsyncThunk(
    'messages/addMessage',
-   async ({
-      conversationId,
-      text,
-   }: {
-      conversationId: number
-      text: string
-   }) => {
+   async ({ conversationId, text }: IAddMessageParams) => {
       try {
          const response = await createMessage(conversationId, text)
          return response.data as IMessage
@@ -44,12 +43,12 @@ export const addMessage = createAsyncThunk(
 )
 
 export const removeMessage = createAsyncThunk<
-   { conversationId: number; message: string },
-   { conversationId: number; messageId: number }
+   IRemoveMessageParams,
+   IRemoveMessageResponse
 >('messages/removeMessage', async ({ conversationId, messageId }) => {
    try {
       await deleteMessage(conversationId, messageId)
-      return { conversationId, message: 'Message removed successfully' }
+      return { messageId, message: 'Message removed successfully' }
    } catch (error) {
       throw new Error('Failed to remove message')
    }
@@ -109,21 +108,15 @@ const messageSlice = createSlice({
          })
          .addCase(
             removeMessage.fulfilled,
-            (
-               state,
-               action: PayloadAction<{
-                  conversationId: number
-                  message: string
-               }>
-            ) => {
+            (state, action: PayloadAction<IRemoveMessageParams>) => {
                state.loading = false
                state.error = null
                state.messages = state.messages.filter(
-                  (message) =>
-                     message.conversation_id !== action.payload.conversationId
+                  (message) => message.id !== action.payload.messageId
                )
             }
          )
+
          .addCase(
             removeMessage.rejected,
             (state, action: PayloadAction<any>) => {

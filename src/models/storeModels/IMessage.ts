@@ -12,7 +12,3 @@ export interface IMessageState {
    loading: boolean
    error: string | null
 }
-
-export interface IGetMessagesParams {
-   conversation_id: number
-}
