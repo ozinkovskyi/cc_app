@@ -6,10 +6,12 @@ import {
 } from '@reduxjs/toolkit'
 import conversationSlice from './slices/conversationSlice'
 import { IGlobalState } from '../models/storeModels'
+import messageSlice from './slices/messageSlice'
 import modalSlice from './slices/modalSlice'
 const reducers = combineReducers({
    modal: modalSlice,
    conversation: conversationSlice,
+   message: messageSlice,
 })
 
 const rootReducer = (

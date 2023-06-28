@@ -1,8 +1,15 @@
 import {
    addConversation,
    fetchConversations,
+   selectConversation,
 } from '../../store/slices/conversationSlice'
-import React, { ChangeEvent, FormEvent, useEffect, useState } from 'react'
+import React, {
+   ChangeEvent,
+   FormEvent,
+   useCallback,
+   useEffect,
+   useState,
+} from 'react'
 import { IConversation } from '../../models/storeModels/IConveration'
 import { useAppDispatch, useAppSelector } from '../../hooks'
 import { IGlobalState } from '../../models/storeModels'
@@ -31,6 +38,13 @@ const Sidebar: React.FC = React.memo(() => {
       setInterlocutor(e.target.value)
    }
 
+   const handleConversationSelect = useCallback(
+      (conversationId: number) => {
+         dispatch(selectConversation(conversationId))
+      },
+      [dispatch]
+   )
+
    return (
       <SidebarContainer>
          <TextField
@@ -42,7 +56,9 @@ const Sidebar: React.FC = React.memo(() => {
          <AddBtn onClick={handleSubmit}>add new chat</AddBtn>
          {list.map((item: IConversation, i: number) => (
             <React.Fragment key={i}>
-               <Button>{item.interlocutor}</Button>
+               <Button onClick={() => handleConversationSelect(item.id)}>
+                  {item.interlocutor}
+               </Button>
             </React.Fragment>
          ))}
       </SidebarContainer>

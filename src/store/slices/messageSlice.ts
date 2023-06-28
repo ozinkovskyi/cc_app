@@ -1,0 +1,140 @@
+import {
+   createMessage,
+   deleteMessage,
+   getAllMessages,
+} from '../../services/api/messageApi'
+import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
+import { IMessage, IMessageState } from '../../models/storeModels/IMessage'
+import { IGlobalState } from '../../models/storeModels'
+
+const initialState: IMessageState = {
+   messages: [],
+   loading: false,
+   error: null,
+}
+
+export const fetchMessages = createAsyncThunk(
+   'messages/fetchMessages',
+   async (conversationId: number, { rejectWithValue }) => {
+      try {
+         const response = await getAllMessages(conversationId)
+         return response.data as IMessage[]
+      } catch (error) {
+         return rejectWithValue('Failed to fetch messages')
+      }
+   }
+)
+
+export const addMessage = createAsyncThunk(
+   'messages/addMessage',
+   async ({
+      conversationId,
+      text,
+   }: {
+      conversationId: number
+      text: string
+   }) => {
+      try {
+         const response = await createMessage(conversationId, text)
+         return response.data as IMessage
+      } catch (error) {
+         throw new Error('Failed to add message')
+      }
+   }
+)
+
+export const removeMessage = createAsyncThunk<
+   { conversationId: number; message: string },
+   { conversationId: number; messageId: number }
+>('messages/removeMessage', async ({ conversationId, messageId }) => {
+   try {
+      await deleteMessage(conversationId, messageId)
+      return { conversationId, message: 'Message removed successfully' }
+   } catch (error) {
+      throw new Error('Failed to remove message')
+   }
+})
+
+const messageSlice = createSlice({
+   name: 'messages',
+   initialState,
+   reducers: {
+      setMessages: (state, action: PayloadAction<IMessage[]>) => {
+         state.messages = action.payload
+      },
+      setLoading: (state, action: PayloadAction<boolean>) => {
+         state.loading = action.payload
+      },
+   },
+   extraReducers: (builder) => {
+      builder
+         .addCase(fetchMessages.pending, (state) => {
+            state.loading = true
+            state.error = null
+         })
+         .addCase(
+            fetchMessages.fulfilled,
+            (state, action: PayloadAction<IMessage[]>) => {
+               state.loading = false
+               state.error = null
+               state.messages = action.payload
+            }
+         )
+         .addCase(
+            fetchMessages.rejected,
+            (state, action: PayloadAction<any>) => {
+               state.loading = false
+               state.error = action.payload
+            }
+         )
+         .addCase(addMessage.pending, (state) => {
+            state.loading = true
+            state.error = null
+         })
+         .addCase(
+            addMessage.fulfilled,
+            (state, action: PayloadAction<IMessage>) => {
+               state.loading = false
+               state.error = null
+               state.messages.push(action.payload)
+            }
+         )
+         .addCase(addMessage.rejected, (state, action: PayloadAction<any>) => {
+            state.loading = false
+            state.error = action.payload
+         })
+         .addCase(removeMessage.pending, (state) => {
+            state.loading = true
+            state.error = null
+         })
+         .addCase(
+            removeMessage.fulfilled,
+            (
+               state,
+               action: PayloadAction<{
+                  conversationId: number
+                  message: string
+               }>
+            ) => {
+               state.loading = false
+               state.error = null
+               state.messages = state.messages.filter(
+                  (message) =>
+                     message.conversation_id !== action.payload.conversationId
+               )
+            }
+         )
+         .addCase(
+            removeMessage.rejected,
+            (state, action: PayloadAction<any>) => {
+               state.loading = false
+               state.error = action.payload
+            }
+         )
+   },
+})
+
+export const { setMessages, setLoading } = messageSlice.actions
+export const selectMessages = (state: IGlobalState) => state.message.messages
+export const selectLoading = (state: IGlobalState) => state.message.loading
+export default messageSlice.reducer

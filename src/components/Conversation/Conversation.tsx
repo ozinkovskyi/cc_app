@@ -1,32 +1,55 @@
+import {
+   addMessage,
+   fetchMessages,
+   selectLoading,
+   selectMessages,
+} from '../../store/slices/messageSlice'
+import { selectedConversationId } from '../../store/slices/conversationSlice'
 import { ConversationContainer, DialogInput, SendBtn } from './styles'
-import React, { useState, ChangeEvent } from 'react'
+import React, { ChangeEvent, useEffect, useState } from 'react'
+import { IGlobalState } from '../../models/storeModels'
+import { useAppDispatch } from '../../hooks'
+import { useSelector } from 'react-redux'
 import Message from '../Message/Message'
 
 const Conversation: React.FC = () => {
-   const [messageText, setMessageText] = useState<string>('')
-   const [messages, setMessages] = useState<string[]>([])
+   const list = useSelector((state: IGlobalState) => selectMessages(state))
+   const loading = useSelector((state: IGlobalState) => selectLoading(state))
+   const conversationId = useSelector((state: IGlobalState) =>
+      selectedConversationId(state)
+   )
+
+   const dispatch = useAppDispatch()
+
+   useEffect(() => {
+      if (conversationId) {
+         dispatch(fetchMessages(conversationId))
+      }
+   }, [dispatch, conversationId])
+
+   const [messageContent, setMessageContent] = useState<string>('')
 
    const handleMessageSubmit = () => {
-      if (messageText) {
-         setMessages((prev) => [...prev, messageText])
-         setMessageText('')
+      if (messageContent && conversationId) {
+         dispatch(addMessage({ conversationId, text: messageContent }))
+         setMessageContent('')
       }
    }
 
    const handleMessageChange = (event: ChangeEvent<HTMLInputElement>) => {
-      setMessageText(event.target.value)
+      setMessageContent(event.target.value)
    }
 
    return (
       <ConversationContainer>
-         {messages.map((msg, i) => (
+         {list.map((msg, i) => (
             <React.Fragment key={i}>
-               <Message text={msg} />
+               <Message text={msg.text} />
             </React.Fragment>
          ))}
          <DialogInput
             placeholder="Send a message…"
-            value={messageText}
+            value={messageContent}
             onChange={handleMessageChange}
          />
          <SendBtn onClick={handleMessageSubmit}>Send</SendBtn>

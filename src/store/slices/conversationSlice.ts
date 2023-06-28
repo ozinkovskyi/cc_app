@@ -1,7 +1,7 @@
 import {
    ConversationLoadingStatus,
-   FAILED,
    IConversationState,
+   FAILED,
    IDLE,
    LOADING,
    SUCCEEDED,
@@ -12,6 +12,7 @@ import {
    getAllConversations,
 } from '../../services/api/conversationApi'
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
+import { IGlobalState } from '../../models/storeModels'
 
 const initialState: IConversationState & ConversationLoadingStatus = {
    list: [],
@@ -19,6 +20,7 @@ const initialState: IConversationState & ConversationLoadingStatus = {
    addStatus: IDLE,
    deleteStatus: IDLE,
    error: null,
+   selectedConversationId: null,
 }
 
 export const fetchConversations = createAsyncThunk(
@@ -55,7 +57,11 @@ export const removeConversation = createAsyncThunk(
 const conversationSlice = createSlice({
    name: 'conversation',
    initialState,
-   reducers: {},
+   reducers: {
+      selectConversation: (state, action: PayloadAction<number | null>) => {
+         state.selectedConversationId = action.payload
+      },
+   },
    extraReducers: (builder) => {
       builder
          .addCase(fetchConversations.pending, (state) => {
@@ -117,5 +123,7 @@ const conversationSlice = createSlice({
          )
    },
 })
-
+export const { selectConversation } = conversationSlice.actions
+export const selectedConversationId = (state: IGlobalState) =>
+   state.conversation.selectedConversationId
 export default conversationSlice.reducer
