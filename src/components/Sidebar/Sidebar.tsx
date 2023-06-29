@@ -16,6 +16,7 @@ import { IGlobalState } from '../../models/storeModels'
 import { AddBtn, SidebarContainer } from './styles'
 import { Button, TextField } from '@mui/material'
 import { CombinedState } from '@reduxjs/toolkit'
+import LogoutBtn from './LogoutBtn'
 
 const Sidebar: React.FC = React.memo(() => {
    const [interlocutor, setInterlocutor] = useState<string>('')
@@ -61,6 +62,7 @@ const Sidebar: React.FC = React.memo(() => {
                </Button>
             </React.Fragment>
          ))}
+         <LogoutBtn />
       </SidebarContainer>
    )
 })

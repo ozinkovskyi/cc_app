@@ -1,4 +1,10 @@
-import { login, logout, registration } from '../../services/api/userApi'
+import {
+   checkAuth,
+   login,
+   logout,
+   registration,
+} from '../../services/api/userApi'
+import { clearTokens, setAccessToken } from '../../services/authService'
 import { AuthResponse } from '../../models/response/authResponse'
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { IUserState } from '../../models/storeModels/IUser'
@@ -18,9 +24,10 @@ export const registerUser = createAsyncThunk<
 >('user/register', async (payload, { rejectWithValue }) => {
    try {
       const response = await registration(payload.email, payload.password)
+      setAccessToken(response.data.accessToken)
       return response.data
    } catch (error: any) {
-      return rejectWithValue(error.response?.data ?? 'Failed to register')
+      return rejectWithValue(error.response?.data)
    }
 })
 
@@ -31,7 +38,7 @@ export const loginUser = createAsyncThunk<
 >('user/login', async (payload, { rejectWithValue }) => {
    try {
       const response = await login(payload.email, payload.password)
-      localStorage.setItem('token', response.data.accessToken)
+      setAccessToken(response.data.accessToken)
       return response.data
    } catch (error: any) {
       return rejectWithValue(error.response?.data)
@@ -39,9 +46,22 @@ export const loginUser = createAsyncThunk<
 })
 
 export const logoutUser = createAsyncThunk('user/logout', async () => {
-   localStorage.removeItem('token')
+   clearTokens()
    await logout()
 })
+
+export const checkAuthUser = createAsyncThunk(
+   'user/checkAuth',
+   async (_, { rejectWithValue }) => {
+      try {
+         const response = await checkAuth()
+         setAccessToken(response.data.accessToken)
+         return response.data
+      } catch (error: any) {
+         return rejectWithValue(error.response?.data)
+      }
+   }
+)
 
 const userSlice = createSlice({
    name: 'user',
@@ -49,6 +69,22 @@ const userSlice = createSlice({
    reducers: {},
    extraReducers: (builder) => {
       builder
+         .addCase(checkAuthUser.pending, (state) => {
+            state.loading = true
+            state.error = null
+         })
+         .addCase(checkAuthUser.fulfilled, (state, action) => {
+            state.isAuth = true
+            state.user = action.payload.user
+            state.loading = false
+            state.error = null
+         })
+         .addCase(checkAuthUser.rejected, (state, action) => {
+            state.isAuth = false
+            state.user = null
+            state.loading = false
+            // state.error = action.payload
+         })
          .addCase(registerUser.pending, (state) => {
             state.loading = true
             state.error = null
@@ -90,7 +126,7 @@ const userSlice = createSlice({
    },
 })
 
-export const selectIsAuthenticated = (state: IGlobalState) => state.user.isAuth
+export const selectIsAuth = (state: IGlobalState) => state.user.isAuth
 export const selectUser = (state: IGlobalState) => state.user.user
 export const selectLoading = (state: IGlobalState) => state.user.loading
 export const selectError = (state: IGlobalState) => state.user.error

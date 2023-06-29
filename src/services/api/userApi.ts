@@ -1,13 +1,18 @@
 import { AuthResponse } from '../../models/response/authResponse'
-import { AxiosResponse } from 'axios'
+import axios, { AxiosResponse } from 'axios'
 import api from '../apiService'
+
+const API_URL = process.env.REACT_APP_API_URL
 
 export const registration = async (
    email: string,
    password: string
 ): Promise<AxiosResponse<AuthResponse>> => {
    try {
-      return await api.post<AuthResponse>('/registration', { email, password })
+      return await api.post<AuthResponse>('/user/registration', {
+         email,
+         password,
+      })
    } catch (e) {
       console.error(e)
       return Promise.reject(e)
@@ -31,9 +36,20 @@ export const login = async (
 
 export const logout = async (): Promise<void> => {
    try {
-      return await api.post('/logout')
+      return await api.post('/user/logout')
    } catch (e) {
       console.error(e)
       throw e
+   }
+}
+
+export const checkAuth = async (): Promise<AxiosResponse<AuthResponse>> => {
+   try {
+      return await axios.get<AuthResponse>(`${API_URL}/user/refresh`, {
+         withCredentials: true,
+      })
+   } catch (e) {
+      console.error(e)
+      return Promise.reject(e)
    }
 }

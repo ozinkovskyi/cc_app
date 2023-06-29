@@ -1,6 +1,6 @@
-import { openModal } from '../../store/slices/modalSlice'
+import { ROUTES } from '../../models/router/IRoute'
+import { useNavigate } from 'react-router-dom'
 import { Box, Button } from '@mui/material'
-import { useDispatch } from 'react-redux'
 import { styled } from '@mui/system'
 import React from 'react'
 
@@ -24,31 +24,20 @@ const SignUpBtn = styled(Button)`
 const LoginBtn = styled(SignUpBtn)``
 
 const Unauthorized: React.FC = () => {
-   const dispatch = useDispatch()
-   const params = {
-      email: 'vladislav.ozinkovskyi@gmail.com',
-      password: 'a312a312',
+   const navigate = useNavigate()
+
+   const handleLoginClick = () => {
+      navigate(ROUTES.LOGIN)
    }
 
-   const handleClick = () => {
-      // login(params.email, params.password)
-
-      dispatch(
-         openModal({
-            type: 'LOGIN',
-            open: true,
-            modalBody: {
-               children: 'HELLO',
-               title: 'LOGIN FORM',
-            },
-         })
-      )
+   const handleSignUpClick = () => {
+      navigate(ROUTES.SIGNUP)
    }
 
    return (
       <UnauthorizedContainer>
-         <LoginBtn onClick={handleClick}>login</LoginBtn>
-         <SignUpBtn>sign up</SignUpBtn>
+         <LoginBtn onClick={handleLoginClick}>login</LoginBtn>
+         <SignUpBtn onClick={handleSignUpClick}>sign up</SignUpBtn>
       </UnauthorizedContainer>
    )
 }
