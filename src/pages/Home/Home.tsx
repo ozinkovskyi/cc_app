@@ -4,18 +4,11 @@ import { checkAuthUser } from '../../store/slices/userSlice'
 import { isAuthenticated } from '../../services/authService'
 import Sidebar from '../../components/Sidebar/Sidebar'
 import { HomeProvider } from './HomeContext'
-import { useAppDispatch } from '../../hooks'
 import { HomeContainer } from './styles'
-import React, { useEffect } from 'react'
+import React from 'react'
 
 const Home: React.FC = React.memo(() => {
    const isAuth = isAuthenticated()
-   const dispatch = useAppDispatch()
-   useEffect(() => {
-      if (isAuth) {
-         dispatch(checkAuthUser())
-      }
-   }, [])
 
    if (!isAuth) {
       return <Unauthorized />
