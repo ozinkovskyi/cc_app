@@ -1,4 +1,4 @@
-import { IUser } from '../models/IUser'
+import { IUser } from '../models/storeModels/IUser'
 import { AxiosResponse } from 'axios'
 import api from './apiService'
 

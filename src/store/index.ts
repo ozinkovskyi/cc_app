@@ -8,10 +8,13 @@ import conversationSlice from './slices/conversationSlice'
 import { IGlobalState } from '../models/storeModels'
 import messageSlice from './slices/messageSlice'
 import modalSlice from './slices/modalSlice'
+import userSlice from './slices/userSlice'
+
 const reducers = combineReducers({
    modal: modalSlice,
    conversation: conversationSlice,
    message: messageSlice,
+   user: userSlice,
 })
 
 const rootReducer = (

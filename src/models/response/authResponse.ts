@@ -1,4 +1,4 @@
-import { IUser } from '../IUser'
+import { IUser } from '../storeModels/IUser'
 
 export interface AuthResponse {
    accessToken: string

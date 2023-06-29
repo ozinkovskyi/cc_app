@@ -1,0 +1,98 @@
+import { login, logout, registration } from '../../services/api/userApi'
+import { AuthResponse } from '../../models/response/authResponse'
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
+import { IUserState } from '../../models/storeModels/IUser'
+import { IGlobalState } from '../../models/storeModels'
+
+const initialState: IUserState = {
+   isAuth: false,
+   user: null,
+   loading: false,
+   error: null,
+}
+
+export const registerUser = createAsyncThunk<
+   AuthResponse,
+   { email: string; password: string },
+   { rejectValue: string }
+>('user/register', async (payload, { rejectWithValue }) => {
+   try {
+      const response = await registration(payload.email, payload.password)
+      return response.data
+   } catch (error: any) {
+      return rejectWithValue(error.response?.data ?? 'Failed to register')
+   }
+})
+
+export const loginUser = createAsyncThunk<
+   AuthResponse,
+   { email: string; password: string },
+   { rejectValue: string }
+>('user/login', async (payload, { rejectWithValue }) => {
+   try {
+      const response = await login(payload.email, payload.password)
+      localStorage.setItem('token', response.data.accessToken)
+      return response.data
+   } catch (error: any) {
+      return rejectWithValue(error.response?.data)
+   }
+})
+
+export const logoutUser = createAsyncThunk('user/logout', async () => {
+   localStorage.removeItem('token')
+   await logout()
+})
+
+const userSlice = createSlice({
+   name: 'user',
+   initialState,
+   reducers: {},
+   extraReducers: (builder) => {
+      builder
+         .addCase(registerUser.pending, (state) => {
+            state.loading = true
+            state.error = null
+         })
+         .addCase(registerUser.fulfilled, (state, action) => {
+            state.isAuth = true
+            state.user = action.payload.user
+            state.loading = false
+            state.error = null
+         })
+         .addCase(registerUser.rejected, (state, action) => {
+            state.loading = false
+            // state.error = action.payload
+         })
+         .addCase(loginUser.pending, (state) => {
+            state.loading = true
+            state.error = null
+         })
+         .addCase(loginUser.fulfilled, (state, action) => {
+            state.isAuth = true
+            state.user = action.payload.user
+            state.loading = false
+            state.error = null
+         })
+         .addCase(loginUser.rejected, (state, action) => {
+            state.loading = false
+            // state.error = action.payload
+         })
+         .addCase(logoutUser.pending, (state) => {
+            state.loading = true
+            state.error = null
+         })
+         .addCase(logoutUser.fulfilled, (state) => {
+            state.isAuth = false
+            state.user = null
+            state.loading = false
+            state.error = null
+         })
+   },
+})
+
+export const selectIsAuthenticated = (state: IGlobalState) => state.user.isAuth
+export const selectUser = (state: IGlobalState) => state.user.user
+export const selectLoading = (state: IGlobalState) => state.user.loading
+export const selectError = (state: IGlobalState) => state.user.error
+
+export default userSlice.reducer
