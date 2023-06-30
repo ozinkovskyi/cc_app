@@ -95,9 +95,9 @@ const userSlice = createSlice({
             state.loading = false
             state.error = null
          })
-         .addCase(registerUser.rejected, (state, action) => {
+         .addCase(registerUser.rejected, (state, action: any) => {
             state.loading = false
-            // state.error = action.payload
+            state.error = action.payload
          })
          .addCase(loginUser.pending, (state) => {
             state.loading = true
@@ -109,9 +109,9 @@ const userSlice = createSlice({
             state.loading = false
             state.error = null
          })
-         .addCase(loginUser.rejected, (state, action) => {
+         .addCase(loginUser.rejected, (state, action: any) => {
             state.loading = false
-            // state.error = action.payload
+            state.error = action.payload
          })
          .addCase(logoutUser.pending, (state) => {
             state.loading = true
