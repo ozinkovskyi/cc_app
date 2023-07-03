@@ -1,6 +1,6 @@
 export interface IConversation {
-   id: number
-   user_id: number
+   id: string
+   user_id: string
 
    interlocutor: string
    createdAt: string
@@ -33,5 +33,5 @@ export interface IConversationState {
    addStatus: LoadingStatus
    deleteStatus: LoadingStatus
    error: string | null
-   selectedConversationId: number | null
+   selectedConversationId: string | null
 }

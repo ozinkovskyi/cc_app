@@ -8,6 +8,6 @@ export const getAllConversations = async () => {
    return api.get('/conversation')
 }
 
-export const deleteConversation = (conversationId: number) => {
+export const deleteConversation = (conversationId: string) => {
    return api.delete('/conversation', { data: { conversationId } })
 }

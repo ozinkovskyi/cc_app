@@ -40,7 +40,7 @@ const Sidebar: React.FC = React.memo(() => {
    }
 
    const handleConversationSelect = useCallback(
-      (conversationId: number) => {
+      (conversationId: string) => {
          dispatch(selectConversation(conversationId))
       },
       [dispatch]

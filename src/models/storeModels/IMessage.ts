@@ -1,6 +1,6 @@
 export interface IMessage {
-   id: number
-   user_id: number
+   id: string
+   user_id: string
    conversation_id: number
    text: string
    createdAt: string

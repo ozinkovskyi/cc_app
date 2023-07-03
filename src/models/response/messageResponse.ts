@@ -1,18 +1,18 @@
 export interface IAddMessageParams {
-   conversationId: number
+   conversationId: string
    text: string
 }
 
 export interface IRemoveMessageResponse {
-   conversationId: number
-   messageId: number
+   conversationId: string
+   messageId: string
 }
 
 export interface IRemoveMessageParams {
-   messageId: number
+   messageId: string
    message: string
 }
 
 export interface IGetMessagesParams {
-   conversation_id: number
+   conversation_id: string
 }

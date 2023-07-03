@@ -48,7 +48,7 @@ export const addConversation = createAsyncThunk(
 
 export const removeConversation = createAsyncThunk(
    'conversation/removeConversation',
-   async (conversationId: number) => {
+   async (conversationId: string) => {
       const response = await deleteConversation(conversationId)
       return response.data
    }
@@ -58,7 +58,7 @@ const conversationSlice = createSlice({
    name: 'conversation',
    initialState,
    reducers: {
-      selectConversation: (state, action: PayloadAction<number | null>) => {
+      selectConversation: (state, action: PayloadAction<string | null>) => {
          state.selectedConversationId = action.payload
       },
    },

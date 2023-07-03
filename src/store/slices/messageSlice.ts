@@ -20,7 +20,7 @@ const initialState: IMessageState = {
 
 export const fetchMessages = createAsyncThunk(
    'messages/fetchMessages',
-   async (conversationId: number, { rejectWithValue }) => {
+   async (conversationId: string, { rejectWithValue }) => {
       try {
          const response = await getAllMessages(conversationId)
          return response.data as IMessage[]

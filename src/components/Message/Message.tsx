@@ -9,7 +9,7 @@ import React from 'react'
 
 interface MessageProps {
    content: string
-   id: number
+   id: string
 }
 
 const Message: React.FC<MessageProps> = ({ content, id }) => {
