@@ -1,6 +1,7 @@
 import {
    addMessage,
    fetchMessages,
+   getInterlocutorResponse,
    selectLoading,
    selectMessages,
 } from '../../store/slices/messageSlice'
@@ -13,6 +14,7 @@ import { useSelector } from 'react-redux'
 import Message from '../Message/Message'
 
 const Conversation: React.FC = () => {
+   const [messageContent, setMessageContent] = useState<string>('')
    const list = useSelector((state: IGlobalState) => selectMessages(state))
    const loading = useSelector((state: IGlobalState) => selectLoading(state))
    const conversationId = useSelector((state: IGlobalState) =>
@@ -27,12 +29,20 @@ const Conversation: React.FC = () => {
       }
    }, [dispatch, conversationId])
 
-   const [messageContent, setMessageContent] = useState<string>('')
-
    const handleMessageSubmit = () => {
       if (messageContent && conversationId) {
          dispatch(addMessage({ conversationId, text: messageContent }))
-         setMessageContent('')
+            .then(() => {
+               dispatch(
+                  getInterlocutorResponse({
+                     conversationId,
+                     text: messageContent,
+                  })
+               )
+            })
+            .finally(() => {
+               setMessageContent('')
+            })
       }
    }
 

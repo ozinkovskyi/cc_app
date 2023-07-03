@@ -9,7 +9,9 @@ import {
    getAllMessages,
 } from '../../services/api/messageApi'
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
+import { IInterlocutorParams } from '../../models/storeModels/IInterlocutor'
 import { IMessage, IMessageState } from '../../models/storeModels/IMessage'
+import { generateAIResponse } from '../../services/api/interlocutorApi'
 import { IGlobalState } from '../../models/storeModels'
 
 const initialState: IMessageState = {
@@ -38,6 +40,18 @@ export const addMessage = createAsyncThunk(
          return response.data as IMessage
       } catch (error) {
          throw new Error('Failed to add message')
+      }
+   }
+)
+
+export const getInterlocutorResponse = createAsyncThunk(
+   'messages/getInterlocutorResponse',
+   async ({ conversationId, text }: IInterlocutorParams) => {
+      try {
+         const response = await generateAIResponse(conversationId, text)
+         return response.data as IMessage
+      } catch (error) {
+         throw new Error('Failed to get interlocutor response')
       }
    }
 )
@@ -116,9 +130,27 @@ const messageSlice = createSlice({
                )
             }
          )
-
          .addCase(
             removeMessage.rejected,
+            (state, action: PayloadAction<any>) => {
+               state.loading = false
+               state.error = action.payload
+            }
+         )
+         .addCase(getInterlocutorResponse.pending, (state) => {
+            state.loading = true
+            state.error = null
+         })
+         .addCase(
+            getInterlocutorResponse.fulfilled,
+            (state, action: PayloadAction<IMessage>) => {
+               state.loading = false
+               state.error = null
+               state.messages.push(action.payload)
+            }
+         )
+         .addCase(
+            getInterlocutorResponse.rejected,
             (state, action: PayloadAction<any>) => {
                state.loading = false
                state.error = action.payload
