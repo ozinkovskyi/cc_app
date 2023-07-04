@@ -10,8 +10,10 @@ import { ConversationContainer, DialogInput, SendBtn } from './styles'
 import React, { ChangeEvent, useEffect, useState } from 'react'
 import { IGlobalState } from '../../models/storeModels'
 import { useAppDispatch } from '../../hooks'
+import { ScrollContainer } from './styles' // Import the styled scroll container component
 import { useSelector } from 'react-redux'
 import Message from '../Message/Message'
+import { Box } from '@mui/material' // Import the Box component from Material-UI
 
 const Conversation: React.FC = () => {
    const [messageContent, setMessageContent] = useState<string>('')
@@ -52,11 +54,15 @@ const Conversation: React.FC = () => {
 
    return (
       <ConversationContainer>
-         {list.map((msg, i) => (
-            <React.Fragment key={i}>
-               <Message content={msg.text} id={msg.id} />
-            </React.Fragment>
-         ))}
+         <ScrollContainer>
+            <Box sx={{ height: '100%', overflow: 'auto' }}>
+               {list.map((msg, i) => (
+                  <React.Fragment key={i}>
+                     <Message content={msg.text} id={msg.id} role={msg.role} />
+                  </React.Fragment>
+               ))}
+            </Box>
+         </ScrollContainer>
          <DialogInput
             placeholder="Send a message…"
             value={messageContent}

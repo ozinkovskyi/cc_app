@@ -7,8 +7,8 @@ export const MsgContainer = styled(Box)`
    width: 768px;
    display: flex;
    flex-direction: column;
-   align-items: center;
    color: ${({ theme }) => theme.palette.white.primary};
+   align-items: ${({ role }) => (role === 'user' ? 'flex-end' : 'flex-start')};
 `
 
 export const MsgWrapper = styled(Box)`

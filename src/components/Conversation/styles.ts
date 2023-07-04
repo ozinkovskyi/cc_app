@@ -30,3 +30,9 @@ export const SendBtn = styled(Send)`
    right: 250px;
    z-index: 2;
 `
+
+export const ScrollContainer = styled(Box)`
+   width: 100%;
+   height: calc(100% - 100px);
+   overflow: auto;
+`

@@ -5,6 +5,7 @@ export interface IMessage {
    text: string
    createdAt: string
    updatedAt: string
+   role: 'user' | 'assistant' | 'system'
 }
 
 export interface IMessageState {

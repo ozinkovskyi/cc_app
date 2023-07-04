@@ -10,9 +10,10 @@ import React from 'react'
 interface MessageProps {
    content: string
    id: string
+   role: 'user' | 'assistant' | 'system'
 }
 
-const Message: React.FC<MessageProps> = ({ content, id }) => {
+const Message: React.FC<MessageProps> = ({ content, id, role }) => {
    const conversationId = useSelector((state: IGlobalState) =>
       selectedConversationId(state)
    )
@@ -27,7 +28,7 @@ const Message: React.FC<MessageProps> = ({ content, id }) => {
 
    return (
       <MsgWrapper>
-         <MsgContainer>{content}</MsgContainer>
+         <MsgContainer role={role}>{content}</MsgContainer>
          <Button onClick={handleDelete}>delete</Button>
       </MsgWrapper>
    )
