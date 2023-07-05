@@ -58,7 +58,7 @@ const Sidebar: React.FC = React.memo(() => {
          {list.map((item: IConversation, i: number) => (
             <React.Fragment key={i}>
                <Button onClick={() => handleConversationSelect(item.id)}>
-                  {item.interlocutor}
+                  {item.interlocutor.name}
                </Button>
             </React.Fragment>
          ))}

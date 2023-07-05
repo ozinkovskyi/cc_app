@@ -1,8 +1,12 @@
+interface IInterlocutor {
+   name: string
+   img: any
+}
 export interface IConversation {
    id: string
    user_id: string
+   interlocutor: IInterlocutor
 
-   interlocutor: string
    createdAt: string
    updatedAt: string
 }

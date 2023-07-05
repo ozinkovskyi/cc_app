@@ -10,10 +10,10 @@ import { ConversationContainer, DialogInput, SendBtn } from './styles'
 import React, { ChangeEvent, useEffect, useState } from 'react'
 import { IGlobalState } from '../../models/storeModels'
 import { useAppDispatch } from '../../hooks'
-import { ScrollContainer } from './styles' // Import the styled scroll container component
+import { ScrollContainer } from './styles'
 import { useSelector } from 'react-redux'
 import Message from '../Message/Message'
-import { Box } from '@mui/material' // Import the Box component from Material-UI
+import { Box } from '@mui/material'
 
 const Conversation: React.FC = () => {
    const [messageContent, setMessageContent] = useState<string>('')
