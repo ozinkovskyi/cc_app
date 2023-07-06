@@ -17,7 +17,7 @@ const UnauthorizedContainer = styled(Box)`
 const SignUpBtn = styled(Button)`
    width: 250px;
    height: 60px;
-   border: 1px solid ${({ theme }) => theme.palette.lime.black};
+   border: 1px solid ${({ theme }) => theme.palette.black.primary};
    margin: 0 5px;
 `
 

@@ -6,6 +6,7 @@ import {
    selectMessages,
 } from '../../store/slices/messageSlice'
 import {
+   BgWrapper,
    ConversationContainer,
    ConversationInput,
    ConversationWrapper,
@@ -59,29 +60,66 @@ const Conversation: React.FC = () => {
    return (
       <ConversationWrapper>
          <ConversationHeader />
-         <ConversationContainer>
-            <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
-            <Message content={'msg.text'} id={'dsddsdsd'} role={'assistant'} />
-            <Message content={'msg.text'} id={'dsddsdsd'} role={'assistant'} />
-            <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
-            <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
-            <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
-
-            {list.map((msg, i) => (
-               <React.Fragment key={i}>
-                  <Message content={msg.text} id={msg.id} role={msg.role} />
-               </React.Fragment>
-            ))}
-            <ConversationInput
-               disableUnderline
-               placeholder="Send a message…"
-               value={messageContent}
-               onChange={handleMessageChange}
-            />
-            <SendBtn onClick={handleMessageSubmit} isShow={!!messageContent}>
-               Send
-            </SendBtn>
-         </ConversationContainer>
+         <BgWrapper>
+            <ConversationContainer>
+               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
+               <Message
+                  content={'msg.text'}
+                  id={'dsddsdsd'}
+                  role={'assistant'}
+               />
+               <Message
+                  content={'msg.text'}
+                  id={'dsddsdsd'}
+                  role={'assistant'}
+               />
+               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
+               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
+               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />{' '}
+               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
+               <Message
+                  content={'msg.text'}
+                  id={'dsddsdsd'}
+                  role={'assistant'}
+               />
+               <Message
+                  content={'msg.text'}
+                  id={'dsddsdsd'}
+                  role={'assistant'}
+               />
+               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
+               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
+               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />{' '}
+               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
+               <Message
+                  content={'msg.text'}
+                  id={'dsddsdsd'}
+                  role={'assistant'}
+               />
+               <Message
+                  content={'msg.text'}
+                  id={'dsddsdsd'}
+                  role={'assistant'}
+               />
+               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
+               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
+               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
+               {list.map((msg, i) => (
+                  <React.Fragment key={i}>
+                     <Message content={msg.text} id={msg.id} role={msg.role} />
+                  </React.Fragment>
+               ))}
+               <ConversationInput
+                  disableUnderline
+                  placeholder="Send a message…"
+                  value={messageContent}
+                  onChange={handleMessageChange}
+               />
+               <SendBtn onClick={handleMessageSubmit} isShow={!!messageContent}>
+                  Send
+               </SendBtn>
+            </ConversationContainer>
+         </BgWrapper>
       </ConversationWrapper>
    )
 }

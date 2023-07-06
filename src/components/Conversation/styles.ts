@@ -1,21 +1,22 @@
 import { ReactComponent as Send } from '@material-design-icons/svg/filled/send.svg'
 import { Box, Input } from '@mui/material'
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore
+import bg from '../../assets/img/bg.png'
 import { styled } from '@mui/system'
 
 export const ConversationWrapper = styled(Box)`
    background-color: ${({ theme }) => theme.palette.black.primary};
    width: 100%;
-   display: flex;
-   flex-direction: column;
-   align-items: center;
    justify-content: center;
-   position: relative;
    box-sizing: border-box;
+   position: relative;
+   overflow: hidden;
 `
 
 export const ConversationInput = styled(Input)`
    background-color: ${({ theme }) => theme.palette.gray.secondary};
-   width: inherit;
+   width: calc(100% - 200px);
    height: 60px;
    border-radius: 16px;
    padding: 16px 22px;
@@ -41,8 +42,17 @@ export const ConversationContainer = styled(Box)`
    margin: 24px 0 0 0;
    display: flex;
    flex-direction: column;
-   width: calc(100% - 200px);
+   width: 100%;
+   padding: 0 100px;
    height: 100%;
    overflow: auto;
    box-sizing: border-box;
+`
+export const BgWrapper = styled(Box)`
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   width: inherit;
+   background-image: url(${bg});
+   height: 100%;
 `

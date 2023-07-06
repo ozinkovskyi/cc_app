@@ -10,7 +10,7 @@ import React from 'react'
 import 'normalize.css'
 
 const AppContainer = styled(Box)`
-   background-color: ${({ theme }) => theme.palette.gray.primary};
+   background-color: ${({ theme }) => theme.palette.black.secondary};
    box-sizing: border-box;
    display: flex;
    flex-direction: row;
