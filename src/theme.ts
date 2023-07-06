@@ -36,6 +36,9 @@ const palette: IPalette = {
 }
 
 const theme: Theme = createTheme({
+   typography: {
+      fontFamily: 'Manrope, sans-serif',
+   },
    palette: palette as any, // You'll have to use a type assertion here because MUI's Palette type doesn't align with our custom Palette
 })
 

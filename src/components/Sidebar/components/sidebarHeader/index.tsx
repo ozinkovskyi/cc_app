@@ -1,6 +1,6 @@
 import { MenuIco, SidebarHeaderContainer } from './styles'
+import { IconButton, Typography } from '@mui/material'
 import SidebarSearch from './sidebarSearch'
-import { IconButton } from '@mui/material'
 import React from 'react'
 
 const SidebarHeader = () => {
