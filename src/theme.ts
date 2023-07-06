@@ -35,11 +35,34 @@ const palette: IPalette = {
    border: '#4d4d4f',
 }
 
-const theme: Theme = createTheme({
-   typography: {
+const typography = {
+   fontFamily: 'Manrope, sans-serif',
+   body1: {
+      color: palette.white.secondary,
       fontFamily: 'Manrope, sans-serif',
+      fontSize: '14px',
+      fontStyle: 'normal',
+      fontWeight: 400,
    },
-   palette: palette as any, // You'll have to use a type assertion here because MUI's Palette type doesn't align with our custom Palette
+   body2: {
+      color: palette.gray.secondary,
+      fontFamily: 'Manrope, sans-serif',
+      fontSize: '14px',
+      fontStyle: 'normal',
+      fontWeight: 400,
+   },
+   h4: {
+      color: palette.white.primary,
+      fontFamily: 'Manrope, sans-serif',
+      fontSize: '16px',
+      fontStyle: 'normal',
+      fontWeight: 700,
+   },
+}
+
+const theme: Theme = createTheme({
+   typography,
+   palette,
 })
 
 export default theme
