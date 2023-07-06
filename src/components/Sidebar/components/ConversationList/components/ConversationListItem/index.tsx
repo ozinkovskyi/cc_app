@@ -5,9 +5,14 @@ import {
    FirstRowContent,
    SecondRowContent,
 } from './styles'
-import { selectConversation } from '../../../../../../store/slices/conversationSlice'
-import { useAppDispatch } from '../../../../../../hooks'
+import {
+   selectConversation,
+   selectedConversationId,
+} from '../../../../../../store/slices/conversationSlice'
+import { useAppDispatch, useAppSelector } from '../../../../../../hooks'
+import { IGlobalState } from '../../../../../../models/storeModels'
 import { truncateStr } from '../../../../../../utils'
+import { CombinedState } from '@reduxjs/toolkit'
 import { Typography } from '@mui/material'
 import React, { useCallback } from 'react'
 
@@ -25,13 +30,19 @@ const ConversationListItem: React.FC<ConversationListItemProps> = ({
    conversationId,
 }) => {
    const dispatch = useAppDispatch()
-
+   const selectedId: string = useAppSelector(
+      (state: CombinedState<IGlobalState>) => selectedConversationId(state)
+   )
    const handleConversationSelect = useCallback(
       (conversationId: string) => {
          dispatch(selectConversation(conversationId))
       },
       [dispatch]
    )
+   const isSelectedConversation = (
+      conversationId: string,
+      selectedId: string
+   ): boolean => conversationId === selectedId
 
    const message =
       'I was born on August 4, 1901 in the city of New Orleans. Since childhood, I have always been...'
@@ -39,6 +50,7 @@ const ConversationListItem: React.FC<ConversationListItemProps> = ({
    return (
       <ConversationListItemContainer
          onClick={() => handleConversationSelect(conversationId)}
+         isSelected={isSelectedConversation(conversationId, selectedId)}
       >
          <AvatarImg src={src} />
          <ConversationListItemContent>

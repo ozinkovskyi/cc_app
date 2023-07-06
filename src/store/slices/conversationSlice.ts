@@ -20,7 +20,7 @@ const initialState: IConversationState & ConversationLoadingStatus = {
    addStatus: IDLE,
    deleteStatus: IDLE,
    error: null,
-   selectedConversationId: null,
+   selectedConversationId: '',
 }
 
 export const fetchConversations = createAsyncThunk(
@@ -58,7 +58,7 @@ const conversationSlice = createSlice({
    name: 'conversation',
    initialState,
    reducers: {
-      selectConversation: (state, action: PayloadAction<string | null>) => {
+      selectConversation: (state, action: PayloadAction<string>) => {
          state.selectedConversationId = action.payload
       },
    },

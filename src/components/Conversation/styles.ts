@@ -2,13 +2,14 @@ import { ReactComponent as Send } from '@material-design-icons/svg/filled/send.s
 import { Box, Input } from '@mui/material'
 import { styled } from '@mui/system'
 
-export const ConversationContainer = styled(Box)`
+export const ConversationWrapper = styled(Box)`
    background-color: ${({ theme }) => theme.palette.black.primary};
    width: 100%;
    display: flex;
    flex-direction: column;
    align-items: center;
    position: relative;
+   box-sizing: border-box;
 `
 
 export const DialogInput = styled(Input)`
@@ -31,8 +32,9 @@ export const SendBtn = styled(Send)`
    z-index: 2;
 `
 
-export const ScrollContainer = styled(Box)`
+export const ConversationContainer = styled(Box)`
    width: 100%;
    height: calc(100% - 100px);
    overflow: auto;
+   border: 1px solid red;
 `

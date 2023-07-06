@@ -5,12 +5,17 @@ import {
    selectLoading,
    selectMessages,
 } from '../../store/slices/messageSlice'
+import {
+   ConversationContainer,
+   ConversationWrapper,
+   DialogInput,
+   SendBtn,
+} from './styles'
 import { selectedConversationId } from '../../store/slices/conversationSlice'
-import { ConversationContainer, DialogInput, SendBtn } from './styles'
+import ConversationHeader from './components/ConversationHeader'
 import React, { ChangeEvent, useEffect, useState } from 'react'
 import { IGlobalState } from '../../models/storeModels'
 import { useAppDispatch } from '../../hooks'
-import { ScrollContainer } from './styles'
 import { useSelector } from 'react-redux'
 import Message from '../Message/Message'
 import { Box } from '@mui/material'
@@ -53,8 +58,9 @@ const Conversation: React.FC = () => {
    }
 
    return (
-      <ConversationContainer>
-         <ScrollContainer>
+      <ConversationWrapper>
+         <ConversationHeader />
+         <ConversationContainer>
             <Box sx={{ height: '100%', overflow: 'auto' }}>
                {list.map((msg, i) => (
                   <React.Fragment key={i}>
@@ -62,14 +68,14 @@ const Conversation: React.FC = () => {
                   </React.Fragment>
                ))}
             </Box>
-         </ScrollContainer>
-         <DialogInput
-            placeholder="Send a message…"
-            value={messageContent}
-            onChange={handleMessageChange}
-         />
-         <SendBtn onClick={handleMessageSubmit}>Send</SendBtn>
-      </ConversationContainer>
+            <DialogInput
+               placeholder="Send a message…"
+               value={messageContent}
+               onChange={handleMessageChange}
+            />
+            <SendBtn onClick={handleMessageSubmit}>Send</SendBtn>
+         </ConversationContainer>
+      </ConversationWrapper>
    )
 }
 
