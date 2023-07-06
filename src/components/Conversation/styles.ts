@@ -3,7 +3,7 @@ import { Box, Input } from '@mui/material'
 import { styled } from '@mui/system'
 
 export const ConversationContainer = styled(Box)`
-   background-color: ${({ theme }) => theme.palette.gray.primary};
+   background-color: ${({ theme }) => theme.palette.black.primary};
    width: 100%;
    display: flex;
    flex-direction: column;

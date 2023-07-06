@@ -1,5 +1,5 @@
 import { MenuIco, SidebarHeaderContainer } from './styles'
-import SidebarSearch from './sidebarSearch'
+import SidebarSearch from './SidebarSearch'
 import { IconButton } from '@mui/material'
 import React from 'react'
 

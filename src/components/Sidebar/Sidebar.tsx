@@ -1,29 +1,17 @@
 import {
    addConversation,
    fetchConversations,
-   selectConversation,
 } from '../../store/slices/conversationSlice'
-import React, {
-   ChangeEvent,
-   FormEvent,
-   useCallback,
-   useEffect,
-   useState,
-} from 'react'
-import { IConversation } from '../../models/storeModels/IConveration'
-import { useAppDispatch, useAppSelector } from '../../hooks'
-import { IGlobalState } from '../../models/storeModels'
-import SidebarHeader from './components/sidebarHeader'
+import React, { ChangeEvent, FormEvent, useEffect, useState } from 'react'
+import ConversationList from './components/ConversationList'
+import SidebarHeader from './components/SidebarHeader'
 import { AddBtn, SidebarContainer } from './styles'
-import { Button, TextField } from '@mui/material'
-import { CombinedState } from '@reduxjs/toolkit'
+import { useAppDispatch } from '../../hooks'
+import { TextField } from '@mui/material'
 import LogoutBtn from './LogoutBtn'
 
 const Sidebar: React.FC = React.memo(() => {
    const [interlocutor, setInterlocutor] = useState<string>('')
-   const list = useAppSelector(
-      (state: CombinedState<IGlobalState>) => state.conversation.list
-   )
    const dispatch = useAppDispatch()
 
    useEffect(() => {
@@ -40,31 +28,18 @@ const Sidebar: React.FC = React.memo(() => {
       setInterlocutor(e.target.value)
    }
 
-   const handleConversationSelect = useCallback(
-      (conversationId: string) => {
-         dispatch(selectConversation(conversationId))
-      },
-      [dispatch]
-   )
-
    return (
       <SidebarContainer>
          <SidebarHeader />
-         <TextField
-            label="Interlocutor"
-            variant="outlined"
-            value={interlocutor}
-            onChange={handleChange}
-         />
-         <AddBtn onClick={handleSubmit}>add new chat</AddBtn>
-         {list.map((item: IConversation, i: number) => (
-            <React.Fragment key={i}>
-               <Button onClick={() => handleConversationSelect(item.id)}>
-                  {item.interlocutor.name}
-               </Button>
-            </React.Fragment>
-         ))}
-         <LogoutBtn />
+         {/*<TextField*/}
+         {/*   label="Interlocutor"*/}
+         {/*   variant="outlined"*/}
+         {/*   value={interlocutor}*/}
+         {/*   onChange={handleChange}*/}
+         {/*/>*/}
+         {/*<AddBtn onClick={handleSubmit}>add new chat</AddBtn>*/}
+         <ConversationList />
+         {/*<LogoutBtn />*/}
       </SidebarContainer>
    )
 })

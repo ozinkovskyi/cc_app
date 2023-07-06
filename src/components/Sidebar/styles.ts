@@ -3,7 +3,7 @@ import { styled } from '@mui/system'
 import { device } from '../../theme'
 
 export const SidebarContainer = styled(Box)`
-   background-color: ${({ theme }) => theme.palette.black.primary};
+   background-color: ${({ theme }) => theme.palette.black.secondary};
    padding: 8px;
    display: flex;
    flex-direction: column;

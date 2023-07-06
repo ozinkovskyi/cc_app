@@ -22,8 +22,8 @@ export const device = {
 const palette: IPalette = {
    mode: 'dark',
    transparent: 'transparent',
-   black: { primary: '#171717', secondary: '#202123' },
-   gray: { primary: '#262626', secondary: '#656565' },
+   black: { primary: '#131313', secondary: '#171717' },
+   gray: { primary: '#262626', secondary: '#333333' },
    white: { primary: '#FFFFFF', secondary: '#CCCACA' },
    lime: {
       primary: '#f1fc70',
@@ -47,7 +47,7 @@ const typography = {
    body2: {
       color: palette.gray.secondary,
       fontFamily: 'Manrope, sans-serif',
-      fontSize: '14px',
+      fontSize: '12px',
       fontStyle: 'normal',
       fontWeight: 400,
    },
