@@ -13,6 +13,7 @@ import React, {
 import { IConversation } from '../../models/storeModels/IConveration'
 import { useAppDispatch, useAppSelector } from '../../hooks'
 import { IGlobalState } from '../../models/storeModels'
+import SidebarHeader from './components/sidebarHeader'
 import { AddBtn, SidebarContainer } from './styles'
 import { Button, TextField } from '@mui/material'
 import { CombinedState } from '@reduxjs/toolkit'
@@ -48,6 +49,7 @@ const Sidebar: React.FC = React.memo(() => {
 
    return (
       <SidebarContainer>
+         <SidebarHeader />
          <TextField
             label="Interlocutor"
             variant="outlined"

@@ -7,7 +7,7 @@ export const SidebarContainer = styled(Box)`
    padding: 8px;
    display: flex;
    flex-direction: column;
-   width: 252px;
+   width: 430px;
    @media ${device.sm} {
       display: none;
    }

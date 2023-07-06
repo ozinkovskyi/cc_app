@@ -1,0 +1,17 @@
+import { ReactComponent as Menu } from '@material-design-icons/svg/filled/menu.svg'
+import { device } from '../../../../theme'
+import { styled } from '@mui/system'
+import { Box } from '@mui/material'
+
+export const SidebarHeaderContainer = styled(Box)`
+   background-color: ${({ theme }) => theme.palette.black.primary};
+   padding: 8px 24px;
+   display: flex;
+   @media ${device.sm} {
+      display: none;
+   }
+`
+
+export const MenuIco = styled(Menu)`
+   fill: ${({ theme }) => theme.palette.white.secondary};
+`

@@ -1,0 +1,21 @@
+import { ReactComponent as Search } from '@material-design-icons/svg/filled/search.svg'
+import { Input } from '@mui/material'
+import { styled } from '@mui/system'
+
+export const SearchInput = styled(Input)`
+   background-color: ${({ theme }) => theme.palette.gray.primary};
+   display: flex;
+   width: 338px;
+   padding: 11px 16px;
+   flex-direction: row;
+   align-items: center;
+   gap: 10px;
+   border-radius: 16px;
+   height: 40px;
+`
+
+export const SearchIco = styled(Search)`
+   fill: ${({ theme }) => theme.palette.white.secondary};
+   height: 18px;
+   width: 18px;
+`

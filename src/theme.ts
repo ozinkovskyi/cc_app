@@ -22,9 +22,9 @@ export const device = {
 const palette: IPalette = {
    mode: 'dark',
    transparent: 'transparent',
-   black: { primary: '#000', secondary: '#202123' },
-   gray: { primary: '#343541', secondary: '#40414f' },
-   white: { primary: '#FFFFFF', secondary: '#c5c5d2' },
+   black: { primary: '#171717', secondary: '#202123' },
+   gray: { primary: '#262626', secondary: '#656565' },
+   white: { primary: '#FFFFFF', secondary: '#CCCACA' },
    lime: {
       primary: '#f1fc70',
       secondary: '#fae69e',
