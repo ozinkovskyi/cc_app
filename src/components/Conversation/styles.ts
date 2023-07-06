@@ -24,14 +24,14 @@ export const ConversationInput = styled(Input)`
    top: calc(100% - 80px);
 `
 
-export const SendBtn = styled(Send)<{ isShow: boolean }>`
+export const SendBtn = styled(Send)<{ hidden: boolean }>`
    fill: ${({ theme }) => theme.palette.white.primary};
    cursor: pointer;
    position: absolute;
    top: calc(100% - 63px);
    right: 120px;
    z-index: 2;
-   display: ${({ isShow }) => (isShow ? 'block' : 'none')};
+   display: ${({ hidden }) => (hidden ? 'none' : 'block')};
 
    &:hover {
       fill: ${({ theme }) => theme.palette.white.primary};
@@ -39,14 +39,14 @@ export const SendBtn = styled(Send)<{ isShow: boolean }>`
 `
 
 export const ConversationContainer = styled(Box)`
-   margin: 24px 0 0 0;
    display: flex;
    flex-direction: column;
    width: 100%;
-   padding: 0 100px;
+   padding: 24px 100px 0 100px;
    height: 100%;
    overflow: auto;
    box-sizing: border-box;
+   margin: 0 0 145px 0;
 `
 export const BgWrapper = styled(Box)`
    display: flex;

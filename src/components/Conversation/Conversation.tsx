@@ -115,7 +115,7 @@ const Conversation: React.FC = () => {
                   value={messageContent}
                   onChange={handleMessageChange}
                />
-               <SendBtn onClick={handleMessageSubmit} isShow={!!messageContent}>
+               <SendBtn onClick={handleMessageSubmit} hidden={!messageContent}>
                   Send
                </SendBtn>
             </ConversationContainer>
