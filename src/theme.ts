@@ -25,8 +25,8 @@ const palette: IPalette = {
    black: { primary: '#131313', secondary: '#171717' },
    gray: { primary: '#262626', secondary: '#333333' },
    white: { primary: '#FFFFFF', secondary: '#CCCACA' },
-   lime: {
-      primary: '#f1fc70',
+   blue: {
+      primary: '#2E2D88',
       secondary: '#fae69e',
    },
    coral: {
@@ -38,18 +38,28 @@ const palette: IPalette = {
 const typography = {
    fontFamily: 'Manrope, sans-serif',
    body1: {
+      color: palette.white.primary,
+      fontFamily: 'Manrope, sans-serif',
+      fontSize: '14px',
+      fontStyle: 'normal',
+      fontWeight: 400,
+      lineHeight: '120%',
+   },
+   body2: {
       color: palette.white.secondary,
       fontFamily: 'Manrope, sans-serif',
       fontSize: '14px',
       fontStyle: 'normal',
       fontWeight: 400,
+      lineHeight: '120%',
    },
-   body2: {
-      color: palette.gray.secondary,
+   subtitle1: {
+      color: palette.white.secondary,
       fontFamily: 'Manrope, sans-serif',
       fontSize: '12px',
       fontStyle: 'normal',
       fontWeight: 400,
+      lineHeight: '120%',
    },
    h4: {
       color: palette.white.primary,
@@ -57,6 +67,7 @@ const typography = {
       fontSize: '16px',
       fontStyle: 'normal',
       fontWeight: 700,
+      lineHeight: '120%',
    },
 }
 

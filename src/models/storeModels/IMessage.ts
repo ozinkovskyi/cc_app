@@ -1,3 +1,5 @@
+export type Role = 'user' | 'assistant' | 'system'
+
 export interface IMessage {
    id: string
    user_id: string
@@ -5,7 +7,7 @@ export interface IMessage {
    text: string
    createdAt: string
    updatedAt: string
-   role: 'user' | 'assistant' | 'system'
+   role: Role
 }
 
 export interface IMessageState {

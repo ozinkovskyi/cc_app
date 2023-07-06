@@ -7,8 +7,8 @@ import {
 } from '../../store/slices/messageSlice'
 import {
    ConversationContainer,
+   ConversationInput,
    ConversationWrapper,
-   DialogInput,
    SendBtn,
 } from './styles'
 import { selectedConversationId } from '../../store/slices/conversationSlice'
@@ -18,7 +18,6 @@ import { IGlobalState } from '../../models/storeModels'
 import { useAppDispatch } from '../../hooks'
 import { useSelector } from 'react-redux'
 import Message from '../Message/Message'
-import { Box } from '@mui/material'
 
 const Conversation: React.FC = () => {
    const [messageContent, setMessageContent] = useState<string>('')
@@ -61,19 +60,27 @@ const Conversation: React.FC = () => {
       <ConversationWrapper>
          <ConversationHeader />
          <ConversationContainer>
-            <Box sx={{ height: '100%', overflow: 'auto' }}>
-               {list.map((msg, i) => (
-                  <React.Fragment key={i}>
-                     <Message content={msg.text} id={msg.id} role={msg.role} />
-                  </React.Fragment>
-               ))}
-            </Box>
-            <DialogInput
+            <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
+            <Message content={'msg.text'} id={'dsddsdsd'} role={'assistant'} />
+            <Message content={'msg.text'} id={'dsddsdsd'} role={'assistant'} />
+            <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
+            <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
+            <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
+
+            {list.map((msg, i) => (
+               <React.Fragment key={i}>
+                  <Message content={msg.text} id={msg.id} role={msg.role} />
+               </React.Fragment>
+            ))}
+            <ConversationInput
+               disableUnderline
                placeholder="Send a message…"
                value={messageContent}
                onChange={handleMessageChange}
             />
-            <SendBtn onClick={handleMessageSubmit}>Send</SendBtn>
+            <SendBtn onClick={handleMessageSubmit} isShow={!!messageContent}>
+               Send
+            </SendBtn>
          </ConversationContainer>
       </ConversationWrapper>
    )

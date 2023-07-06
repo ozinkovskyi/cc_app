@@ -56,9 +56,9 @@ const ConversationListItem: React.FC<ConversationListItemProps> = ({
          <ConversationListItemContent>
             <FirstRowContent>
                <Typography variant="h4">{name || 'Louis Armstrong'}</Typography>
-               <Typography variant="body2">18:40</Typography>
+               <Typography variant="subtitle1">18:40</Typography>
             </FirstRowContent>
-            <SecondRowContent variant="body1">
+            <SecondRowContent variant="body2">
                {truncateStr(message, 70)}
             </SecondRowContent>
          </ConversationListItemContent>

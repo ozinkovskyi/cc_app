@@ -19,7 +19,7 @@ export interface IPalette {
    black: IColor
    gray: IColor
    white: IColor
-   lime: IColor
+   blue: IColor
    coral: IColor
    border: string
 }

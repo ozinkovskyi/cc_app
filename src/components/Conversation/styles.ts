@@ -8,33 +8,41 @@ export const ConversationWrapper = styled(Box)`
    display: flex;
    flex-direction: column;
    align-items: center;
+   justify-content: center;
    position: relative;
    box-sizing: border-box;
 `
 
-export const DialogInput = styled(Input)`
+export const ConversationInput = styled(Input)`
    background-color: ${({ theme }) => theme.palette.gray.secondary};
-   width: 768px;
-   height: 50px;
-   border-radius: 6px;
-   border: 1px solid ${({ theme }) => theme.palette.border};
-   padding: 16px;
+   width: inherit;
+   height: 60px;
+   border-radius: 16px;
+   padding: 16px 22px;
    position: absolute;
    top: calc(100% - 80px);
 `
 
-export const SendBtn = styled(Send)`
+export const SendBtn = styled(Send)<{ isShow: boolean }>`
    fill: ${({ theme }) => theme.palette.white.primary};
    cursor: pointer;
    position: absolute;
-   top: calc(100% - 68px);
-   right: 250px;
+   top: calc(100% - 63px);
+   right: 120px;
    z-index: 2;
+   display: ${({ isShow }) => (isShow ? 'block' : 'none')};
+
+   &:hover {
+      fill: ${({ theme }) => theme.palette.white.primary};
+   }
 `
 
 export const ConversationContainer = styled(Box)`
-   width: 100%;
-   height: calc(100% - 100px);
+   margin: 24px 0 0 0;
+   display: flex;
+   flex-direction: column;
+   width: calc(100% - 200px);
+   height: 100%;
    overflow: auto;
-   border: 1px solid red;
+   box-sizing: border-box;
 `
