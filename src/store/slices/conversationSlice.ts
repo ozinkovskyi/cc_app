@@ -1,7 +1,8 @@
 import {
    ConversationLoadingStatus,
-   IConversationState,
    FAILED,
+   IConversation,
+   IConversationState,
    IDLE,
    LOADING,
    SUCCEEDED,
@@ -20,7 +21,13 @@ const initialState: IConversationState & ConversationLoadingStatus = {
    addStatus: IDLE,
    deleteStatus: IDLE,
    error: null,
-   selectedConversationId: '',
+   selectedConversation: {
+      id: '',
+      user_id: '',
+      interlocutor: { name: '', img: '' },
+      createdAt: '',
+      updatedAt: '',
+   },
 }
 
 export const fetchConversations = createAsyncThunk(
@@ -58,8 +65,8 @@ const conversationSlice = createSlice({
    name: 'conversation',
    initialState,
    reducers: {
-      selectConversation: (state, action: PayloadAction<string>) => {
-         state.selectedConversationId = action.payload
+      selectConversation: (state, action: PayloadAction<IConversation>) => {
+         state.selectedConversation = action.payload
       },
    },
    extraReducers: (builder) => {
@@ -124,6 +131,8 @@ const conversationSlice = createSlice({
    },
 })
 export const { selectConversation } = conversationSlice.actions
+export const selectedConversation = (state: IGlobalState) =>
+   state.conversation.selectedConversation
 export const selectedConversationId = (state: IGlobalState) =>
-   state.conversation.selectedConversationId
+   state.conversation.selectedConversation.id
 export default conversationSlice.reducer

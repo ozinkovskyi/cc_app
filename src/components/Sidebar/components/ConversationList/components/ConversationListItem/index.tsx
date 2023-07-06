@@ -7,8 +7,9 @@ import {
 } from './styles'
 import {
    selectConversation,
-   selectedConversationId,
+   selectedConversation,
 } from '../../../../../../store/slices/conversationSlice'
+import { IConversation } from '../../../../../../models/storeModels/IConveration'
 import { useAppDispatch, useAppSelector } from '../../../../../../hooks'
 import { IGlobalState } from '../../../../../../models/storeModels'
 import { truncateStr } from '../../../../../../utils'
@@ -16,26 +17,18 @@ import { CombinedState } from '@reduxjs/toolkit'
 import { Typography } from '@mui/material'
 import React, { useCallback } from 'react'
 
-interface ConversationListItemProps {
-   src: string
-   name: string
-   content: string
-   conversationId: string
-}
-
-const ConversationListItem: React.FC<ConversationListItemProps> = ({
-   src,
-   name,
-   content,
-   conversationId,
-}) => {
+const ConversationListItem: React.FC<IConversation> = (conversation) => {
+   const {
+      id,
+      interlocutor: { name, img },
+   } = conversation
    const dispatch = useAppDispatch()
-   const selectedId: string = useAppSelector(
-      (state: CombinedState<IGlobalState>) => selectedConversationId(state)
+   const currConversation: IConversation = useAppSelector(
+      (state: CombinedState<IGlobalState>) => selectedConversation(state)
    )
    const handleConversationSelect = useCallback(
-      (conversationId: string) => {
-         dispatch(selectConversation(conversationId))
+      (conversation: IConversation) => {
+         dispatch(selectConversation(conversation))
       },
       [dispatch]
    )
@@ -49,14 +42,14 @@ const ConversationListItem: React.FC<ConversationListItemProps> = ({
 
    return (
       <ConversationListItemContainer
-         onClick={() => handleConversationSelect(conversationId)}
-         isSelected={isSelectedConversation(conversationId, selectedId)}
+         onClick={() => handleConversationSelect(conversation)}
+         isSelected={isSelectedConversation(id, currConversation.id)}
       >
-         <AvatarImg src={src} />
+         <AvatarImg src={img} />
          <ConversationListItemContent>
             <FirstRowContent>
                <Typography variant="h4">{name || 'Louis Armstrong'}</Typography>
-               <Typography variant="subtitle1">18:40</Typography>
+               <Typography variant="subtitle1">1:40</Typography>
             </FirstRowContent>
             <SecondRowContent variant="body2">
                {truncateStr(message, 70)}

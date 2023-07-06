@@ -37,5 +37,5 @@ export interface IConversationState {
    addStatus: LoadingStatus
    deleteStatus: LoadingStatus
    error: string | null
-   selectedConversationId: string
+   selectedConversation: IConversation
 }
