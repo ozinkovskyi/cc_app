@@ -5,8 +5,9 @@ import { styled } from '@mui/system'
 export const SearchInput = styled(Input)`
    background-color: ${({ theme }) => theme.palette.gray.primary};
    display: flex;
-   width: 338px;
+   width: 100%;
    padding: 11px 16px;
+   margin: 0 0 0 8px;
    flex-direction: row;
    align-items: center;
    gap: 10px;

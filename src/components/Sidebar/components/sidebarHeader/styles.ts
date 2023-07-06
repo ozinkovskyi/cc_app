@@ -5,7 +5,7 @@ import { Box } from '@mui/material'
 
 export const SidebarHeaderContainer = styled(Box)`
    background-color: ${({ theme }) => theme.palette.black.primary};
-   padding: 8px 24px;
+   padding: 8px 6px;
    display: flex;
    @media ${device.sm} {
       display: none;
@@ -14,4 +14,5 @@ export const SidebarHeaderContainer = styled(Box)`
 
 export const MenuIco = styled(Menu)`
    fill: ${({ theme }) => theme.palette.white.secondary};
+   padding: 0;
 `

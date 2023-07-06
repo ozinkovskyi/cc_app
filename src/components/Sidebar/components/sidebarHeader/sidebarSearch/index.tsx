@@ -5,17 +5,15 @@ import React from 'react'
 
 const SidebarSearch = () => {
    return (
-      <div>
-         <SearchInput
-            disableUnderline
-            startAdornment={
-               <InputAdornment position="start">
-                  <SearchIco />
-               </InputAdornment>
-            }
-            placeholder="Search"
-         />
-      </div>
+      <SearchInput
+         disableUnderline
+         startAdornment={
+            <InputAdornment position="start">
+               <SearchIco />
+            </InputAdornment>
+         }
+         placeholder="Search"
+      />
    )
 }
 
