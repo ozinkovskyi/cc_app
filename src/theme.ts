@@ -1,5 +1,5 @@
+import { Device, IPalette, ISize } from './models/ITheme'
 import { createTheme, Theme } from '@mui/material'
-import { IPalette, ISize } from './models/ITheme'
 
 const size: ISize = {
    xs: '480px',
@@ -7,16 +7,36 @@ const size: ISize = {
    md: '1024px',
    lg: '1260px',
    xl: '1440px',
-   xxl: '1920px',
+}
+const sizeMin: ISize = {
+   xs: '481px',
+   sm: '769px',
+   md: '1025px',
+   lg: '1261px',
+   xl: '1441px',
 }
 
-export const device = {
-   xs: `(max-width: ${size.xs})`,
-   sm: `(max-width: ${size.sm})`,
-   md: `(max-width: ${size.md})`,
-   lg: `(max-width: ${size.lg})`,
-   xl: `(max-width: ${size.xl})`,
-   xxl: `(max-width: ${size.xxl})`,
+export const device: Device = {
+   xs: {
+      max: `(max-width: ${size.xs})`,
+      min: `(min-width: ${sizeMin.xs})`,
+   },
+   sm: {
+      max: `(max-width: ${size.sm})`,
+      min: `(min-width: ${sizeMin.sm} )`,
+   },
+   md: {
+      max: `(max-width: ${size.md})`,
+      min: `(min-width: ${sizeMin.md} )`,
+   },
+   lg: {
+      max: `(max-width: ${size.lg})`,
+      min: `(min-width: ${sizeMin.lg})`,
+   },
+   xl: {
+      max: `(max-width: ${size.xl})`,
+      min: `(min-width: ${sizeMin.xl})`,
+   },
 }
 
 const palette: IPalette = {

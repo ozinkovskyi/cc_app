@@ -28,6 +28,7 @@ const initialState: IConversationState & ConversationLoadingStatus = {
       createdAt: '',
       updatedAt: '',
    },
+   backToList: false,
 }
 
 export const fetchConversations = createAsyncThunk(
@@ -67,6 +68,9 @@ const conversationSlice = createSlice({
    reducers: {
       selectConversation: (state, action: PayloadAction<IConversation>) => {
          state.selectedConversation = action.payload
+      },
+      moveBackToList: (state, action: PayloadAction<boolean>) => {
+         state.backToList = action.payload
       },
    },
    extraReducers: (builder) => {
@@ -130,9 +134,11 @@ const conversationSlice = createSlice({
          )
    },
 })
-export const { selectConversation } = conversationSlice.actions
+export const { selectConversation, moveBackToList } = conversationSlice.actions
 export const selectedConversation = (state: IGlobalState) =>
    state.conversation.selectedConversation
 export const selectedConversationId = (state: IGlobalState) =>
    state.conversation.selectedConversation.id
+export const getBackToList = (state: IGlobalState) =>
+   state.conversation.backToList
 export default conversationSlice.reducer

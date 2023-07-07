@@ -1,10 +1,15 @@
-import { selectedConversation } from '../../../../../../store/slices/conversationSlice'
+import {
+   getBackToList,
+   moveBackToList,
+   selectedConversation,
+} from '../../../../../../store/slices/conversationSlice'
 import { IConversation } from '../../../../../../models/storeModels/IConveration'
+import { useAppDispatch, useAppSelector } from '../../../../../../hooks'
 import { IGlobalState } from '../../../../../../models/storeModels'
+import { Theme, Typography, useMediaQuery } from '@mui/material'
 import { ConversationAvatar, HeaderInfoWrapper } from './styles'
-import { useAppSelector } from '../../../../../../hooks'
+import { ArrowWrapper, BackArrow } from '../../styles'
 import { CombinedState } from '@reduxjs/toolkit'
-import { Typography } from '@mui/material'
 import React from 'react'
 
 const ConversationHeaderInfo = () => {
@@ -14,8 +19,18 @@ const ConversationHeaderInfo = () => {
    const {
       interlocutor: { name },
    } = currConversation || {}
+
+   const dispatch = useAppDispatch()
+
+   const handleBack = () => {
+      dispatch(moveBackToList(true))
+   }
+
    return (
       <HeaderInfoWrapper>
+         <ArrowWrapper onClick={handleBack}>
+            <BackArrow />
+         </ArrowWrapper>
          <ConversationAvatar />
          <Typography variant="h4">{name}</Typography>
       </HeaderInfoWrapper>

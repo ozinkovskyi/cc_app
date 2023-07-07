@@ -1,5 +1,8 @@
+import { Box, IconButton } from '@mui/material'
 import { styled } from '@mui/system'
-import { Box } from '@mui/material'
+
+import { ReactComponent as Arrow } from '@material-design-icons/svg/filled/arrow_back.svg'
+import { device } from '../../../../theme'
 
 export const ConversationHeaderContainer = styled(Box)`
    background-color: ${({ theme }) => theme.palette.black.secondary};
@@ -10,4 +13,15 @@ export const ConversationHeaderContainer = styled(Box)`
    height: 56px;
    box-sizing: border-box;
    justify-content: space-between;
+`
+export const BackArrow = styled(Arrow)`
+   width: 28px;
+   height: 28px;
+   fill: ${({ theme }) => theme.palette.white.secondary};
+`
+
+export const ArrowWrapper = styled(IconButton)`
+   @media ${device.sm.min} {
+      display: none;
+   }
 `

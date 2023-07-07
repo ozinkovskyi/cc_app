@@ -4,14 +4,16 @@ import { Box, Input } from '@mui/material'
 // @ts-ignore
 import bg from '../../assets/img/bg.png'
 import { styled } from '@mui/system'
+import { device } from '../../theme'
 
-export const ConversationWrapper = styled(Box)`
+export const ConversationWrapper = styled(Box)<{ hidden: boolean }>`
    background-color: ${({ theme }) => theme.palette.black.primary};
    width: 100%;
    justify-content: center;
    box-sizing: border-box;
    position: relative;
    overflow: hidden;
+   display: ${({ hidden }) => (hidden ? 'none' : '')};
 `
 
 export const ConversationInput = styled(Input)`
@@ -22,6 +24,9 @@ export const ConversationInput = styled(Input)`
    padding: 16px 22px;
    position: absolute;
    top: calc(100% - 80px);
+   @media ${device.md.max} {
+      width: calc(100% - 48px);
+   }
 `
 
 export const SendBtn = styled(Send)<{ hidden: boolean }>`
@@ -47,6 +52,9 @@ export const ConversationContainer = styled(Box)`
    overflow: auto;
    box-sizing: border-box;
    margin: 0 0 145px 0;
+   @media ${device.md.max} {
+      padding: 24px 24px 0 24px;
+   }
 `
 export const BgWrapper = styled(Box)`
    display: flex;

@@ -38,4 +38,5 @@ export interface IConversationState {
    deleteStatus: LoadingStatus
    error: string | null
    selectedConversation: IConversation
+   backToList: boolean
 }

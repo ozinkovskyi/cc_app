@@ -7,7 +7,7 @@ export const SidebarHeaderContainer = styled(Box)`
    background-color: ${({ theme }) => theme.palette.black.secondary};
    padding: 0 6px 8px 6px;
    display: flex;
-   @media ${device.sm} {
+   @media ${device.sm.max} {
       display: none;
    }
 `

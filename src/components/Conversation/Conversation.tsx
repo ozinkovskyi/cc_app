@@ -12,11 +12,16 @@ import {
    ConversationWrapper,
    SendBtn,
 } from './styles'
-import { selectedConversationId } from '../../store/slices/conversationSlice'
+import {
+   getBackToList,
+   selectedConversationId,
+} from '../../store/slices/conversationSlice'
 import ConversationHeader from './components/ConversationHeader'
 import React, { ChangeEvent, useEffect, useState } from 'react'
+import { useAppDispatch, useAppSelector } from '../../hooks'
 import { IGlobalState } from '../../models/storeModels'
-import { useAppDispatch } from '../../hooks'
+import { Theme, useMediaQuery } from '@mui/material'
+import { CombinedState } from '@reduxjs/toolkit'
 import { useSelector } from 'react-redux'
 import Message from '../Message/Message'
 
@@ -27,7 +32,13 @@ const Conversation: React.FC = () => {
    const conversationId = useSelector((state: IGlobalState) =>
       selectedConversationId(state)
    )
-
+   const backToList: boolean = useAppSelector(
+      (state: CombinedState<IGlobalState>) => getBackToList(state)
+   )
+   const isSmallScreen = useMediaQuery((theme: Theme) =>
+      theme.breakpoints.down('md')
+   )
+   const hidden = backToList && isSmallScreen
    const dispatch = useAppDispatch()
 
    useEffect(() => {
@@ -58,7 +69,7 @@ const Conversation: React.FC = () => {
    }
 
    return (
-      <ConversationWrapper>
+      <ConversationWrapper hidden={hidden}>
          <ConversationHeader />
          <BgWrapper>
             <ConversationContainer>

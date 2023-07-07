@@ -10,4 +10,5 @@ export const HeaderInfoWrapper = styled(Box)`
 export const ConversationAvatar = styled(Avatar)`
    width: 40px;
    height: 40px;
+   background-color: ${({ theme }) => theme.palette.white.secondary};
 `

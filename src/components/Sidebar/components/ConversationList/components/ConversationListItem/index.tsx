@@ -6,6 +6,7 @@ import {
    SecondRowContent,
 } from './styles'
 import {
+   moveBackToList,
    selectConversation,
    selectedConversation,
 } from '../../../../../../store/slices/conversationSlice'
@@ -29,6 +30,7 @@ const ConversationListItem: React.FC<IConversation> = (conversation) => {
    const handleConversationSelect = useCallback(
       (conversation: IConversation) => {
          dispatch(selectConversation(conversation))
+         dispatch(moveBackToList(false))
       },
       [dispatch]
    )

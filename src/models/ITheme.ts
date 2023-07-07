@@ -1,10 +1,17 @@
+import { Breakpoint } from '@mui/system'
+
+export type Device = {
+   [key in Breakpoint]: {
+      max: string
+      min: string
+   }
+}
 export interface ISize {
    xs: string
    sm: string
    md: string
    lg: string
    xl: string
-   xxl: string
 }
 
 export interface IColor {

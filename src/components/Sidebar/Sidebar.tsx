@@ -1,17 +1,26 @@
 import {
    addConversation,
    fetchConversations,
+   getBackToList,
 } from '../../store/slices/conversationSlice'
 import React, { ChangeEvent, FormEvent, useEffect, useState } from 'react'
+import { TextField, Theme, useMediaQuery } from '@mui/material'
 import ConversationList from './components/ConversationList'
+import { useAppDispatch, useAppSelector } from '../../hooks'
+import { IGlobalState } from '../../models/storeModels'
 import SidebarHeader from './components/SidebarHeader'
 import { AddBtn, SidebarContainer } from './styles'
-import { useAppDispatch } from '../../hooks'
-import { TextField } from '@mui/material'
+import { CombinedState } from '@reduxjs/toolkit'
+import { device } from '../../theme'
 import LogoutBtn from './LogoutBtn'
 
 const Sidebar: React.FC = React.memo(() => {
    const [interlocutor, setInterlocutor] = useState<string>('')
+   const backToList: boolean = useAppSelector(
+      (state: CombinedState<IGlobalState>) => getBackToList(state)
+   )
+   const isSmallScreen = useMediaQuery(() => device.sm.max)
+   const hidden = !backToList && isSmallScreen
    const dispatch = useAppDispatch()
 
    useEffect(() => {
@@ -29,7 +38,7 @@ const Sidebar: React.FC = React.memo(() => {
    }
 
    return (
-      <SidebarContainer>
+      <SidebarContainer hidden={hidden}>
          <SidebarHeader />
          {/*<TextField*/}
          {/*   label="Interlocutor"*/}
