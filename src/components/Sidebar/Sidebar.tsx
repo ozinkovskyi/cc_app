@@ -3,7 +3,14 @@ import {
    fetchConversations,
    getBackToList,
 } from '../../store/slices/conversationSlice'
-import React, { ChangeEvent, FormEvent, useEffect, useState } from 'react'
+import React, {
+   ChangeEvent,
+   FormEvent,
+   useCallback,
+   useEffect,
+   useState,
+} from 'react'
+import CreateConversationBtn from './components/CreateConversationBtn'
 import { TextField, Theme, useMediaQuery } from '@mui/material'
 import ConversationList from './components/ConversationList'
 import { useAppDispatch, useAppSelector } from '../../hooks'
@@ -23,9 +30,13 @@ const Sidebar: React.FC = React.memo(() => {
    const hidden = !backToList && isSmallScreen
    const dispatch = useAppDispatch()
 
-   useEffect(() => {
+   const memoizedFetchConversations = useCallback(() => {
       dispatch(fetchConversations())
-   }, [dispatch])
+   }, [])
+
+   useEffect(() => {
+      memoizedFetchConversations()
+   }, [])
    const handleSubmit = (e: FormEvent) => {
       e.preventDefault()
       if (interlocutor) {
@@ -48,6 +59,7 @@ const Sidebar: React.FC = React.memo(() => {
          {/*/>*/}
          {/*<AddBtn onClick={handleSubmit}>add new chat</AddBtn>*/}
          <ConversationList />
+         <CreateConversationBtn />
          {/*<LogoutBtn />*/}
       </SidebarContainer>
    )

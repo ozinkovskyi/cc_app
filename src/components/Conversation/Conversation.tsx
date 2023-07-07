@@ -13,6 +13,7 @@ import {
    SendBtn,
 } from './styles'
 import {
+   fetchConversations,
    getBackToList,
    selectedConversationId,
 } from '../../store/slices/conversationSlice'
@@ -58,6 +59,9 @@ const Conversation: React.FC = () => {
                   })
                )
             })
+            .then(() => {
+               dispatch(fetchConversations())
+            })
             .finally(() => {
                setMessageContent('')
             })
@@ -73,7 +77,7 @@ const Conversation: React.FC = () => {
          <BgWrapper>
             <ConversationContainer>
                {list.map((msg, i) => (
-                  <React.Fragment key={i}>
+                  <React.Fragment key={msg.id}>
                      <Message
                         content={msg.text}
                         id={msg.id}

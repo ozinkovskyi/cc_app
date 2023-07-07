@@ -12,8 +12,8 @@ const ConversationList: React.FC = () => {
    )
    return (
       <ConversationListContainer>
-         {list.map((conversation: IConversation, i: number) => (
-            <React.Fragment key={i}>
+         {list.map((conversation: IConversation) => (
+            <React.Fragment key={conversation.id}>
                <ConversationListItem {...conversation} />
             </React.Fragment>
          ))}
