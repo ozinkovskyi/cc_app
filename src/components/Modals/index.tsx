@@ -8,6 +8,7 @@ import React, { FC, lazy, Suspense } from 'react'
 const MODALS: Record<ModalTypes, FC> = {
    LOGIN: lazy(() => import('./LoginModal')),
    SIGNUP: lazy(() => import('./SignUpModal')),
+   CREATE_CONVERSATION: lazy(() => import('./ConversationModal')),
 }
 
 const GlobalModal: FC = () => {

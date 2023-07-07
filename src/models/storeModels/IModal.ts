@@ -1,3 +1,5 @@
+import { FormEvent } from 'react'
+
 export interface IModalBody {
    title: string | null
    children: any | null
@@ -5,9 +7,9 @@ export interface IModalBody {
 
 export interface IModalState {
    open: boolean
-   type: any | null
-   onClick?: (() => void) | null
+   type: ModalTypes | null
+   onClick?: ((e: FormEvent) => void) | null
    modalBody: IModalBody
 }
 
-export type ModalTypes = 'LOGIN' | 'SIGNUP'
+export type ModalTypes = 'LOGIN' | 'SIGNUP' | 'CREATE_CONVERSATION'

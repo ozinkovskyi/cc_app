@@ -18,12 +18,14 @@ import { CombinedState } from '@reduxjs/toolkit'
 import { Typography } from '@mui/material'
 import React, { useCallback } from 'react'
 
-const ConversationListItem: React.FC<IConversation> = (conversation) => {
+const ConversationsListItem: React.FC<IConversation> = (conversation) => {
    const {
       id,
       interlocutor: { name, img },
-      latestMessage: { text: message = '', createdAt },
-   } = conversation
+      latestMessage: { text, createdAt },
+   } = conversation || {}
+   const message: string = text ? truncateStr(text, 70) : ''
+   const date: string = createdAt ? formattedDate(createdAt) : ''
    const dispatch = useAppDispatch()
    const currConversation: IConversation = useAppSelector(
       (state: CombinedState<IGlobalState>) => selectedConversation(state)
@@ -50,16 +52,12 @@ const ConversationListItem: React.FC<IConversation> = (conversation) => {
          <ConversationListItemContent>
             <FirstRowContent>
                <Typography variant="h4">{name}</Typography>
-               <Typography variant="subtitle1">
-                  {formattedDate(createdAt)}
-               </Typography>
+               <Typography variant="subtitle1">{date}</Typography>
             </FirstRowContent>
-            <SecondRowContent variant="body2">
-               {truncateStr(message, 70)}
-            </SecondRowContent>
+            <SecondRowContent variant="body2">{message}</SecondRowContent>
          </ConversationListItemContent>
       </ConversationListItemContainer>
    )
 }
 
-export default ConversationListItem
+export default ConversationsListItem
