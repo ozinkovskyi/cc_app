@@ -12,8 +12,8 @@ import {
 } from '../../../../../../store/slices/conversationSlice'
 import { IConversation } from '../../../../../../models/storeModels/IConveration'
 import { useAppDispatch, useAppSelector } from '../../../../../../hooks'
+import { formattedDate, truncateStr } from '../../../../../../utils'
 import { IGlobalState } from '../../../../../../models/storeModels'
-import { truncateStr } from '../../../../../../utils'
 import { CombinedState } from '@reduxjs/toolkit'
 import { Typography } from '@mui/material'
 import React, { useCallback } from 'react'
@@ -22,11 +22,13 @@ const ConversationListItem: React.FC<IConversation> = (conversation) => {
    const {
       id,
       interlocutor: { name, img },
+      latestMessage: { text: message = '', createdAt },
    } = conversation
    const dispatch = useAppDispatch()
    const currConversation: IConversation = useAppSelector(
       (state: CombinedState<IGlobalState>) => selectedConversation(state)
    )
+
    const handleConversationSelect = useCallback(
       (conversation: IConversation) => {
          dispatch(selectConversation(conversation))
@@ -39,9 +41,6 @@ const ConversationListItem: React.FC<IConversation> = (conversation) => {
       selectedId: string
    ): boolean => conversationId === selectedId
 
-   const message =
-      'I was born on August 4, 1901 in the city of New Orleans. Since childhood, I have always been...'
-
    return (
       <ConversationListItemContainer
          onClick={() => handleConversationSelect(conversation)}
@@ -50,8 +49,10 @@ const ConversationListItem: React.FC<IConversation> = (conversation) => {
          <AvatarImg src={img} />
          <ConversationListItemContent>
             <FirstRowContent>
-               <Typography variant="h4">{name || 'Louis Armstrong'}</Typography>
-               <Typography variant="subtitle1">1:40</Typography>
+               <Typography variant="h4">{name}</Typography>
+               <Typography variant="subtitle1">
+                  {formattedDate(createdAt)}
+               </Typography>
             </FirstRowContent>
             <SecondRowContent variant="body2">
                {truncateStr(message, 70)}

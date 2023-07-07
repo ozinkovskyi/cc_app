@@ -67,57 +67,19 @@ const Conversation: React.FC = () => {
    const handleMessageChange = (event: ChangeEvent<HTMLInputElement>) => {
       setMessageContent(event.target.value)
    }
-
    return (
       <ConversationWrapper hidden={hidden}>
          <ConversationHeader />
          <BgWrapper>
             <ConversationContainer>
-               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
-               <Message
-                  content={'msg.text'}
-                  id={'dsddsdsd'}
-                  role={'assistant'}
-               />
-               <Message
-                  content={'msg.text'}
-                  id={'dsddsdsd'}
-                  role={'assistant'}
-               />
-               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
-               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
-               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />{' '}
-               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
-               <Message
-                  content={'msg.text'}
-                  id={'dsddsdsd'}
-                  role={'assistant'}
-               />
-               <Message
-                  content={'msg.text'}
-                  id={'dsddsdsd'}
-                  role={'assistant'}
-               />
-               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
-               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
-               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />{' '}
-               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
-               <Message
-                  content={'msg.text'}
-                  id={'dsddsdsd'}
-                  role={'assistant'}
-               />
-               <Message
-                  content={'msg.text'}
-                  id={'dsddsdsd'}
-                  role={'assistant'}
-               />
-               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
-               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
-               <Message content={'msg.text'} id={'dsdsd'} role={'user'} />
                {list.map((msg, i) => (
                   <React.Fragment key={i}>
-                     <Message content={msg.text} id={msg.id} role={msg.role} />
+                     <Message
+                        content={msg.text}
+                        id={msg.id}
+                        role={msg.role}
+                        date={msg.createdAt}
+                     />
                   </React.Fragment>
                ))}
                <ConversationInput

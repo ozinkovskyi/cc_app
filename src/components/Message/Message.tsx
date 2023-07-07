@@ -3,6 +3,7 @@ import { removeMessage } from '../../store/slices/messageSlice'
 import { IGlobalState } from '../../models/storeModels'
 import { MsgContainer, MsgWrapper } from './styles'
 import { useAppDispatch } from '../../hooks'
+import { formattedDate } from '../../utils'
 import { Typography } from '@mui/material'
 import { useSelector } from 'react-redux'
 import React from 'react'
@@ -11,9 +12,10 @@ interface MessageProps {
    content: string
    id: string
    role: 'user' | 'assistant' | 'system'
+   date: string
 }
 
-const Message: React.FC<MessageProps> = ({ content, id, role }) => {
+const Message: React.FC<MessageProps> = ({ content, id, role, date }) => {
    const conversationId = useSelector((state: IGlobalState) =>
       selectedConversationId(state)
    )
@@ -29,11 +31,9 @@ const Message: React.FC<MessageProps> = ({ content, id, role }) => {
    return (
       <MsgWrapper role={role}>
          <MsgContainer>
-            <Typography variant="body1">
-               {'My name is Louis Armstrong' || content}
-            </Typography>
+            <Typography variant="body1">{content}</Typography>
             <Typography variant="subtitle1" sx={{ textAlign: 'right' }}>
-               18:40
+               {formattedDate(date)}
             </Typography>
          </MsgContainer>
          {/*<Button onClick={handleDelete}>delete</Button>*/}

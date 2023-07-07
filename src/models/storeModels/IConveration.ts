@@ -1,3 +1,5 @@
+import { ILatestMessage } from './IMessage'
+
 interface IInterlocutor {
    name: string
    img: any
@@ -9,6 +11,7 @@ export interface IConversation {
 
    createdAt: string
    updatedAt: string
+   latestMessage: ILatestMessage
 }
 
 export const [IDLE, LOADING, SUCCEEDED, FAILED] = [

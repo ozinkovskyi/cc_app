@@ -27,6 +27,13 @@ const initialState: IConversationState & ConversationLoadingStatus = {
       interlocutor: { name: '', img: '' },
       createdAt: '',
       updatedAt: '',
+      latestMessage: {
+         id: '',
+         text: '',
+         createdAt: '',
+         updatedAt: '',
+         role: 'system',
+      },
    },
    backToList: false,
 }
