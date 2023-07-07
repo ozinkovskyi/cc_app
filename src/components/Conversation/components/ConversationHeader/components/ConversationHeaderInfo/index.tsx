@@ -17,7 +17,7 @@ const ConversationHeaderInfo = () => {
       (state: CombinedState<IGlobalState>) => selectedConversation(state)
    )
    const {
-      interlocutor: { name },
+      interlocutor: { name, img },
    } = currConversation || {}
 
    const dispatch = useAppDispatch()
@@ -31,7 +31,7 @@ const ConversationHeaderInfo = () => {
          <ArrowWrapper onClick={handleBack}>
             <BackArrow />
          </ArrowWrapper>
-         <ConversationAvatar />
+         <ConversationAvatar src={img} />
          <Typography variant="h4">{name}</Typography>
       </HeaderInfoWrapper>
    )
