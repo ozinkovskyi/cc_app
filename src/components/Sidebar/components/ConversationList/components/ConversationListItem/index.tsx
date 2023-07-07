@@ -44,7 +44,7 @@ const ConversationListItem: React.FC<IConversation> = (conversation) => {
    return (
       <ConversationListItemContainer
          onClick={() => handleConversationSelect(conversation)}
-         isSelected={isSelectedConversation(id, currConversation.id)}
+         selected={isSelectedConversation(id, currConversation.id)}
       >
          <AvatarImg src={img} />
          <ConversationListItemContent>

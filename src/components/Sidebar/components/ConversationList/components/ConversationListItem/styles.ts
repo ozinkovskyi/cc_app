@@ -3,14 +3,12 @@ import { styled } from '@mui/system'
 import { Box, Avatar, Typography } from '@mui/material'
 
 export const ConversationListItemContainer = styled(Box)<{
-   isSelected: boolean
+   selected: boolean
 }>`
    box-sizing: border-box;
    display: flex;
-   background-color: ${({ theme, isSelected }) =>
-      isSelected
-         ? theme.palette.gray.secondary
-         : theme.palette.black.secondary};
+   background-color: ${({ theme, selected }) =>
+      selected ? theme.palette.gray.secondary : theme.palette.black.secondary};
    border-radius: 16px;
    padding: 10px 12px;
    width: 100%;
