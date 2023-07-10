@@ -1,18 +1,25 @@
-import { selectMessages } from '../../../../store/slices/messageSlice'
-
+import {
+   selectLoading,
+   selectMessages,
+} from '../../../../store/slices/messageSlice'
+import { useAppSelector, useScrollTop } from '../../../../hooks'
+import TypingIndicator from '../../../common/TypingIndicator'
 import { IGlobalState } from '../../../../models/storeModels'
 import { BgWrapper, ConversationContainer } from './styles'
 import ConversationInput from '../ConversationInput'
-import { useSelector } from 'react-redux'
+import { useIsFirstRender } from 'usehooks-ts'
 import Message from '../../../Message'
 import React from 'react'
 
 const ConversationContent = () => {
-   const list = useSelector((state: IGlobalState) => selectMessages(state))
+   const list = useAppSelector((state: IGlobalState) => selectMessages(state))
+   const loading = useAppSelector((state: IGlobalState) => selectLoading(state))
+   const containerRef = useScrollTop(list)
+   const isFirstRender = useIsFirstRender()
 
    return (
       <BgWrapper>
-         <ConversationContainer>
+         <ConversationContainer ref={containerRef}>
             {list.map((msg) => (
                <Message
                   key={msg.id}
@@ -22,6 +29,7 @@ const ConversationContent = () => {
                   date={msg.createdAt}
                />
             ))}
+            {loading && !isFirstRender && <TypingIndicator type={'variant1'} />}
             <ConversationInput />
          </ConversationContainer>
       </BgWrapper>

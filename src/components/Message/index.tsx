@@ -37,7 +37,6 @@ const Message: React.FC<MessageProps> = React.memo(
                   {formattedDate(date)}
                </Typography>
             </MsgContainer>
-            {/*<Button onClick={handleDelete}>delete</Button>*/}
          </MsgWrapper>
       )
    }

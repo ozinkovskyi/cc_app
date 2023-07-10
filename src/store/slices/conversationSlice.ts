@@ -35,6 +35,7 @@ const initialState: IConversationState & ConversationLoadingStatus = {
          role: 'system',
       },
    },
+   prevConversationId: '',
    backToList: false,
 }
 
@@ -78,6 +79,9 @@ const conversationSlice = createSlice({
       },
       moveBackToList: (state, action: PayloadAction<boolean>) => {
          state.backToList = action.payload
+      },
+      setPrevConversationId: (state, action: PayloadAction<string>) => {
+         state.prevConversationId = action.payload
       },
    },
    extraReducers: (builder) => {
@@ -141,11 +145,14 @@ const conversationSlice = createSlice({
          )
    },
 })
-export const { selectConversation, moveBackToList } = conversationSlice.actions
+export const { selectConversation, moveBackToList, setPrevConversationId } =
+   conversationSlice.actions
 export const selectedConversation = (state: IGlobalState) =>
    state.conversation.selectedConversation
 export const selectedConversationId = (state: IGlobalState) =>
    state.conversation.selectedConversation.id
+export const getPrevConversationId = (state: IGlobalState) =>
+   state.conversation.prevConversationId
 export const getBackToList = (state: IGlobalState) =>
    state.conversation.backToList
 export default conversationSlice.reducer

@@ -1,15 +1,13 @@
 import {
-   addConversation,
-   fetchConversations,
-   selectedConversationId,
-} from '../../../../store/slices/conversationSlice'
-import {
    addMessage,
    fetchMessages,
    getInterlocutorResponse,
 } from '../../../../store/slices/messageSlice'
-import React, { ChangeEvent, FormEvent, useEffect, useState } from 'react'
-import { openModal } from '../../../../store/slices/modalSlice'
+import {
+   fetchConversations,
+   selectedConversationId,
+} from '../../../../store/slices/conversationSlice'
+import React, { ChangeEvent, useEffect, useState } from 'react'
 import { IGlobalState } from '../../../../models/storeModels'
 import { SendBtn } from '../ConversationContent/styles'
 import { useAppDispatch } from '../../../../hooks'

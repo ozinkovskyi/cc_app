@@ -1,7 +1,6 @@
 import Unauthorized from '../../components/Unauthorized/Unauthorized'
-import { checkAuthUser } from '../../store/slices/userSlice'
 import { isAuthenticated } from '../../services/authService'
-import Index from '../../components/Conversation'
+import Conversation from '../../components/Conversation'
 import Sidebar from '../../components/Sidebar'
 import { HomeProvider } from './HomeContext'
 import { HomeContainer } from './styles'
@@ -18,7 +17,7 @@ const Home: React.FC = React.memo(() => {
       <HomeContainer>
          <HomeProvider>
             <Sidebar />
-            <Index />
+            <Conversation />
          </HomeProvider>
       </HomeContainer>
    )

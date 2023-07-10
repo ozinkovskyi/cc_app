@@ -1,16 +1,19 @@
 import {
+   moveBackToList,
+   selectConversation,
+   setPrevConversationId,
+   selectedConversation,
+   getPrevConversationId,
+} from '../../../../../../store/slices/conversationSlice'
+import {
    AvatarImg,
    ConversationListItemContainer,
    ConversationListItemContent,
    FirstRowContent,
    SecondRowContent,
 } from './styles'
-import {
-   moveBackToList,
-   selectConversation,
-   selectedConversation,
-} from '../../../../../../store/slices/conversationSlice'
 import { IConversation } from '../../../../../../models/storeModels/IConveration'
+import { selectLoading } from '../../../../../../store/slices/messageSlice'
 import { useAppDispatch, useAppSelector } from '../../../../../../hooks'
 import { formattedDate, truncateStr } from '../../../../../../utils'
 import { IGlobalState } from '../../../../../../models/storeModels'
@@ -30,23 +33,26 @@ const ConversationsListItem: React.FC<IConversation> = (conversation) => {
    const currConversation: IConversation = useAppSelector(
       (state: CombinedState<IGlobalState>) => selectedConversation(state)
    )
-
-   const handleConversationSelect = useCallback(
-      (conversation: IConversation) => {
-         dispatch(selectConversation(conversation))
-         dispatch(moveBackToList(false))
-      },
-      [dispatch]
-   )
    const isSelectedConversation = (
       conversationId: string,
       selectedId: string
    ): boolean => conversationId === selectedId
 
+   const selected = isSelectedConversation(id, currConversation.id)
+
+   const handleConversationSelect = useCallback(
+      (conversation: IConversation) => {
+         dispatch(setPrevConversationId(currConversation.id))
+         dispatch(selectConversation(conversation))
+         dispatch(moveBackToList(false))
+      },
+      [dispatch]
+   )
+
    return (
       <ConversationListItemContainer
          onClick={() => handleConversationSelect(conversation)}
-         selected={isSelectedConversation(id, currConversation.id)}
+         selected={selected}
       >
          <AvatarImg src={img} />
          <ConversationListItemContent>
