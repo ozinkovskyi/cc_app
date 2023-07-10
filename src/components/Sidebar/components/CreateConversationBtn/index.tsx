@@ -1,4 +1,5 @@
 import { CreateConversationBtnContainer, CreateIco } from './styles'
+import { ModalTypes } from '../../../../models/storeModels/IModal'
 import { openModal } from '../../../../store/slices/modalSlice'
 import { useAppDispatch } from '../../../../hooks'
 import React from 'react'
@@ -10,9 +11,9 @@ const CreateConversationBtn = () => {
       dispatch(
          openModal({
             open: true,
-            type: 'CREATE_CONVERSATION',
+            type: ModalTypes.CREATE_CONVERSATION,
             modalBody: {
-               title: 'CREATE_CONVERSATION',
+               title: 'Choose your interlocutor',
                children: null,
             },
          })

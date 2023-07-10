@@ -1,6 +1,4 @@
 import { logoutUser } from '../../store/slices/userSlice'
-import { ROUTES } from '../../models/router/IRoute'
-import { useNavigate } from 'react-router-dom'
 import { useAppDispatch } from '../../hooks'
 import { Button } from '@mui/material'
 import React from 'react'

@@ -1,30 +1,38 @@
-import { ModalTypes } from '../../models/storeModels/IModal'
 import { Box, CircularProgress, Modal } from '@mui/material'
+import { ModalType } from '../../models/storeModels/IModal'
 import { closeModal } from '../../store/slices/modalSlice'
 import { IGlobalState } from '../../models/storeModels'
-import { useDispatch, useSelector } from 'react-redux'
 import React, { FC, lazy, Suspense } from 'react'
 
-const MODALS: Record<ModalTypes, FC> = {
+import { useAppDispatch, useAppSelector } from '../../hooks'
+import { styled } from '@mui/system'
+
+const MODALS: Record<ModalType, FC> = {
    LOGIN: lazy(() => import('./LoginModal')),
    SIGNUP: lazy(() => import('./SignUpModal')),
    CREATE_CONVERSATION: lazy(() => import('./ConversationModal')),
 }
 
+export const ModalContainer = styled(Modal)`
+   display: flex;
+   align-items: center;
+   justify-content: center;
+`
+
 const GlobalModal: FC = () => {
-   const dispatch = useDispatch()
-   const modal = useSelector((state: IGlobalState) => state.modal)
+   const dispatch = useAppDispatch()
+   const modal = useAppSelector((state: IGlobalState) => state.modal)
    const handleClose = () => {
       dispatch(closeModal())
    }
 
    const renderModal = () => {
-      const ModalComponent = MODALS[modal.type as ModalTypes]
+      const ModalComponent = MODALS[modal.type as ModalType]
       return ModalComponent ? <ModalComponent /> : null
    }
 
    return (
-      <Modal
+      <ModalContainer
          open={modal.open}
          onClose={handleClose}
          aria-labelledby="modal-modal-title"
@@ -39,7 +47,7 @@ const GlobalModal: FC = () => {
          >
             {renderModal()}
          </Suspense>
-      </Modal>
+      </ModalContainer>
    )
 }
 

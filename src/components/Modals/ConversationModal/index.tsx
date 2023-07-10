@@ -1,32 +1,56 @@
+import {
+   CloseBtn,
+   CloseIco,
+   ConversationCreateBtn,
+   ConversationInputWrapper,
+   ConversationModalContainer,
+   ConversationModalInput,
+} from './styles'
 import { addConversation } from '../../../store/slices/conversationSlice'
+import { useAppDispatch, useAppSelector } from '../../../hooks'
 import React, { ChangeEvent, FormEvent, useState } from 'react'
-import { Button, TextField } from '@mui/material'
-import { useAppDispatch } from '../../../hooks'
+import { closeModal } from '../../../store/slices/modalSlice'
+import { IGlobalState } from '../../../models/storeModels'
+import { Typography } from '@mui/material'
 
 const ConversationModal = () => {
+   const modal = useAppSelector((state: IGlobalState) => state.modal)
+
+   const handleClose = () => {
+      dispatch(closeModal())
+   }
    const [interlocutor, setInterlocutor] = useState<string>('')
    const dispatch = useAppDispatch()
 
    const createConversation = (e: FormEvent): void => {
       e.preventDefault()
       if (interlocutor) {
-         dispatch(addConversation(interlocutor)).then(() => setInterlocutor(''))
+         dispatch(addConversation(interlocutor)).finally(() => {
+            setInterlocutor('')
+            handleClose()
+         })
       }
    }
    const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
       setInterlocutor(e.target.value)
    }
    return (
-      <div>
-         <h4>ConversationModal</h4>
-         <TextField
-            label="Interlocutor"
-            variant="outlined"
-            value={interlocutor}
-            onChange={handleChange}
-         />
-         <Button onClick={createConversation}>create</Button>
-      </div>
+      <ConversationModalContainer>
+         <CloseBtn onClick={handleClose}>
+            <CloseIco />
+         </CloseBtn>
+         <Typography variant="h3">{modal.modalBody.title}</Typography>
+         <ConversationInputWrapper>
+            <ConversationModalInput
+               disableUnderline
+               value={interlocutor}
+               onChange={handleChange}
+            />
+            <ConversationCreateBtn onClick={createConversation}>
+               <Typography variant="button">create</Typography>
+            </ConversationCreateBtn>
+         </ConversationInputWrapper>
+      </ConversationModalContainer>
    )
 }
 
