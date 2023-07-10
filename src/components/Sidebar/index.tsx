@@ -4,13 +4,14 @@ import {
 } from '../../store/slices/conversationSlice'
 import CreateConversationBtn from './components/CreateConversationBtn'
 import ConversationsList from './components/ConversationsList'
+import React, { useCallback, useEffect, useRef } from 'react'
 import { useAppDispatch, useAppSelector } from '../../hooks'
 import { IGlobalState } from '../../models/storeModels'
 import SidebarHeader from './components/SidebarHeader'
-import React, { useCallback, useEffect } from 'react'
 import { CombinedState } from '@reduxjs/toolkit'
 import { useMediaQuery } from '@mui/material'
 import { SidebarContainer } from './styles'
+import { useHover } from 'usehooks-ts'
 import { device } from '../../theme'
 
 const Sidebar: React.FC = React.memo(() => {
@@ -19,6 +20,8 @@ const Sidebar: React.FC = React.memo(() => {
    )
    const isSmallScreen = useMediaQuery(() => device.sm.max)
    const hidden = !backToList && isSmallScreen
+   const hoverRef = useRef(null)
+   const isHover = useHover(hoverRef)
    const dispatch = useAppDispatch()
 
    const memoizedFetchConversations = useCallback(() => {
@@ -30,10 +33,10 @@ const Sidebar: React.FC = React.memo(() => {
    }, [])
 
    return (
-      <SidebarContainer hidden={hidden}>
+      <SidebarContainer hidden={hidden} ref={hoverRef}>
          <SidebarHeader />
          <ConversationsList />
-         <CreateConversationBtn />
+         <CreateConversationBtn isHover={isHover} />
       </SidebarContainer>
    )
 })

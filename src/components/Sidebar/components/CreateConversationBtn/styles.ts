@@ -2,11 +2,13 @@ import { ReactComponent as PencilIco } from '@material-design-icons/svg/filled/c
 import { IconButton } from '@mui/material'
 import { styled } from '@mui/system'
 
-export const CreateConversationBtnContainer = styled(IconButton)`
+export const CreateConversationBtnContainer = styled(IconButton)<{
+   hidden: boolean
+}>`
    background: ${({ theme }) => theme.palette.blue.primary};
    width: 60px;
    height: 60px;
-   display: flex;
+   display: ${({ hidden }) => (hidden ? 'none' : 'flex')};
    justify-content: center;
    align-items: center;
    border-radius: 50%;

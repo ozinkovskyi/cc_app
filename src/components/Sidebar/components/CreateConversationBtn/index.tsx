@@ -4,7 +4,12 @@ import { openModal } from '../../../../store/slices/modalSlice'
 import { useAppDispatch } from '../../../../hooks'
 import React from 'react'
 
-const CreateConversationBtn = () => {
+interface CreateConversationBtnProps {
+   isHover: boolean
+}
+const CreateConversationBtn: React.FC<CreateConversationBtnProps> = ({
+   isHover,
+}) => {
    const dispatch = useAppDispatch()
 
    const handleModal = () => {
@@ -21,7 +26,7 @@ const CreateConversationBtn = () => {
    }
 
    return (
-      <CreateConversationBtnContainer onClick={handleModal}>
+      <CreateConversationBtnContainer onClick={handleModal} hidden={!isHover}>
          <CreateIco />
       </CreateConversationBtnContainer>
    )
