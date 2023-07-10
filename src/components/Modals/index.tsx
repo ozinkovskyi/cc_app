@@ -8,8 +8,6 @@ import { useAppDispatch, useAppSelector } from '../../hooks'
 import { styled } from '@mui/system'
 
 const MODALS: Record<ModalType, FC> = {
-   LOGIN: lazy(() => import('./LoginModal')),
-   SIGNUP: lazy(() => import('./SignUpModal')),
    CREATE_CONVERSATION: lazy(() => import('./ConversationModal')),
 }
 

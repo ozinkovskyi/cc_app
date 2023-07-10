@@ -12,10 +12,8 @@ export interface IModalState {
    modalBody: IModalBody
 }
 
-export type ModalType = 'LOGIN' | 'SIGNUP' | 'CREATE_CONVERSATION'
+export type ModalType = 'CREATE_CONVERSATION'
 
 export enum ModalTypes {
-   LOGIN = 'LOGIN',
-   SIGNUP = 'SIGNUP',
    CREATE_CONVERSATION = 'CREATE_CONVERSATION',
 }
