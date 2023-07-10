@@ -1,12 +1,17 @@
 import { InputAdornment } from '@mui/material'
 
+import { SidebarContext } from '../../../context'
 import { SearchIco, SearchInput } from './styles'
-import React from 'react'
+import React, { useContext } from 'react'
 
 const SidebarSearch = () => {
+   const { searchText, handleConversationSearch } = useContext(SidebarContext)
+
    return (
       <SearchInput
+         onChange={handleConversationSearch}
          disableUnderline
+         value={searchText}
          startAdornment={
             <InputAdornment position="start">
                <SearchIco />

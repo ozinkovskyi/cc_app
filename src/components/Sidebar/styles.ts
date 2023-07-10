@@ -1,6 +1,6 @@
-import { Box, Button } from '@mui/material'
 import { styled } from '@mui/system'
 import { device } from '../../theme'
+import { Box } from '@mui/material'
 
 export const SidebarContainer = styled(Box)<{ hidden: boolean }>`
    background-color: ${({ theme }) => theme.palette.black.secondary};
