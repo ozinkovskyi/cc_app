@@ -1,4 +1,5 @@
 import { ISidebarMenuItem } from '../SiderbarMenu'
+import { Typography } from '@mui/material'
 import { MenuItem } from './styles'
 import React from 'react'
 
@@ -8,7 +9,7 @@ const SidebarMenuItem: React.FC<ISidebarMenuItem> = ({
    onClick,
 }) => (
    <MenuItem onClick={onClick}>
-      {icon} {text}
+      {icon} <Typography variant="subtitle2">{text}</Typography>
    </MenuItem>
 )
 

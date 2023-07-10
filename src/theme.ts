@@ -81,6 +81,14 @@ const typography = {
       fontWeight: 400,
       lineHeight: '120%',
    },
+   subtitle2: {
+      color: palette.white.primary,
+      fontFamily: 'Manrope, sans-serif',
+      fontSize: '12px',
+      fontStyle: 'normal',
+      fontWeight: 400,
+      lineHeight: '120%',
+   },
    h3: {
       color: palette.white.primary,
       fontFamily: 'Manrope, sans-serif',

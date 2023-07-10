@@ -2,11 +2,13 @@ import { MenuItem as MuiMenuItem } from '@mui/material'
 import { styled } from '@mui/system'
 
 export const MenuItem = styled(MuiMenuItem)`
-   background-color: ${({ theme }) => theme.palette.black.secondary};
-   padding: 16px 24px;
+   background-color: ${({ theme }) => theme.palette.transparent};
+   margin: 0 6px;
+   padding: 0 12px;
    width: 262px;
    height: 32px;
    box-sizing: border-box;
+   border-radius: 12px;
    display: flex;
    gap: 16px;
    svg {

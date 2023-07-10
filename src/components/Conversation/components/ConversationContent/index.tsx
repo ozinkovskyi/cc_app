@@ -13,7 +13,7 @@ const ConversationContent = () => {
    return (
       <BgWrapper>
          <ConversationContainer>
-            {list.map((msg, i) => (
+            {list.map((msg) => (
                <Message
                   key={msg.id}
                   content={msg.text}

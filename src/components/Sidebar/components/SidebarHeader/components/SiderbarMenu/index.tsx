@@ -1,3 +1,4 @@
+import { ReactComponent as ProfileIco } from '@material-design-icons/svg/filled/manage_accounts.svg'
 import { ReactComponent as SettingsIco } from '@material-design-icons/svg/filled/settings.svg'
 import { ReactComponent as ExitIco } from '@material-design-icons/svg/filled/exit_to_app.svg'
 import React, { ReactElement, useContext, useState } from 'react'
@@ -26,6 +27,11 @@ const SidebarMenu = () => {
    }
 
    const menuSchema: ISidebarMenuItem[] = [
+      {
+         icon: <ProfileIco />,
+         text: 'Profile',
+         onClick: handleClose,
+      },
       {
          icon: <SettingsIco />,
          text: 'Settings',
