@@ -1,6 +1,6 @@
 import { InputAdornment } from '@mui/material'
 
-import { SidebarContext } from '../../../context'
+import { SidebarContext } from '../../../../context'
 import { SearchIco, SearchInput } from './styles'
 import React, { useContext } from 'react'
 

@@ -14,14 +14,13 @@ const ConversationContent = () => {
       <BgWrapper>
          <ConversationContainer>
             {list.map((msg, i) => (
-               <React.Fragment key={msg.id}>
-                  <Message
-                     content={msg.text}
-                     id={msg.id}
-                     role={msg.role}
-                     date={msg.createdAt}
-                  />
-               </React.Fragment>
+               <Message
+                  key={msg.id}
+                  content={msg.text}
+                  id={msg.id}
+                  role={msg.role}
+                  date={msg.createdAt}
+               />
             ))}
             <ConversationInput />
          </ConversationContainer>
