@@ -17,6 +17,7 @@ import { IGlobalState } from '../../models/storeModels'
 const initialState: IMessageState = {
    messages: [],
    loading: false,
+   interlocutorLoading: false,
    error: null,
 }
 
@@ -138,13 +139,13 @@ const messageSlice = createSlice({
             }
          )
          .addCase(getInterlocutorResponse.pending, (state) => {
-            state.loading = true
+            state.interlocutorLoading = true
             state.error = null
          })
          .addCase(
             getInterlocutorResponse.fulfilled,
             (state, action: PayloadAction<IMessage>) => {
-               state.loading = false
+               state.interlocutorLoading = false
                state.error = null
                state.messages.push(action.payload)
             }
@@ -152,7 +153,7 @@ const messageSlice = createSlice({
          .addCase(
             getInterlocutorResponse.rejected,
             (state, action: PayloadAction<any>) => {
-               state.loading = false
+               state.interlocutorLoading = false
                state.error = action.payload
             }
          )
@@ -162,4 +163,6 @@ const messageSlice = createSlice({
 export const { setMessages, setLoading } = messageSlice.actions
 export const selectMessages = (state: IGlobalState) => state.message.messages
 export const selectLoading = (state: IGlobalState) => state.message.loading
+export const selectInterlocutorLoading = (state: IGlobalState) =>
+   state.message.interlocutorLoading
 export default messageSlice.reducer

@@ -1,5 +1,5 @@
 import {
-   selectLoading,
+   selectInterlocutorLoading,
    selectMessages,
 } from '../../../../store/slices/messageSlice'
 import { useAppSelector, useScrollTop } from '../../../../hooks'
@@ -13,7 +13,9 @@ import React from 'react'
 
 const ConversationContent = () => {
    const list = useAppSelector((state: IGlobalState) => selectMessages(state))
-   const loading = useAppSelector((state: IGlobalState) => selectLoading(state))
+   const loading = useAppSelector((state: IGlobalState) =>
+      selectInterlocutorLoading(state)
+   )
    const containerRef = useScrollTop(list)
    const isFirstRender = useIsFirstRender()
 

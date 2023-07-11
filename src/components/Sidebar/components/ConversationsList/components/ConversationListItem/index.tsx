@@ -12,10 +12,14 @@ import {
    FirstRowContent,
    SecondRowContent,
 } from './styles'
+import {
+   selectInterlocutorLoading,
+   selectLoading,
+} from '../../../../../../store/slices/messageSlice'
 import { IConversation } from '../../../../../../models/storeModels/IConveration'
-import { selectLoading } from '../../../../../../store/slices/messageSlice'
 import { useAppDispatch, useAppSelector } from '../../../../../../hooks'
 import { formattedDate, truncateStr } from '../../../../../../utils'
+import TypingIndicator from '../../../../../common/TypingIndicator'
 import { IGlobalState } from '../../../../../../models/storeModels'
 import { CombinedState } from '@reduxjs/toolkit'
 import { Typography } from '@mui/material'
@@ -37,7 +41,9 @@ const ConversationsListItem: React.FC<IConversation> = (conversation) => {
       conversationId: string,
       selectedId: string
    ): boolean => conversationId === selectedId
-
+   const loading = useAppSelector((state: IGlobalState) =>
+      selectInterlocutorLoading(state)
+   )
    const selected = isSelectedConversation(id, currConversation.id)
 
    const handleConversationSelect = useCallback(
@@ -60,7 +66,13 @@ const ConversationsListItem: React.FC<IConversation> = (conversation) => {
                <Typography variant="h4">{name}</Typography>
                <Typography variant="subtitle1">{date}</Typography>
             </FirstRowContent>
-            <SecondRowContent variant="body2">{message}</SecondRowContent>
+            <SecondRowContent variant="body2">
+               {loading && selected ? (
+                  <TypingIndicator type="variant2" />
+               ) : (
+                  message
+               )}
+            </SecondRowContent>
          </ConversationListItemContent>
       </ConversationListItemContainer>
    )

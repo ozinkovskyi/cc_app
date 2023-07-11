@@ -31,18 +31,17 @@ const ConversationInput: React.FC = () => {
       if (messageContent && conversationId) {
          dispatch(addMessage({ conversationId, text: messageContent }))
             .then(() => {
-               dispatch(
+               setMessageContent('')
+               return dispatch(
                   getInterlocutorResponse({
                      conversationId,
                      text: messageContent,
                   })
                )
             })
-            .then(() => {
-               dispatch(fetchConversations())
-            })
-            .finally(() => {
-               setMessageContent('')
+            .then(() => dispatch(fetchConversations()))
+            .catch((error) => {
+               console.error('Error occurred:', error)
             })
       }
    }

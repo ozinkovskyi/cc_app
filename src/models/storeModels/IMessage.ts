@@ -20,5 +20,6 @@ export interface ILatestMessage {
 export interface IMessageState {
    messages: IMessage[]
    loading: boolean
+   interlocutorLoading: boolean
    error: string | null
 }
