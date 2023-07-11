@@ -35,7 +35,10 @@ export const useScrollToRef = (): {
    }, [])
 
    const scrollToRef = useCallback((id: string) => {
-      elementRefs.current[id]?.current?.scrollIntoView({ behavior: 'smooth' })
+      elementRefs.current[id]?.current?.scrollIntoView({
+         behavior: 'smooth',
+         block: 'center',
+      })
    }, [])
 
    return { createRef, scrollToRef }
