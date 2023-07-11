@@ -1,16 +1,10 @@
-import {
-   removeConversation,
-   selectedConversationId,
-} from '../../../../../../../store/slices/conversationSlice'
 import { IMenuItem } from '../../../../../../Sidebar/components/SidebarHeader/components/SiderbarMenu'
 import { ModalTypes } from '../../../../../../../models/storeModels/IModal'
 import { openModal } from '../../../../../../../store/slices/modalSlice'
-import { IGlobalState } from '../../../../../../../models/storeModels'
 import { DeleteIco, MoreIco, MoreMenuContainer } from './styles'
 import { useAppDispatch } from '../../../../../../../hooks'
 import { IconButton } from '@mui/material'
 import MoreMenuItem from './MoreMenuItem'
-import { useSelector } from 'react-redux'
 import React, { useState } from 'react'
 
 const MoreMenu = () => {

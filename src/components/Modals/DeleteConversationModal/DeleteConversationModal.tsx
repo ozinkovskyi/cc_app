@@ -2,7 +2,6 @@ import {
    fetchConversations,
    removeConversation,
    selectConversation,
-   selectedConversation,
    selectedConversationId,
 } from '../../../store/slices/conversationSlice'
 import {
