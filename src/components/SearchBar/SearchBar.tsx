@@ -31,6 +31,7 @@ const SearchBar: React.FC = () => {
    const isSearchBar: boolean = useAppSelector((state: IGlobalState) =>
       getIsSearchBar(state)
    )
+   //TODO:: replace method scrollToRef
    const { scrollToRef } = useContext(HomeContext)
 
    const dispatch = useAppDispatch()
