@@ -8,7 +8,7 @@ import { SidebarMenuContainer } from './styles'
 import { IconButton } from '@mui/material'
 import { MenuIco } from '../../styles'
 
-export interface ISidebarMenuItem {
+export interface IMenuItem {
    icon: ReactElement
    text: string
    onClick: () => void
@@ -26,7 +26,7 @@ const SidebarMenu = () => {
       setAnchorEl(null)
    }
 
-   const menuSchema: ISidebarMenuItem[] = [
+   const menuSchema: IMenuItem[] = [
       {
          icon: <ProfileIco />,
          text: 'Profile',

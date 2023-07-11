@@ -8,7 +8,8 @@ import { useAppDispatch, useAppSelector } from '../../hooks'
 import { styled } from '@mui/system'
 
 const MODALS: Record<ModalType, FC> = {
-   CREATE_CONVERSATION: lazy(() => import('./ConversationModal')),
+   CREATE_CONVERSATION: lazy(() => import('./CreateConversationModal')),
+   DELETE_CONVERSATION: lazy(() => import('./DeleteConversationModal')),
 }
 
 export const ModalContainer = styled(Modal)`

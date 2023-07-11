@@ -12,8 +12,9 @@ export interface IModalState {
    modalBody: IModalBody
 }
 
-export type ModalType = 'CREATE_CONVERSATION'
+export type ModalType = 'CREATE_CONVERSATION' | 'DELETE_CONVERSATION'
 
 export enum ModalTypes {
    CREATE_CONVERSATION = 'CREATE_CONVERSATION',
+   DELETE_CONVERSATION = 'DELETE_CONVERSATION',
 }

@@ -13,7 +13,7 @@ import { closeModal } from '../../../store/slices/modalSlice'
 import { IGlobalState } from '../../../models/storeModels'
 import { Typography } from '@mui/material'
 
-const ConversationModal = () => {
+const CreateConversationModal = () => {
    const modal = useAppSelector((state: IGlobalState) => state.modal)
 
    const handleClose = () => {
@@ -54,4 +54,4 @@ const ConversationModal = () => {
    )
 }
 
-export default ConversationModal
+export default CreateConversationModal
