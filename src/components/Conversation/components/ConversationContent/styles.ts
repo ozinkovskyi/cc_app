@@ -1,6 +1,4 @@
 import { ReactComponent as Send } from '@material-design-icons/svg/filled/send.svg'
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore
 import bg from '../../../../assets/img/bg.png'
 import { device } from '../../../../theme'
 import { styled } from '@mui/system'

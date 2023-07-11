@@ -3,16 +3,18 @@ import {
    selectMessages,
 } from '../../../../store/slices/messageSlice'
 import { getIsSearchBar } from '../../../../store/slices/searchSlice'
-import useScrollToBottom, { useAppSelector } from '../../../../hooks'
+import { useAppSelector, useScrollToBottom } from '../../../../hooks'
+import { HomeContext } from '../../../../pages/Home/HomeContext'
 import TypingIndicator from '../../../common/TypingIndicator'
 import { IGlobalState } from '../../../../models/storeModels'
 import { BgWrapper, ConversationContainer } from './styles'
 import ConversationInput from '../ConversationInput'
+import React, { useContext, useEffect } from 'react'
 import { useIsFirstRender } from 'usehooks-ts'
-import React, { useEffect } from 'react'
 import Message from '../../../Message'
 
 const ConversationContent = () => {
+   const { createRef } = useContext(HomeContext)
    const list = useAppSelector((state: IGlobalState) => selectMessages(state))
    const loading = useAppSelector((state: IGlobalState) =>
       selectInterlocutorLoading(state)
@@ -25,7 +27,7 @@ const ConversationContent = () => {
 
    useEffect(() => {
       scrollToBottom()
-   }, [loading])
+   }, [scrollToBottom, loading])
 
    return (
       <BgWrapper>
@@ -37,6 +39,7 @@ const ConversationContent = () => {
                   id={msg.id}
                   role={msg.role}
                   date={msg.createdAt}
+                  ref={createRef(msg.id)}
                />
             ))}
             {loading && !isFirstRender && <TypingIndicator type={'variant1'} />}

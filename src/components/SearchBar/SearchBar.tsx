@@ -14,9 +14,10 @@ import {
 import { selectMessages } from '../../store/slices/messageSlice'
 import { IMessage } from '../../models/storeModels/IMessage'
 import { useAppDispatch, useAppSelector } from '../../hooks'
+import { HomeContext } from '../../pages/Home/HomeContext'
 import { IGlobalState } from '../../models/storeModels'
+import React, { ChangeEvent, useContext } from 'react'
 import { IconButton } from '@mui/material'
-import React, { ChangeEvent } from 'react'
 import Message from '../Message'
 
 const SearchBar: React.FC = () => {
@@ -26,10 +27,10 @@ const SearchBar: React.FC = () => {
    const list: IMessage[] = useAppSelector((state: IGlobalState) =>
       selectMessages(state)
    )
-
    const isSearchBar: boolean = useAppSelector((state: IGlobalState) =>
       getIsSearchBar(state)
    )
+   const { scrollToRef } = useContext(HomeContext)
 
    const dispatch = useAppDispatch()
 
@@ -67,6 +68,7 @@ const SearchBar: React.FC = () => {
                      id={msg.id}
                      role={msg.role}
                      date={msg.createdAt}
+                     onClick={() => scrollToRef(msg.id)}
                   />
                ))}
          </SearchBarContentContainer>

@@ -1,35 +1,29 @@
-import { IConversation } from '../../models/storeModels/IConveration'
-import { IGlobalState } from '../../models/storeModels'
-import React, { ReactNode, useState } from 'react'
-import { CombinedState } from '@reduxjs/toolkit'
-import { useSelector } from 'react-redux'
+import React, { ReactNode, RefObject } from 'react'
+import { useScrollToRef } from '../../hooks'
 
 interface HomeContextProps {
-   currentChat: string
-   setCurrentChat: React.Dispatch<React.SetStateAction<string>>
-   list: IConversation[]
+   createRef: (id: string) => RefObject<HTMLDivElement>
+   scrollToRef: (id: string) => void
 }
 
-const HomeContext = React.createContext<HomeContextProps | null>(null)
+const HomeContext = React.createContext<HomeContextProps>({
+   createRef: () => {
+      throw new Error('createRef function is not implemented')
+   },
+   scrollToRef: () => {
+      throw new Error('scrollToRef function is not implemented')
+   },
+})
 
 interface HomeProviderProps {
    children: ReactNode
 }
 
 function HomeProvider({ children }: HomeProviderProps) {
-   const [currentChat, setCurrentChat] = useState('')
-   const list = useSelector(
-      (state: CombinedState<IGlobalState>) => state.conversation.list
-   )
+   const { createRef, scrollToRef } = useScrollToRef()
 
    return (
-      <HomeContext.Provider
-         value={{
-            currentChat,
-            setCurrentChat,
-            list,
-         }}
-      >
+      <HomeContext.Provider value={{ createRef, scrollToRef }}>
          {children}
       </HomeContext.Provider>
    )

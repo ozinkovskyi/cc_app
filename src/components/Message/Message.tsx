@@ -7,17 +7,18 @@ import { IGlobalState } from '../../models/storeModels'
 import { MsgContainer, MsgWrapper } from './styles'
 import { Typography } from '@mui/material'
 import { useSelector } from 'react-redux'
-import React from 'react'
+import React, { forwardRef } from 'react'
 
 interface MessageProps {
    content: string
    id: string
    role: 'user' | 'assistant' | 'system'
    date: string
+   onClick?: () => void
 }
 
-const Message: React.FC<MessageProps> = React.memo(
-   ({ content, id, role, date }) => {
+const Message = forwardRef<HTMLDivElement, MessageProps>(
+   ({ content, id, role, date, onClick }, ref) => {
       const conversationId = useSelector((state: IGlobalState) =>
          selectedConversationId(state)
       )
@@ -34,7 +35,7 @@ const Message: React.FC<MessageProps> = React.memo(
       }
 
       return (
-         <MsgWrapper role={role}>
+         <MsgWrapper role={role} ref={ref} onClick={onClick}>
             <MsgContainer>
                <Typography variant="body1">
                   {searchText
@@ -49,5 +50,7 @@ const Message: React.FC<MessageProps> = React.memo(
       )
    }
 )
+
+Message.displayName = 'Message'
 
 export default Message
