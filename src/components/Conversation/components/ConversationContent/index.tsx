@@ -2,22 +2,26 @@ import {
    selectInterlocutorLoading,
    selectMessages,
 } from '../../../../store/slices/messageSlice'
-import { useAppSelector, useScrollTop } from '../../../../hooks'
+import useScrollToBottom, { useAppSelector } from '../../../../hooks'
 import TypingIndicator from '../../../common/TypingIndicator'
 import { IGlobalState } from '../../../../models/storeModels'
 import { BgWrapper, ConversationContainer } from './styles'
 import ConversationInput from '../ConversationInput'
 import { useIsFirstRender } from 'usehooks-ts'
+import React, { useEffect } from 'react'
 import Message from '../../../Message'
-import React from 'react'
 
 const ConversationContent = () => {
    const list = useAppSelector((state: IGlobalState) => selectMessages(state))
    const loading = useAppSelector((state: IGlobalState) =>
       selectInterlocutorLoading(state)
    )
-   const containerRef = useScrollTop(list)
+   const [containerRef, scrollToBottom] = useScrollToBottom()
    const isFirstRender = useIsFirstRender()
+
+   useEffect(() => {
+      scrollToBottom()
+   }, [loading])
 
    return (
       <BgWrapper>

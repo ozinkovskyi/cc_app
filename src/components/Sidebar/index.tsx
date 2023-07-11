@@ -27,11 +27,11 @@ const Sidebar: React.FC = React.memo(() => {
 
    const memoizedFetchConversations = useCallback(() => {
       dispatch(fetchConversations())
-   }, [])
+   }, [dispatch, fetchConversations])
 
    useEffect(() => {
       memoizedFetchConversations()
-   }, [])
+   }, [dispatch, fetchConversations])
 
    return (
       <SidebarProvider>

@@ -1,19 +1,24 @@
 import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../store'
 
-import { useRef, useEffect } from 'react'
+import { useRef, useCallback, MutableRefObject } from 'react'
 
 export const useAppDispatch = () => useDispatch<AppDispatch>()
 export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector
 
-export const useScrollTop = (dependency: any) => {
-   const ref = useRef<HTMLDivElement>(null)
+const useScrollToBottom = (): [
+   MutableRefObject<HTMLElement | null>,
+   () => void
+] => {
+   const ref = useRef<HTMLElement | null>(null)
 
-   useEffect(() => {
+   const scrollToBottom = useCallback(() => {
       if (ref.current) {
          ref.current.scrollTop = ref.current.scrollHeight
       }
-   }, [dependency])
+   }, [])
 
-   return ref
+   return [ref, scrollToBottom]
 }
+
+export default useScrollToBottom
