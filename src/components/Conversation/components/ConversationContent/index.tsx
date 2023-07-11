@@ -1,8 +1,8 @@
 import {
-   getIsSearchBar,
    selectInterlocutorLoading,
    selectMessages,
 } from '../../../../store/slices/messageSlice'
+import { getIsSearchBar } from '../../../../store/slices/searchSlice'
 import useScrollToBottom, { useAppSelector } from '../../../../hooks'
 import TypingIndicator from '../../../common/TypingIndicator'
 import { IGlobalState } from '../../../../models/storeModels'

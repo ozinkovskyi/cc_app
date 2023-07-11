@@ -1,11 +1,40 @@
 import { InputAdornment } from '@mui/material'
 
-import { SidebarContext } from '../../../../context'
+import {
+   getConversationSearchText,
+   setFilteredConversationList,
+   updateConversationSearchText,
+} from '../../../../../../store/slices/searchSlice'
+import { IConversation } from '../../../../../../models/storeModels/IConveration'
+import { useAppDispatch, useAppSelector } from '../../../../../../hooks'
+import { IGlobalState } from '../../../../../../models/storeModels'
+import React, { ChangeEvent, useEffect } from 'react'
 import { SearchIco, SearchInput } from './styles'
-import React, { useContext } from 'react'
+import { CombinedState } from '@reduxjs/toolkit'
 
-const SidebarSearch = () => {
-   const { searchText, handleConversationSearch } = useContext(SidebarContext)
+const SidebarSearch: React.FC = () => {
+   const searchText: string = useAppSelector((state: IGlobalState) =>
+      getConversationSearchText(state)
+   )
+   const list = useAppSelector(
+      (state: CombinedState<IGlobalState>) => state.conversation.list
+   )
+   const filteredList = list.filter((conversation: IConversation) =>
+      conversation.interlocutor.name
+         .toLowerCase()
+         .includes(searchText.toLowerCase())
+   )
+   const dispatch = useAppDispatch()
+
+   useEffect(() => {
+      dispatch(setFilteredConversationList(filteredList))
+   }, [dispatch, filteredList])
+
+   const handleConversationSearch = (
+      e: ChangeEvent<HTMLInputElement>
+   ): void => {
+      dispatch(updateConversationSearchText(e.target.value))
+   }
 
    return (
       <SearchInput

@@ -1,4 +1,4 @@
-import { toggleSearchBar } from '../../../../../../../store/slices/messageSlice'
+import { toggleSearchBar } from '../../../../../../../store/slices/searchSlice'
 import { useAppDispatch } from '../../../../../../../hooks'
 import { IconButton } from '@mui/material'
 import { SearchIco } from './styles'

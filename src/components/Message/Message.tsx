@@ -1,9 +1,10 @@
 import { selectedConversationId } from '../../store/slices/conversationSlice'
+import { getMessageSearchText } from '../../store/slices/searchSlice'
 import { formattedDate, highlightSearchText } from '../../utils'
 import { removeMessage } from '../../store/slices/messageSlice'
+import { useAppDispatch, useAppSelector } from '../../hooks'
 import { IGlobalState } from '../../models/storeModels'
 import { MsgContainer, MsgWrapper } from './styles'
-import { useAppDispatch } from '../../hooks'
 import { Typography } from '@mui/material'
 import { useSelector } from 'react-redux'
 import React from 'react'
@@ -13,13 +14,15 @@ interface MessageProps {
    id: string
    role: 'user' | 'assistant' | 'system'
    date: string
-   searchText?: string
 }
 
 const Message: React.FC<MessageProps> = React.memo(
-   ({ content, id, role, date, searchText }) => {
+   ({ content, id, role, date }) => {
       const conversationId = useSelector((state: IGlobalState) =>
          selectedConversationId(state)
+      )
+      const searchText: string = useAppSelector((state: IGlobalState) =>
+         getMessageSearchText(state)
       )
 
       const dispatch = useAppDispatch()

@@ -80,9 +80,6 @@ const messageSlice = createSlice({
       setLoading: (state, action: PayloadAction<boolean>) => {
          state.loading = action.payload
       },
-      toggleSearchBar: (state, action: PayloadAction<boolean>) => {
-         state.isSearchBar = action.payload
-      },
    },
    extraReducers: (builder) => {
       builder
@@ -164,8 +161,7 @@ const messageSlice = createSlice({
    },
 })
 
-export const { setMessages, setLoading, toggleSearchBar } = messageSlice.actions
-export const getIsSearchBar = (state: IGlobalState) => state.message.isSearchBar
+export const { setMessages, setLoading } = messageSlice.actions
 export const selectMessages = (state: IGlobalState) => state.message.messages
 export const selectLoading = (state: IGlobalState) => state.message.loading
 export const selectInterlocutorLoading = (state: IGlobalState) =>

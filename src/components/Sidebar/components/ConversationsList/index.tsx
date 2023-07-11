@@ -1,11 +1,15 @@
+import { getConversationFilteredList } from '../../../../store/slices/searchSlice'
 import { IConversation } from '../../../../models/storeModels/IConveration'
 import ConversationsListItem from './components/ConversationListItem'
+import { IGlobalState } from '../../../../models/storeModels'
 import { ConversationListContainer } from './styles'
-import { SidebarContext } from '../../context'
-import React, { useContext } from 'react'
+import { useAppSelector } from '../../../../hooks'
+import React from 'react'
 
 const ConversationsList: React.FC = () => {
-   const { filteredList } = useContext(SidebarContext)
+   const filteredList = useAppSelector((state: IGlobalState) =>
+      getConversationFilteredList(state)
+   )
 
    return (
       <ConversationListContainer>

@@ -1,39 +1,45 @@
 import {
+   getIsSearchBar,
+   getMessageSearchText,
+   toggleSearchBar,
+   updateMessageSearchText,
+} from '../../store/slices/searchSlice'
+import {
    CloseIco,
    SearchBarContainer,
    SearchBarContentContainer,
    SearchBarHeaderContainer,
    SearchInput,
 } from './styles'
-import {
-   getIsSearchBar,
-   selectMessages,
-   toggleSearchBar,
-} from '../../store/slices/messageSlice'
+import { selectMessages } from '../../store/slices/messageSlice'
 import { IMessage } from '../../models/storeModels/IMessage'
 import { useAppDispatch, useAppSelector } from '../../hooks'
 import { IGlobalState } from '../../models/storeModels'
-import React, { ChangeEvent, useState } from 'react'
 import { IconButton } from '@mui/material'
+import React, { ChangeEvent } from 'react'
 import Message from '../Message'
 
 const SearchBar: React.FC = () => {
-   const [searchText, setSearchText] = useState<string>('')
+   const searchText: string = useAppSelector((state: IGlobalState) =>
+      getMessageSearchText(state)
+   )
    const list: IMessage[] = useAppSelector((state: IGlobalState) =>
       selectMessages(state)
    )
+
    const isSearchBar: boolean = useAppSelector((state: IGlobalState) =>
       getIsSearchBar(state)
    )
+
    const dispatch = useAppDispatch()
 
    const handleMessageSearch = (e: ChangeEvent<HTMLInputElement>): void => {
-      setSearchText(e.target.value)
+      dispatch(updateMessageSearchText(e.target.value))
    }
 
    const handleToggle = () => {
       dispatch(toggleSearchBar(false))
-      setSearchText('')
+      dispatch(updateMessageSearchText(''))
    }
 
    const filteredMessageList: IMessage[] = list.filter((msg: IMessage) =>
@@ -61,7 +67,6 @@ const SearchBar: React.FC = () => {
                      id={msg.id}
                      role={msg.role}
                      date={msg.createdAt}
-                     searchText={searchText}
                   />
                ))}
          </SearchBarContentContainer>

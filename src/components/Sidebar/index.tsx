@@ -10,7 +10,6 @@ import { IGlobalState } from '../../models/storeModels'
 import SidebarHeader from './components/SidebarHeader'
 import { CombinedState } from '@reduxjs/toolkit'
 import { useMediaQuery } from '@mui/material'
-import { SidebarProvider } from './context'
 import { SidebarContainer } from './styles'
 import { useHover } from 'usehooks-ts'
 import { device } from '../../theme'
@@ -34,13 +33,11 @@ const Sidebar: React.FC = React.memo(() => {
    }, [dispatch, fetchConversations])
 
    return (
-      <SidebarProvider>
-         <SidebarContainer hidden={hidden} ref={hoverRef}>
-            <SidebarHeader />
-            <ConversationsList />
-            <CreateConversationBtn isHover={isHover} />
-         </SidebarContainer>
-      </SidebarProvider>
+      <SidebarContainer hidden={hidden} ref={hoverRef}>
+         <SidebarHeader />
+         <ConversationsList />
+         <CreateConversationBtn isHover={isHover} />
+      </SidebarContainer>
    )
 })
 

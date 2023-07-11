@@ -1,8 +1,9 @@
 import { ReactComponent as ProfileIco } from '@material-design-icons/svg/filled/manage_accounts.svg'
 import { ReactComponent as SettingsIco } from '@material-design-icons/svg/filled/settings.svg'
 import { ReactComponent as ExitIco } from '@material-design-icons/svg/filled/exit_to_app.svg'
-import React, { ReactElement, useContext, useState } from 'react'
-import { SidebarContext } from '../../../../context'
+import { logoutUser } from '../../../../../../store/slices/userSlice'
+import { useAppDispatch } from '../../../../../../hooks'
+import React, { ReactElement, useState } from 'react'
 import SidebarMenuItem from '../SidebarMenuItem'
 import { SidebarMenuContainer } from './styles'
 import { IconButton } from '@mui/material'
@@ -15,8 +16,17 @@ export interface IMenuItem {
 }
 
 const SidebarMenu = () => {
-   const { handleLogout } = useContext(SidebarContext)
    const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
+   const dispatch = useAppDispatch()
+
+   const handleLogout = async () => {
+      try {
+         await dispatch(logoutUser()).unwrap()
+         window.location.reload()
+      } catch (e) {
+         console.error(e)
+      }
+   }
 
    const handleOpen = (event: React.MouseEvent<HTMLButtonElement>) => {
       setAnchorEl(event.currentTarget)
