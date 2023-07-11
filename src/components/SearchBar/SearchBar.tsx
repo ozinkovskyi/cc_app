@@ -1,16 +1,17 @@
 import {
-   getIsSearchBar,
-   getMessageSearchText,
-   toggleSearchBar,
-   updateMessageSearchText,
-} from '../../store/slices/searchSlice'
-import {
    CloseIco,
+   CountContainer,
    SearchBarContainer,
    SearchBarContentContainer,
    SearchBarHeaderContainer,
    SearchInput,
 } from './styles'
+import {
+   getIsSearchBar,
+   getMessageSearchText,
+   toggleSearchBar,
+   updateMessageSearchText,
+} from '../../store/slices/searchSlice'
 import { selectMessages } from '../../store/slices/messageSlice'
 import { IMessage } from '../../models/storeModels/IMessage'
 import { useAppDispatch, useAppSelector } from '../../hooks'
@@ -60,6 +61,11 @@ const SearchBar: React.FC = () => {
             />
          </SearchBarHeaderContainer>
          <SearchBarContentContainer>
+            <CountContainer variant={'body2'}>
+               {filteredMessageList.length && searchText
+                  ? `${filteredMessageList.length} messages found`
+                  : 'No messages found'}
+            </CountContainer>
             {searchText &&
                filteredMessageList.map((msg) => (
                   <Message

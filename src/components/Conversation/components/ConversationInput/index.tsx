@@ -7,10 +7,11 @@ import {
    fetchConversations,
    selectedConversationId,
 } from '../../../../store/slices/conversationSlice'
+import { getIsSearchBar } from '../../../../store/slices/searchSlice'
+import { useAppDispatch, useAppSelector } from '../../../../hooks'
 import React, { ChangeEvent, useEffect, useState } from 'react'
 import { IGlobalState } from '../../../../models/storeModels'
 import { SendBtn } from '../ConversationContent/styles'
-import { useAppDispatch } from '../../../../hooks'
 import { useSelector } from 'react-redux'
 import { CustomInput } from './styles'
 
@@ -18,6 +19,9 @@ const ConversationInput: React.FC = () => {
    const [messageContent, setMessageContent] = useState<string>('')
    const conversationId = useSelector((state: IGlobalState) =>
       selectedConversationId(state)
+   )
+   const isSearchBar: boolean = useAppSelector((state: IGlobalState) =>
+      getIsSearchBar(state)
    )
    const dispatch = useAppDispatch()
 
@@ -59,6 +63,7 @@ const ConversationInput: React.FC = () => {
             placeholder="Send a message…"
             value={messageContent}
             onChange={handleMessageChange}
+            isSearchBar={isSearchBar}
          />
          <SendBtn onClick={handleMessageSubmit} hidden={!messageContent}>
             Send

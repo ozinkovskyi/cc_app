@@ -1,5 +1,5 @@
 import { ReactComponent as Close } from '@material-design-icons/svg/filled/close.svg'
-import { Box, Input } from '@mui/material'
+import { Box, Input, Typography } from '@mui/material'
 import { styled } from '@mui/system'
 import { device } from '../../theme'
 
@@ -42,6 +42,10 @@ export const SearchBarContentContainer = styled(Box)`
    height: 100%;
    overflow: auto;
    box-sizing: border-box;
+`
+
+export const CountContainer = styled(Typography)`
+   padding: 18px;
 `
 
 export const CloseIco = styled(Close)`

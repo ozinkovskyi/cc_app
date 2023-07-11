@@ -2,9 +2,10 @@ import { device } from '../../../../theme'
 import { Input } from '@mui/material'
 import { styled } from '@mui/system'
 
-export const CustomInput = styled(Input)`
+export const CustomInput = styled(Input)<{ isSearchBar: boolean }>`
    background-color: ${({ theme }) => theme.palette.gray.secondary};
-   width: calc(100% - 200px);
+   width: ${({ isSearchBar }) =>
+      isSearchBar ? 'calc(100% - 48px)' : 'calc(100% - 200px)'};
    height: 60px;
    border-radius: 16px;
    padding: 16px 22px;
