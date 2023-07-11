@@ -49,6 +49,10 @@ const palette: IPalette = {
       primary: '#2E2D88',
       secondary: '#fae69e',
    },
+   lime: {
+      primary: '#FFFF00',
+      secondary: '#fae69e',
+   },
    coral: {
       primary: '#E65447',
    },

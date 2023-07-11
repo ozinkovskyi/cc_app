@@ -28,5 +28,6 @@ export interface IPalette {
    white: IColor
    blue: IColor
    coral: IColor
+   lime: IColor
    border: string
 }

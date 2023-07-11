@@ -33,6 +33,7 @@ const SearchBar: React.FC = () => {
 
    const handleToggle = () => {
       dispatch(toggleSearchBar(false))
+      setSearchText('')
    }
 
    const filteredMessageList: IMessage[] = list.filter((msg: IMessage) =>
@@ -60,6 +61,7 @@ const SearchBar: React.FC = () => {
                      id={msg.id}
                      role={msg.role}
                      date={msg.createdAt}
+                     searchText={searchText}
                   />
                ))}
          </SearchBarContentContainer>
