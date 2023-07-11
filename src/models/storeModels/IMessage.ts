@@ -21,5 +21,6 @@ export interface IMessageState {
    messages: IMessage[]
    loading: boolean
    interlocutorLoading: boolean
+   isSearchBar: boolean
    error: string | null
 }

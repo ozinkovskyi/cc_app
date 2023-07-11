@@ -20,11 +20,12 @@ export const SendBtn = styled(Send)<{ hidden: boolean }>`
    }
 `
 
-export const ConversationContainer = styled(Box)`
+export const ConversationContainer = styled(Box)<{ isSearchBar: boolean }>`
    display: flex;
    flex-direction: column;
    width: 100%;
-   padding: 24px 100px 0 100px;
+   padding: ${({ isSearchBar }) =>
+      isSearchBar ? '24px 24px 0 24px' : '24px 100px 0 100px'};
    height: 100%;
    overflow: auto;
    box-sizing: border-box;

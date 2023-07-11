@@ -1,4 +1,5 @@
 import {
+   getIsSearchBar,
    selectInterlocutorLoading,
    selectMessages,
 } from '../../../../store/slices/messageSlice'
@@ -16,6 +17,9 @@ const ConversationContent = () => {
    const loading = useAppSelector((state: IGlobalState) =>
       selectInterlocutorLoading(state)
    )
+   const isSearchBar: boolean = useAppSelector((state: IGlobalState) =>
+      getIsSearchBar(state)
+   )
    const [containerRef, scrollToBottom] = useScrollToBottom()
    const isFirstRender = useIsFirstRender()
 
@@ -25,7 +29,7 @@ const ConversationContent = () => {
 
    return (
       <BgWrapper>
-         <ConversationContainer ref={containerRef}>
+         <ConversationContainer ref={containerRef} isSearchBar={isSearchBar}>
             {list.map((msg) => (
                <Message
                   key={msg.id}

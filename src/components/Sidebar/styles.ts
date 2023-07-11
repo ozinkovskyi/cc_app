@@ -10,6 +10,7 @@ export const SidebarContainer = styled(Box)<{ hidden: boolean }>`
    box-sizing: border-box;
    position: relative;
    display: ${({ hidden }) => (hidden ? 'none' : 'flex')};
+   border-right: 1px solid ${({ theme }) => theme.palette.gray.secondary};
    @media ${device.xs.max} {
       width: 100%;
    }
