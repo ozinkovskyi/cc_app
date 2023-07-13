@@ -8,7 +8,7 @@ import {
 } from './styles'
 import {
    getIsSearchBar,
-   getMessageSearchText,
+   selectSearchText,
    toggleSearchBar,
    updateMessageSearchText,
 } from '../../store/slices/searchSlice'
@@ -22,9 +22,7 @@ import { IconButton } from '@mui/material'
 import Message from '../Message'
 
 const SearchBar: React.FC = () => {
-   const searchText: string = useAppSelector((state: IGlobalState) =>
-      getMessageSearchText(state)
-   )
+   const searchText: string = useAppSelector(selectSearchText)
    const list: IMessage[] = useAppSelector((state: IGlobalState) =>
       selectMessages(state)
    )

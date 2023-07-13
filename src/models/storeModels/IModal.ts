@@ -1,4 +1,4 @@
-import { FormEvent } from 'react'
+import { FormEvent, MouseEventHandler } from 'react'
 
 export interface IModalBody {
    title: string | null
@@ -8,13 +8,17 @@ export interface IModalBody {
 export interface IModalState {
    open: boolean
    type: ModalType | null
-   onClick?: ((e: FormEvent) => void) | null
+   onClick?: (() => void) | null
    modalBody: IModalBody
 }
 
-export type ModalType = 'CREATE_CONVERSATION' | 'DELETE_CONVERSATION'
+export type ModalType =
+   | 'CREATE_CONVERSATION'
+   | 'DELETE_CONVERSATION'
+   | 'DELETE_MESSAGE'
 
 export enum ModalTypes {
    CREATE_CONVERSATION = 'CREATE_CONVERSATION',
    DELETE_CONVERSATION = 'DELETE_CONVERSATION',
+   DELETE_MESSAGE = 'DELETE_MESSAGE',
 }

@@ -25,7 +25,7 @@ const MoreMenu = () => {
             open: true,
             type: ModalTypes.DELETE_CONVERSATION,
             modalBody: {
-               title: 'Are you sure ?',
+               title: 'Are you sure to want to delete this conversation?',
                children: null,
             },
          })

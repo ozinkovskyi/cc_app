@@ -60,7 +60,7 @@ const DeleteConversationModal = () => {
          <CloseBtn onClick={handleClose}>
             <CloseIco />
          </CloseBtn>
-         <Typography variant="h3">{modal.modalBody.title}</Typography>
+         <Typography variant="h4">{modal.modalBody.title}</Typography>
          <DeleteConversationBtnWrapper>
             <DeleteConversation>
                <Typography variant="button" onClick={deleteConversationById}>

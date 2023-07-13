@@ -10,6 +10,7 @@ import { styled } from '@mui/system'
 const MODALS: Record<ModalType, FC> = {
    CREATE_CONVERSATION: lazy(() => import('./CreateConversationModal')),
    DELETE_CONVERSATION: lazy(() => import('./DeleteConversationModal')),
+   DELETE_MESSAGE: lazy(() => import('./DeleteMessageModal')),
 }
 
 export const ModalContainer = styled(Modal)`

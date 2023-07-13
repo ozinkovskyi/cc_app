@@ -1,6 +1,6 @@
+import { createSelector, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { IConversation } from '../../models/storeModels/IConveration'
 import { ISearchState } from '../../models/storeModels/ISearch'
-import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { IGlobalState } from '../../models/storeModels'
 
 const initialState: ISearchState = {
@@ -40,8 +40,11 @@ export const {
    setFilteredConversationList,
 } = searchSlice.actions
 export const getIsSearchBar = (state: IGlobalState) => state.search.isSearchBar
-export const getMessageSearchText = (state: IGlobalState) =>
-   state.search.messageSearchText
+
+export const selectSearchText = createSelector(
+   (state: IGlobalState) => state,
+   (state) => state.search.messageSearchText
+)
 export const getConversationSearchText = (state: IGlobalState) =>
    state.search.conversationSearchText
 export const getConversationFilteredList = (state: IGlobalState) =>
