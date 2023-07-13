@@ -13,9 +13,7 @@ import { SearchIco, SearchInput } from './styles'
 import { CombinedState } from '@reduxjs/toolkit'
 
 const SidebarSearch: React.FC = () => {
-   const searchText: string = useAppSelector((state: IGlobalState) =>
-      getConversationSearchText(state)
-   )
+   const searchText: string = useAppSelector(getConversationSearchText)
    const list = useAppSelector(
       (state: CombinedState<IGlobalState>) => state.conversation.list
    )

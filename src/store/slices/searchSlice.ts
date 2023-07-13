@@ -39,15 +39,23 @@ export const {
    updateConversationSearchText,
    setFilteredConversationList,
 } = searchSlice.actions
-export const getIsSearchBar = (state: IGlobalState) => state.search.isSearchBar
-
+export const getIsSearchBar = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.search.isSearchBar
+)
 export const selectSearchText = createSelector(
    (state: IGlobalState) => state,
    (state) => state.search.messageSearchText
 )
-export const getConversationSearchText = (state: IGlobalState) =>
-   state.search.conversationSearchText
-export const getConversationFilteredList = (state: IGlobalState) =>
-   state.search.filteredConversationList
+
+export const getConversationSearchText = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.search.conversationSearchText
+)
+
+export const getConversationFilteredList = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.search.filteredConversationList
+)
 
 export default searchSlice.reducer

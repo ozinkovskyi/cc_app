@@ -15,13 +15,9 @@ import Message from '../../../Message'
 
 const ConversationContent = () => {
    const { createRef } = useContext(HomeContext)
-   const list = useAppSelector((state: IGlobalState) => selectMessages(state))
-   const loading = useAppSelector((state: IGlobalState) =>
-      selectInterlocutorLoading(state)
-   )
-   const isSearchBar: boolean = useAppSelector((state: IGlobalState) =>
-      getIsSearchBar(state)
-   )
+   const list = useAppSelector(selectMessages)
+   const loading = useAppSelector(selectInterlocutorLoading)
+   const isSearchBar: boolean = useAppSelector(getIsSearchBar)
    const [containerRef, scrollToBottom] = useScrollToBottom()
    const isFirstRender = useIsFirstRender()
 

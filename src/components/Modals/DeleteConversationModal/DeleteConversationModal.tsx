@@ -20,9 +20,7 @@ import React from 'react'
 
 const DeleteConversationModal = () => {
    const modal = useAppSelector((state: IGlobalState) => state.modal)
-   const conversationId = useAppSelector((state: IGlobalState) =>
-      selectedConversationId(state)
-   )
+   const conversationId = useAppSelector(selectedConversationId)
    const initConversation: IConversation = {
       id: '',
       user_id: '',

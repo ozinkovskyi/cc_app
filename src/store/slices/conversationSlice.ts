@@ -12,7 +12,12 @@ import {
    deleteConversation,
    getAllConversations,
 } from '../../services/api/conversationApi'
-import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
+import {
+   createAsyncThunk,
+   createSelector,
+   createSlice,
+   PayloadAction,
+} from '@reduxjs/toolkit'
 import { IGlobalState } from '../../models/storeModels'
 
 const initialState: IConversationState & ConversationLoadingStatus = {
@@ -147,12 +152,22 @@ const conversationSlice = createSlice({
 })
 export const { selectConversation, moveBackToList, setPrevConversationId } =
    conversationSlice.actions
-export const selectedConversation = (state: IGlobalState) =>
-   state.conversation.selectedConversation
-export const selectedConversationId = (state: IGlobalState) =>
-   state.conversation.selectedConversation.id
-export const getPrevConversationId = (state: IGlobalState) =>
-   state.conversation.prevConversationId
-export const getBackToList = (state: IGlobalState) =>
-   state.conversation.backToList
+export const selectedConversation = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.conversation.selectedConversation
+)
+export const selectedConversationId = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.conversation.selectedConversation.id
+)
+
+export const getPrevConversationId = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.conversation.prevConversationId
+)
+
+export const getBackToList = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.conversation.backToList
+)
 export default conversationSlice.reducer

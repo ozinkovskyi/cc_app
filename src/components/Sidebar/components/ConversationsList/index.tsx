@@ -7,9 +7,7 @@ import { useAppSelector } from '../../../../hooks'
 import React from 'react'
 
 const ConversationsList: React.FC = () => {
-   const filteredList = useAppSelector((state: IGlobalState) =>
-      getConversationFilteredList(state)
-   )
+   const filteredList = useAppSelector(getConversationFilteredList)
 
    return (
       <ConversationListContainer>

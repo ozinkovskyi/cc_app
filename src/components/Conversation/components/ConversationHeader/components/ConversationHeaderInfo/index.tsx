@@ -4,22 +4,17 @@ import {
 } from '../../../../../../store/slices/conversationSlice'
 import { IConversation } from '../../../../../../models/storeModels/IConveration'
 import { useAppDispatch, useAppSelector } from '../../../../../../hooks'
-import { IGlobalState } from '../../../../../../models/storeModels'
 import { ConversationAvatar, HeaderInfoWrapper } from './styles'
 import { ArrowWrapper, BackArrow } from '../../styles'
-import { CombinedState } from '@reduxjs/toolkit'
 import { Typography } from '@mui/material'
 import React from 'react'
 
 const ConversationHeaderInfo = () => {
-   const currConversation: IConversation = useAppSelector(
-      (state: CombinedState<IGlobalState>) => selectedConversation(state)
-   )
+   const dispatch = useAppDispatch()
+   const currConversation: IConversation = useAppSelector(selectedConversation)
    const {
       interlocutor: { name, img },
    } = currConversation || {}
-
-   const dispatch = useAppDispatch()
 
    const handleBack = () => {
       dispatch(moveBackToList(true))

@@ -17,12 +17,8 @@ import { CustomInput } from './styles'
 
 const ConversationInput: React.FC = () => {
    const [messageContent, setMessageContent] = useState<string>('')
-   const conversationId = useSelector((state: IGlobalState) =>
-      selectedConversationId(state)
-   )
-   const isSearchBar: boolean = useAppSelector((state: IGlobalState) =>
-      getIsSearchBar(state)
-   )
+   const conversationId = useSelector(selectedConversationId)
+   const isSearchBar: boolean = useAppSelector(getIsSearchBar)
    const dispatch = useAppDispatch()
 
    useEffect(() => {

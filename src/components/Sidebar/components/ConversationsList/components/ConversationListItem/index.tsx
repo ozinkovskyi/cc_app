@@ -3,7 +3,6 @@ import {
    selectConversation,
    setPrevConversationId,
    selectedConversation,
-   getPrevConversationId,
 } from '../../../../../../store/slices/conversationSlice'
 import {
    AvatarImg,
@@ -12,16 +11,12 @@ import {
    FirstRowContent,
    SecondRowContent,
 } from './styles'
-import {
-   selectInterlocutorLoading,
-   selectLoading,
-} from '../../../../../../store/slices/messageSlice'
+import { selectInterlocutorLoading } from '../../../../../../store/slices/messageSlice'
 import { IConversation } from '../../../../../../models/storeModels/IConveration'
 import { useAppDispatch, useAppSelector } from '../../../../../../hooks'
 import { formattedDate, truncateStr } from '../../../../../../utils'
 import TypingIndicator from '../../../../../common/TypingIndicator'
 import { IGlobalState } from '../../../../../../models/storeModels'
-import { CombinedState } from '@reduxjs/toolkit'
 import { Typography } from '@mui/material'
 import React, { useCallback } from 'react'
 
@@ -34,16 +29,12 @@ const ConversationsListItem: React.FC<IConversation> = (conversation) => {
    const message: string = text ? truncateStr(text, 70) : ''
    const date: string = createdAt ? formattedDate(createdAt) : ''
    const dispatch = useAppDispatch()
-   const currConversation: IConversation = useAppSelector(
-      (state: CombinedState<IGlobalState>) => selectedConversation(state)
-   )
+   const currConversation: IConversation = useAppSelector(selectedConversation)
    const isSelectedConversation = (
       conversationId: string,
       selectedId: string
    ): boolean => conversationId === selectedId
-   const loading = useAppSelector((state: IGlobalState) =>
-      selectInterlocutorLoading(state)
-   )
+   const loading = useAppSelector(selectInterlocutorLoading)
    const selected = isSelectedConversation(id, currConversation.id)
 
    const handleConversationSelect = useCallback(

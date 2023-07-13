@@ -5,11 +5,17 @@ import {
    MenuItem,
    DeleteIco,
 } from './styles'
+import React, {
+   forwardRef,
+   useCallback,
+   useEffect,
+   useRef,
+   useState,
+} from 'react'
 import { IMenuItem } from '../Sidebar/components/SidebarHeader/components/SiderbarMenu'
 import { selectedConversationId } from '../../store/slices/conversationSlice'
 import { selectSearchText } from '../../store/slices/searchSlice'
 import { formattedDate, highlightSearchText } from '../../utils'
-import React, { forwardRef, useCallback, useState } from 'react'
 import { removeMessage } from '../../store/slices/messageSlice'
 import { ModalTypes } from '../../models/storeModels/IModal'
 import { useAppDispatch, useAppSelector } from '../../hooks'
@@ -35,9 +41,8 @@ const Message = forwardRef<HTMLDivElement, MessageProps>(
            }
          | undefined
       >()
-      const conversationId = useAppSelector((state: IGlobalState) =>
-         selectedConversationId(state)
-      )
+      const menuRef = useRef<HTMLDivElement>(null)
+      const conversationId = useAppSelector(selectedConversationId)
       const searchText: string = useAppSelector(selectSearchText)
 
       const dispatch = useAppDispatch()
@@ -75,6 +80,21 @@ const Message = forwardRef<HTMLDivElement, MessageProps>(
          handleClose()
       }
 
+      const handleOutsideClick = useCallback((e: MouseEvent) => {
+         if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+            setMenuOpen(false)
+         }
+      }, [])
+
+      useEffect(() => {
+         if (menuOpen) {
+            document.addEventListener('mousedown', handleOutsideClick)
+         }
+         return () => {
+            document.removeEventListener('mousedown', handleOutsideClick)
+         }
+      }, [menuOpen, handleOutsideClick])
+
       const menuSchema: IMenuItem[] = [
          {
             icon: <DeleteIco />,
@@ -84,7 +104,7 @@ const Message = forwardRef<HTMLDivElement, MessageProps>(
       ]
       return (
          <MsgWrapper role={role} ref={ref} onClick={onClick}>
-            <MsgContainer onContextMenu={handleContextMenu}>
+            <MsgContainer onContextMenu={handleContextMenu} ref={menuRef}>
                <Typography variant="body1">
                   {searchText
                      ? highlightSearchText(content, searchText)

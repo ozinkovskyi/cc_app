@@ -23,12 +23,8 @@ import Message from '../Message'
 
 const SearchBar: React.FC = () => {
    const searchText: string = useAppSelector(selectSearchText)
-   const list: IMessage[] = useAppSelector((state: IGlobalState) =>
-      selectMessages(state)
-   )
-   const isSearchBar: boolean = useAppSelector((state: IGlobalState) =>
-      getIsSearchBar(state)
-   )
+   const list: IMessage[] = useAppSelector(selectMessages)
+   const isSearchBar: boolean = useAppSelector(getIsSearchBar)
    const { scrollToRef } = useContext(HomeContext)
 
    const dispatch = useAppDispatch()

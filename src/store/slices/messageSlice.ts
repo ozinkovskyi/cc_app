@@ -4,11 +4,16 @@ import {
    IRemoveMessageResponse,
 } from '../../models/response/messageResponse'
 import {
+   createAsyncThunk,
+   createSelector,
+   createSlice,
+   PayloadAction,
+} from '@reduxjs/toolkit'
+import {
    createMessage,
    deleteMessage,
    getAllMessages,
 } from '../../services/api/messageApi'
-import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { IInterlocutorParams } from '../../models/storeModels/IInterlocutor'
 import { IMessage, IMessageState } from '../../models/storeModels/IMessage'
 import { generateAIResponse } from '../../services/api/interlocutorApi'
@@ -162,8 +167,18 @@ const messageSlice = createSlice({
 })
 
 export const { setMessages, setLoading } = messageSlice.actions
-export const selectMessages = (state: IGlobalState) => state.message.messages
-export const selectLoading = (state: IGlobalState) => state.message.loading
-export const selectInterlocutorLoading = (state: IGlobalState) =>
-   state.message.interlocutorLoading
+
+export const selectMessages = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.message.messages
+)
+export const selectLoading = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.message.loading
+)
+export const selectInterlocutorLoading = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.message.interlocutorLoading
+)
+
 export default messageSlice.reducer
