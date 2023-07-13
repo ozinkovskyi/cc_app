@@ -12,22 +12,29 @@ import {
    toggleSearchBar,
    updateMessageSearchText,
 } from '../../store/slices/searchSlice'
+import React, { ChangeEvent, useContext, useEffect, useRef } from 'react'
 import { selectMessages } from '../../store/slices/messageSlice'
 import { IMessage } from '../../models/storeModels/IMessage'
 import { useAppDispatch, useAppSelector } from '../../hooks'
 import { HomeContext } from '../../pages/Home/HomeContext'
 import { IGlobalState } from '../../models/storeModels'
-import React, { ChangeEvent, useContext } from 'react'
 import { IconButton } from '@mui/material'
 import Message from '../Message'
 
 const SearchBar: React.FC = () => {
+   const inputRef = useRef<HTMLInputElement>(null)
+   const isSearchBar: boolean = useAppSelector(getIsSearchBar)
    const searchText: string = useAppSelector(selectSearchText)
    const list: IMessage[] = useAppSelector(selectMessages)
-   const isSearchBar: boolean = useAppSelector(getIsSearchBar)
    const { scrollToRef } = useContext(HomeContext)
 
    const dispatch = useAppDispatch()
+
+   useEffect(() => {
+      if (isSearchBar && inputRef.current) {
+         inputRef.current.focus()
+      }
+   }, [isSearchBar])
 
    const handleMessageSearch = (e: ChangeEvent<HTMLInputElement>): void => {
       dispatch(updateMessageSearchText(e.target.value))
@@ -52,6 +59,7 @@ const SearchBar: React.FC = () => {
                disableUnderline
                placeholder="Search"
                value={searchText}
+               inputRef={inputRef}
             />
          </SearchBarHeaderContainer>
          <SearchBarContentContainer>
