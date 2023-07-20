@@ -2,6 +2,7 @@ import { CreateConversationBtnContainer, CreateIco } from './styles'
 import { ModalTypes } from '../../../../models/storeModels/IModal'
 import { openModal } from '../../../../store/slices/modalSlice'
 import { useAppDispatch } from '../../../../hooks'
+import { useSpring } from 'react-spring'
 import React from 'react'
 
 interface CreateConversationBtnProps {
@@ -11,7 +12,10 @@ const CreateConversationBtn: React.FC<CreateConversationBtnProps> = ({
    isHover,
 }) => {
    const dispatch = useAppDispatch()
-
+   const springProps = useSpring({
+      opacity: isHover ? 1 : 0,
+      transform: `translateY(${isHover ? '0%' : '50%'})`,
+   })
    const handleModal = () => {
       dispatch(
          openModal({
@@ -26,7 +30,11 @@ const CreateConversationBtn: React.FC<CreateConversationBtnProps> = ({
    }
 
    return (
-      <CreateConversationBtnContainer onClick={handleModal} hidden={!isHover}>
+      <CreateConversationBtnContainer
+         style={springProps}
+         onClick={handleModal}
+         hidden={!isHover}
+      >
          <CreateIco />
       </CreateConversationBtnContainer>
    )

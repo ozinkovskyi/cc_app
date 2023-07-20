@@ -1,8 +1,9 @@
 import { ReactComponent as PencilIco } from '@material-design-icons/svg/filled/create.svg'
 import { IconButton } from '@mui/material'
+import { animated } from 'react-spring'
 import { styled } from '@mui/system'
 
-export const CreateConversationBtnContainer = styled(IconButton)<{
+export const CreateConversationBtnContainer = styled(animated(IconButton))<{
    hidden: boolean
 }>`
    background: ${({ theme }) => theme.palette.blue.primary};
@@ -16,10 +17,12 @@ export const CreateConversationBtnContainer = styled(IconButton)<{
    position: absolute;
    top: ${({ hidden }) => (hidden ? '150%' : 'calc(100% - 78px)')};
    left: calc(100% - 78px);
-   transition: all 0.5s ease-in-out;
-   -moz-transition: all 0.5s ease-in-out;
-   -webkit-transition: all 0.5s ease-in-out;
-   -o-transition: all 0.5s ease-in-out;
+   opacity: ${({ hidden }) => (hidden ? '0' : '1')};
+   transform: translateY(${({ hidden }) => (hidden ? '20px' : '0')});
+   transition: transform 0.2s cubic-bezier(0.33, 0.63, 0.21, 0.74);
+   -moz-transition: transform 0.2s cubic-bezier(0.33, 0.63, 0.21, 0.74);
+   -webkit-transition: transform 0.2s cubic-bezier(0.33, 0.63, 0.21, 0.74);
+   -o-transition: transform 0.2s cubic-bezier(0.33, 0.63, 0.21, 0.74);
 `
 
 export const CreateIco = styled(PencilIco)`
