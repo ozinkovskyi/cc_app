@@ -19,10 +19,15 @@ export const CreateConversationBtnContainer = styled(animated(IconButton))<{
    left: calc(100% - 78px);
    opacity: ${({ hidden }) => (hidden ? '0' : '1')};
    transform: translateY(${({ hidden }) => (hidden ? '20px' : '0')});
-   transition: transform 0.2s cubic-bezier(0.33, 0.63, 0.21, 0.74);
-   -moz-transition: transform 0.2s cubic-bezier(0.33, 0.63, 0.21, 0.74);
-   -webkit-transition: transform 0.2s cubic-bezier(0.33, 0.63, 0.21, 0.74);
-   -o-transition: transform 0.2s cubic-bezier(0.33, 0.63, 0.21, 0.74);
+   transition: transform 0.1s cubic-bezier(0.33, 0.63, 0.21, 0.74);
+   -moz-transition: transform 0.1s cubic-bezier(0.33, 0.63, 0.21, 0.74);
+   -webkit-transition: transform 0.1s cubic-bezier(0.33, 0.63, 0.21, 0.74);
+   -o-transition: transform 0.1s cubic-bezier(0.33, 0.63, 0.21, 0.74);
+   z-index: 99;
+
+   &:hover {
+      background-color: ${({ theme }) => theme.palette.gray.secondary};
+   }
 `
 
 export const CreateIco = styled(PencilIco)`

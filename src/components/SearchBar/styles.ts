@@ -1,9 +1,10 @@
 import { ReactComponent as Close } from '@material-design-icons/svg/filled/close.svg'
 import { Box, Input, Typography } from '@mui/material'
+import { animated } from 'react-spring'
 import { styled } from '@mui/system'
 import { device } from '../../theme'
 
-export const SearchBarContainer = styled(Box)<{ hidden: boolean }>`
+export const SearchBarContainer = styled(animated(Box))<{ hidden: boolean }>`
    background-color: ${({ theme }) => theme.palette.black.secondary};
    padding: 8px;
    flex-direction: column;
@@ -12,6 +13,7 @@ export const SearchBarContainer = styled(Box)<{ hidden: boolean }>`
    position: relative;
    display: ${({ hidden }) => (hidden ? 'none' : 'flex')};
    border-left: 1px solid ${({ theme }) => theme.palette.gray.secondary};
+   transition: all 0.3s cubic-bezier(0.33, 0.63, 0.21, 0.74);
    @media ${device.xs.max} {
       width: 100%;
    }

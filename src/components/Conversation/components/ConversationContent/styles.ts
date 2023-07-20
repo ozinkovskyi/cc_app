@@ -1,6 +1,7 @@
 import { ReactComponent as Send } from '@material-design-icons/svg/filled/send.svg'
 import bg from '../../../../assets/img/bg.png'
 import { device } from '../../../../theme'
+import { animated } from 'react-spring'
 import { styled } from '@mui/system'
 import { Box } from '@mui/material'
 
@@ -18,7 +19,9 @@ export const SendBtn = styled(Send)<{ hidden: boolean }>`
    }
 `
 
-export const ConversationContainer = styled(Box)<{ isSearchBar: boolean }>`
+export const ConversationContainer = styled(animated(Box))<{
+   isSearchBar: boolean
+}>`
    display: flex;
    flex-direction: column;
    width: 100%;
@@ -28,6 +31,7 @@ export const ConversationContainer = styled(Box)<{ isSearchBar: boolean }>`
    overflow: auto;
    box-sizing: border-box;
    margin: 0 0 145px 0;
+   transition: all 0.3s cubic-bezier(0.33, 0.63, 0.21, 0.74);
    @media ${device.md.max} {
       padding: 24px 24px 0 24px;
    }
