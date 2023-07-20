@@ -17,7 +17,6 @@ import { selectMessages } from '../../store/slices/messageSlice'
 import { IMessage } from '../../models/storeModels/IMessage'
 import { useAppDispatch, useAppSelector } from '../../hooks'
 import { HomeContext } from '../../pages/Home/HomeContext'
-import { IGlobalState } from '../../models/storeModels'
 import { IconButton } from '@mui/material'
 import Message from '../Message'
 
