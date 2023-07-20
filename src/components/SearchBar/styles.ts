@@ -8,12 +8,12 @@ export const SearchBarContainer = styled(animated(Box))<{ hidden: boolean }>`
    background-color: ${({ theme }) => theme.palette.black.secondary};
    padding: 8px;
    flex-direction: column;
-   width: 430px;
+   width: ${({ hidden }) => (hidden ? '0' : '430px')};
    box-sizing: border-box;
    position: relative;
    display: ${({ hidden }) => (hidden ? 'none' : 'flex')};
    border-left: 1px solid ${({ theme }) => theme.palette.gray.secondary};
-   transition: all 0.3s cubic-bezier(0.33, 0.63, 0.21, 0.74);
+   transition: all 0.1s cubic-bezier(0.33, 0.63, 0.21, 0.74);
    @media ${device.xs.max} {
       width: 100%;
    }

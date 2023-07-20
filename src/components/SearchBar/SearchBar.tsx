@@ -18,6 +18,7 @@ import { IMessage } from '../../models/storeModels/IMessage'
 import { useAppDispatch, useAppSelector } from '../../hooks'
 import { HomeContext } from '../../pages/Home/HomeContext'
 import { IconButton } from '@mui/material'
+import { useSpring } from 'react-spring'
 import Message from '../Message'
 
 const SearchBar: React.FC = () => {
@@ -26,7 +27,10 @@ const SearchBar: React.FC = () => {
    const searchText: string = useAppSelector(selectSearchText)
    const list: IMessage[] = useAppSelector(selectMessages)
    const { scrollToRef } = useContext(HomeContext)
-
+   const springProps = useSpring({
+      opacity: isSearchBar ? 1 : 0,
+      left: isSearchBar ? '0%' : '-5%',
+   })
    const dispatch = useAppDispatch()
 
    useEffect(() => {
@@ -48,7 +52,7 @@ const SearchBar: React.FC = () => {
       msg.text.toLowerCase().includes(searchText.toLowerCase())
    )
    return (
-      <SearchBarContainer hidden={!isSearchBar}>
+      <SearchBarContainer hidden={!isSearchBar} style={springProps}>
          <SearchBarHeaderContainer>
             <IconButton onClick={handleToggle}>
                <CloseIco />
