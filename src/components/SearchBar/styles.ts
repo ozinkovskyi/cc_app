@@ -6,7 +6,7 @@ import { device } from '../../theme'
 
 export const SearchBarContainer = styled(animated(Box))<{ hidden: boolean }>`
    background-color: ${({ theme }) => theme.palette.black.secondary};
-   padding: 8px;
+   padding: 8px 0 8px 8px;
    flex-direction: column;
    width: ${({ hidden }) => (hidden ? '0' : '430px')};
    box-sizing: border-box;
@@ -44,6 +44,24 @@ export const SearchBarContentContainer = styled(Box)`
    height: 100%;
    overflow: auto;
    box-sizing: border-box;
+
+   ::-webkit-scrollbar {
+      width: 6px;
+   }
+
+   ::-webkit-scrollbar-thumb {
+      background-color: rgba(0, 0, 0, 0);
+   }
+
+   &:hover::-webkit-scrollbar-thumb {
+      background-color: rgba(128, 128, 128, 0.3);
+      border-radius: 6px;
+   }
+
+   ::-webkit-scrollbar-track {
+      background-color: transparent;
+   }
+   padding-right: 8px;
 `
 
 export const CountContainer = styled(Typography)`

@@ -35,6 +35,23 @@ export const ConversationContainer = styled(animated(Box))<{
    @media ${device.md.max} {
       padding: 24px 24px 0 24px;
    }
+
+   ::-webkit-scrollbar {
+      width: 6px;
+   }
+
+   ::-webkit-scrollbar-thumb {
+      background-color: rgba(0, 0, 0, 0);
+   }
+
+   &:hover::-webkit-scrollbar-thumb {
+      background-color: rgba(128, 128, 128, 0.3);
+      border-radius: 6px;
+   }
+
+   ::-webkit-scrollbar-track {
+      background-color: transparent;
+   }
 `
 export const BgWrapper = styled(Box)`
    display: flex;

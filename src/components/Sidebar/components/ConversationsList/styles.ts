@@ -4,4 +4,22 @@ import { Box } from '@mui/material'
 export const ConversationListContainer = styled(Box)`
    height: 100%;
    overflow: auto;
+   ::-webkit-scrollbar {
+      width: 6px;
+   }
+
+   ::-webkit-scrollbar-thumb {
+      background-color: rgba(0, 0, 0, 0);
+   }
+
+   &:hover::-webkit-scrollbar-thumb {
+      background-color: rgba(128, 128, 128, 0.3);
+      border-radius: 6px;
+   }
+
+   ::-webkit-scrollbar-track {
+      background-color: transparent;
+   }
+   padding-right: 8px;
+   margin-right: -8px;
 `
