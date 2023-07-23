@@ -26,14 +26,17 @@ export const ConversationContainer = styled(animated(Box))<{
    flex-direction: column;
    width: 100%;
    padding: ${({ isSearchBar }) =>
-      isSearchBar ? '24px 24px 0 24px' : '24px 100px 0 100px'};
+      isSearchBar ? '24px 18px 0 24px' : '24px 94px 0 100px'};
    height: 100%;
    overflow: auto;
    box-sizing: border-box;
    margin: 0 0 145px 0;
    transition: all 0.3s cubic-bezier(0.33, 0.63, 0.21, 0.74);
    @media ${device.md.max} {
-      padding: 24px 24px 0 24px;
+      padding: 24px 18px 0 24px;
+   }
+   @media ${device.sm.max} {
+      padding: 24px 2px 0 8px;
    }
 
    ::-webkit-scrollbar {
@@ -58,6 +61,7 @@ export const BgWrapper = styled(Box)`
    flex-direction: column;
    align-items: center;
    width: inherit;
+   box-sizing: border-box;
    background-image: url(${bg});
    height: 100%;
 `
