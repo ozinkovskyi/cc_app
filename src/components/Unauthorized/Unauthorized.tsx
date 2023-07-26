@@ -1,6 +1,6 @@
+import { Box, Button, Typography } from '@mui/material'
 import { ROUTES } from '../../models/router/IRoute'
 import { useNavigate } from 'react-router-dom'
-import { Box, Button } from '@mui/material'
 import { styled } from '@mui/system'
 import React from 'react'
 
@@ -36,6 +36,7 @@ const Unauthorized: React.FC = () => {
 
    return (
       <UnauthorizedContainer>
+         <Typography variant={'h3'}>TEST!!!!!!!!</Typography>
          <LoginBtn onClick={handleLoginClick}>login</LoginBtn>
          <SignUpBtn onClick={handleSignUpClick}>sign up</SignUpBtn>
       </UnauthorizedContainer>
