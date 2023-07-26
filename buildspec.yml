@@ -16,9 +16,8 @@ phases:
     commands:
       - echo Build started on `date`
       - npm run build
-      - aws cloudfront create-invalidation --distribution-id E1VKDRFMRAVJW3 --paths "/*"
       - aws s3 sync build/ s3://cc-app-build
-      - aws s3 cp index.html s3://cc-app-build --content-type text/html
+      - aws cloudfront create-invalidation --distribution-id E1VKDRFMRAVJW3 --paths "/*"
 artifacts:
   files:
     - '**/*'
