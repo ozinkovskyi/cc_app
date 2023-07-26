@@ -4,6 +4,7 @@ import {
    MsgWrapper,
    MenuItem,
    DeleteIco,
+   CopyIco,
 } from './styles'
 import React, {
    forwardRef,
@@ -20,7 +21,6 @@ import { removeMessage } from '../../store/slices/messageSlice'
 import { ModalTypes } from '../../models/storeModels/IModal'
 import { useAppDispatch, useAppSelector } from '../../hooks'
 import { openModal } from '../../store/slices/modalSlice'
-import { IGlobalState } from '../../models/storeModels'
 import { Typography } from '@mui/material'
 
 interface MessageProps {
@@ -44,7 +44,6 @@ const Message = forwardRef<HTMLDivElement, MessageProps>(
       const menuRef = useRef<HTMLDivElement>(null)
       const conversationId = useAppSelector(selectedConversationId)
       const searchText: string = useAppSelector(selectSearchText)
-
       const dispatch = useAppDispatch()
 
       const handleDelete = useCallback(() => {
@@ -52,7 +51,7 @@ const Message = forwardRef<HTMLDivElement, MessageProps>(
             dispatch(removeMessage({ conversationId, messageId: id }))
          }
          setMenuOpen(false)
-      }, [])
+      }, [conversationId, id, dispatch])
 
       const handleContextMenu = (event: React.MouseEvent<HTMLDivElement>) => {
          event.preventDefault()
@@ -72,13 +71,24 @@ const Message = forwardRef<HTMLDivElement, MessageProps>(
                type: ModalTypes.DELETE_MESSAGE,
                onClick: handleDelete,
                modalBody: {
-                  title: 'Are you sure to want to delete this message?',
+                  title: 'Are you sure you want to delete this message?',
                   children: null,
                },
             })
          )
          handleClose()
       }
+
+      const handleCopy = useCallback(() => {
+         navigator.clipboard
+            .writeText(content)
+            .then(() => {
+               console.log('Copying to clipboard was successful!')
+            })
+            .catch((err) => {
+               console.error('Could not copy text: ', err)
+            })
+      }, [content])
 
       const handleOutsideClick = useCallback((e: MouseEvent) => {
          if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
@@ -97,11 +107,17 @@ const Message = forwardRef<HTMLDivElement, MessageProps>(
 
       const menuSchema: IMenuItem[] = [
          {
+            icon: <CopyIco />,
+            text: 'Copy',
+            onClick: handleCopy,
+         },
+         {
             icon: <DeleteIco />,
             text: 'Delete',
             onClick: handleDeleteModal,
          },
       ]
+
       return (
          <MsgWrapper role={role} ref={ref} onClick={onClick}>
             <MsgContainer onContextMenu={handleContextMenu} ref={menuRef}>

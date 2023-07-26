@@ -1,6 +1,7 @@
 import { SidebarMenuContainer } from '../Sidebar/components/SidebarHeader/components/SiderbarMenu/styles'
 import { MenuItem as Item } from '../Sidebar/components/SidebarHeader/components/SidebarMenuItem/styles'
 
+import { ReactComponent as Copy } from '@material-design-icons/svg/filled/copy_all.svg'
 import { ReactComponent as Delete } from '@material-design-icons/svg/filled/delete.svg'
 import { Role } from '../../models/storeModels/IMessage'
 import { styled } from '@mui/system'
@@ -24,6 +25,9 @@ export const MsgWrapper = styled(Box)<{ role: Role }>`
 `
 
 export const DeleteIco = styled(Delete)`
+   fill: ${({ theme }) => theme.palette.coral.primary};
+`
+export const CopyIco = styled(Copy)`
    fill: ${({ theme }) => theme.palette.coral.primary};
 `
 export const MessageMenuContainer = styled(SidebarMenuContainer)`
