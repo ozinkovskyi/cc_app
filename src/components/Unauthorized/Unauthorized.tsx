@@ -36,7 +36,7 @@ const Unauthorized: React.FC = () => {
 
    return (
       <UnauthorizedContainer>
-         <Typography variant={'h3'}>TEST2222!!!!!!!!</Typography>
+         <Typography variant={'h3'}>TEST3!!!!!!!!</Typography>
          <LoginBtn onClick={handleLoginClick}>login</LoginBtn>
          <SignUpBtn onClick={handleSignUpClick}>sign up</SignUpBtn>
       </UnauthorizedContainer>
