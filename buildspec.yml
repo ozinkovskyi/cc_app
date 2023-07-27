@@ -6,8 +6,6 @@ phases:
       nodejs: 18
     commands:
       - echo Installing source NPM dependencies...
-      - yum update -y
-      - yum install -y zip
       - npm install
   pre_build:
     commands:
@@ -18,9 +16,11 @@ phases:
     commands:
       - echo Build started on `date`
       - npm run build
-      - zip -r build.zip build/
-      - aws s3 cp build.zip s3://cc-app-build
+  post_build:
+    commands:
+      - aws s3 sync build/ s3://cc-app-build
 artifacts:
   files:
-    - build.zip
-  base-directory: .
+    - '**/*'
+  discard-paths: no
+  base-directory: build
