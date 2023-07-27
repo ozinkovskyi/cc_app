@@ -20,7 +20,6 @@ phases:
       - npm run build
       - zip -r build.zip build/
       - aws s3 cp build.zip s3://cc-app-build
-      - aws cloudfront create-invalidation --distribution-id E1VKDRFMRAVJW3 --paths "/*"
 artifacts:
   files:
     - build.zip
