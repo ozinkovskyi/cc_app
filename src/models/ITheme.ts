@@ -29,5 +29,8 @@ export interface IPalette {
    blue: IColor
    coral: IColor
    lime: IColor
+   red: IColor
    border: string
+   line: string
+   modal: object
 }

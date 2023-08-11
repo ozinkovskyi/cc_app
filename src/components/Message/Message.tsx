@@ -71,8 +71,8 @@ const Message = forwardRef<HTMLDivElement, MessageProps>(
                type: ModalTypes.DELETE_MESSAGE,
                onClick: handleDelete,
                modalBody: {
-                  title: 'Are you sure you want to delete this message?',
-                  children: null,
+                  title: 'Delete Message',
+                  children: 'Are you sure you want to delete this message?',
                },
             })
          )

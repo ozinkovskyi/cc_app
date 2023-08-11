@@ -56,7 +56,15 @@ const palette: IPalette = {
    coral: {
       primary: '#E65447',
    },
+   red: {
+      primary: '#e82e29',
+   },
    border: '#4d4d4f',
+   line: 'linear-gradient(90deg, rgba(52, 52, 52, 0.22) 0%, rgba(69, 67, 67, 0.9) 30.73%, rgba(69, 67, 67, 0.9) 67.19%, rgba(52, 52, 52, 0.22) 95.83%)',
+   modal: {
+      background: 'rgba(38, 38, 38, 0.8)',
+      hover: 'rgba(51, 37, 37, 0.8)',
+   },
 }
 
 const typography = {
@@ -111,6 +119,7 @@ const typography = {
    },
    button: {
       color: palette.white.primary,
+      fontWeight: 700,
       fontFamily: 'Manrope, sans-serif',
    },
 }

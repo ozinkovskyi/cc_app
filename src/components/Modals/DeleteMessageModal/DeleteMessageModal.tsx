@@ -1,13 +1,14 @@
 import {
-   CloseBtn,
-   CloseIco,
+   CancelMessageBtn,
    DeleteMessageBtn,
    DeleteMessageBtnWrapper,
    DeleteMessageModalContainer,
+   DeleteMessageText,
 } from './styles'
 import { useAppDispatch, useAppSelector } from '../../../hooks'
 import { closeModal } from '../../../store/slices/modalSlice'
 import { IGlobalState } from '../../../models/storeModels'
+import { ModalLine } from '../common/styles'
 import { Typography } from '@mui/material'
 import React from 'react'
 
@@ -28,18 +29,17 @@ const DeleteMessageModal = () => {
 
    return (
       <DeleteMessageModalContainer>
-         <CloseBtn onClick={handleClose}>
-            <CloseIco />
-         </CloseBtn>
-         <Typography variant="h4">{modal.modalBody.title}</Typography>
+         <Typography variant="h3">{modal.modalBody.title}</Typography>
+         <ModalLine />
+         <Typography variant="body2">{modal.modalBody.children}</Typography>
          <DeleteMessageBtnWrapper>
-            <DeleteMessageBtn onClick={handleClick}>
-               <Typography variant="button">Yes</Typography>
-            </DeleteMessageBtn>
-            <DeleteMessageBtn>
+            <CancelMessageBtn>
                <Typography variant="button" onClick={handleClose}>
-                  Cancel
+                  CANCEL
                </Typography>
+            </CancelMessageBtn>
+            <DeleteMessageBtn onClick={handleClick}>
+               <DeleteMessageText variant="button">DELETE</DeleteMessageText>
             </DeleteMessageBtn>
          </DeleteMessageBtnWrapper>
       </DeleteMessageModalContainer>

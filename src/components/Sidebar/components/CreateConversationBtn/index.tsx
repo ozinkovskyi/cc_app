@@ -23,7 +23,8 @@ const CreateConversationBtn: React.FC<CreateConversationBtnProps> = ({
             type: ModalTypes.CREATE_CONVERSATION,
             modalBody: {
                title: 'Choose your interlocutor',
-               children: null,
+               children:
+                  'Please enter the first and last name or nickname of the person with whom you want to communicate',
             },
          })
       )

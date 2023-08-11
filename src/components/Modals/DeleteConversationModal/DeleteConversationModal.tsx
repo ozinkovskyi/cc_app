@@ -1,20 +1,23 @@
 import {
-   fetchConversations,
-   removeConversation,
-   selectConversation,
-   selectedConversationId,
-} from '../../../store/slices/conversationSlice'
-import {
    DeleteConversation,
    DeleteConversationBtnWrapper,
    DeleteConversationModalContainer,
    CloseBtn,
    CloseIco,
+   CancelConversation,
+   DeleteConversationText,
 } from './styles'
+import {
+   fetchConversations,
+   removeConversation,
+   selectConversation,
+   selectedConversationId,
+} from '../../../store/slices/conversationSlice'
 import { IConversation } from '../../../models/storeModels/IConveration'
 import { useAppDispatch, useAppSelector } from '../../../hooks'
 import { closeModal } from '../../../store/slices/modalSlice'
 import { IGlobalState } from '../../../models/storeModels'
+import { ModalLine } from '../common/styles'
 import { Typography } from '@mui/material'
 import React from 'react'
 
@@ -55,20 +58,22 @@ const DeleteConversationModal = () => {
 
    return (
       <DeleteConversationModalContainer>
-         <CloseBtn onClick={handleClose}>
-            <CloseIco />
-         </CloseBtn>
-         <Typography variant="h4">{modal.modalBody.title}</Typography>
+         <Typography variant="h3">{modal.modalBody.title}</Typography>
+         <ModalLine />
+         <Typography variant="body2">{modal.modalBody.children}</Typography>
          <DeleteConversationBtnWrapper>
-            <DeleteConversation>
-               <Typography variant="button" onClick={deleteConversationById}>
-                  Yes
-               </Typography>
-            </DeleteConversation>
-            <DeleteConversation>
+            <CancelConversation>
                <Typography variant="button" onClick={handleClose}>
-                  Cancel
+                  CANCEL
                </Typography>
+            </CancelConversation>
+            <DeleteConversation>
+               <DeleteConversationText
+                  variant="button"
+                  onClick={deleteConversationById}
+               >
+                  DELETE
+               </DeleteConversationText>
             </DeleteConversation>
          </DeleteConversationBtnWrapper>
       </DeleteConversationModalContainer>

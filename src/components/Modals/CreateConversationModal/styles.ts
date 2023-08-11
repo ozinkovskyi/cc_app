@@ -4,24 +4,24 @@ import { device } from '../../../theme'
 import { styled } from '@mui/system'
 
 export const ConversationModalContainer = styled(Box)`
+   cursor: default;
    border-radius: 16px;
-   background-color: ${({ theme }) => theme.palette.black.secondary};
-   padding: 24px;
-   width: 600px;
-   height: 400px;
+   background-color: ${({ theme }) => theme.palette.modal.background};
+   backdrop-filter: blur(7.5px);
+   padding: 32px 24px;
+   width: 560px;
+   height: auto;
    box-sizing: border-box;
    display: flex;
-   align-items: center;
+   align-items: flex-start;
    flex-direction: column;
    position: relative;
 
    @media ${device.sm.max} {
       width: 400px;
-      height: 300px;
    }
    @media ${device.xs.max} {
       width: 280px;
-      height: 300px;
    }
 `
 
@@ -32,14 +32,15 @@ export const ConversationInputWrapper = styled(Box)`
    align-items: center;
    gap: 8px;
    box-sizing: border-box;
-
+   z-index: 100;
    @media ${device.xs.max} {
       flex-direction: column;
    }
 `
 
 export const ConversationModalInput = styled(Input)`
-   background-color: ${({ theme }) => theme.palette.gray.primary};
+   border: 2px solid ${({ theme }) => theme.palette.border};
+   backdrop-filter: blur(0px);
    display: flex;
    width: 100%;
    padding: 11px 16px;
@@ -53,7 +54,7 @@ export const ConversationCreateBtn = styled(Button)`
    width: 150px;
    height: 40px;
    border-radius: 16px;
-   background-color: ${({ theme }) => theme.palette.black.primary};
+   background-color: ${({ theme }) => theme.palette.blue.primary};
    color: ${({ theme }) => theme.palette.white.primary};
 
    @media ${device.xs.max} {

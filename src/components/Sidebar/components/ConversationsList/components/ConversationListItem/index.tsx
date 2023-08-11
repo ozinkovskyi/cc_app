@@ -78,8 +78,8 @@ const ConversationsListItem: React.FC<IConversation> = (conversation) => {
             open: true,
             type: ModalTypes.DELETE_CONVERSATION,
             modalBody: {
-               title: 'Are you sure to want to delete this conversation?',
-               children: null,
+               title: 'Delete Conversation',
+               children: 'Are you sure to want to delete this conversation?',
             },
          })
       )
