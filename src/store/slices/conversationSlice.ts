@@ -41,7 +41,7 @@ const initialState: IConversationState & ConversationLoadingStatus = {
       },
    },
    prevConversationId: '',
-   backToList: false,
+   backToList: true,
 }
 
 export const fetchConversations = createAsyncThunk(
