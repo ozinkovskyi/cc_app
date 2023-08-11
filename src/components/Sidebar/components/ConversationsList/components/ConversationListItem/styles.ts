@@ -1,5 +1,6 @@
 import { styled } from '@mui/system'
 
+import { MoreMenuContainer } from '../../../../../Conversation/components/ConversationHeader/components/ConversationBtnGroup/MoreMenu/styles'
 import { Box, Avatar, Typography } from '@mui/material'
 
 export const ConversationListItemContainer = styled(Box)<{
@@ -41,3 +42,5 @@ export const AvatarImg = styled(Avatar)`
    width: 56px;
    height: 56px;
 `
+
+export const ConversationMenuContainer = styled(MoreMenuContainer)``

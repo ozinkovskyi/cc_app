@@ -1,7 +1,6 @@
 import { getConversationFilteredList } from '../../../../store/slices/searchSlice'
 import { IConversation } from '../../../../models/storeModels/IConveration'
 import ConversationsListItem from './components/ConversationListItem'
-import { IGlobalState } from '../../../../models/storeModels'
 import { ConversationListContainer } from './styles'
 import { useAppSelector } from '../../../../hooks'
 import React from 'react'

@@ -10,7 +10,6 @@ import {
 import { getIsSearchBar } from '../../../../store/slices/searchSlice'
 import { useAppDispatch, useAppSelector } from '../../../../hooks'
 import React, { ChangeEvent, useEffect, useState } from 'react'
-import { IGlobalState } from '../../../../models/storeModels'
 import { SendBtn } from '../ConversationContent/styles'
 import { useSelector } from 'react-redux'
 import { CustomInput } from './styles'
@@ -50,6 +49,13 @@ const ConversationInput: React.FC = () => {
       setMessageContent(event.target.value)
    }
 
+   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+      if (event.key === 'Enter') {
+         event.preventDefault()
+         handleMessageSubmit()
+      }
+   }
+
    if (!conversationId) return null
 
    return (
@@ -59,6 +65,7 @@ const ConversationInput: React.FC = () => {
             placeholder="Send a message…"
             value={messageContent}
             onChange={handleMessageChange}
+            onKeyDown={handleKeyDown}
             isSearchBar={isSearchBar}
          />
          <SendBtn onClick={handleMessageSubmit} hidden={!messageContent}>

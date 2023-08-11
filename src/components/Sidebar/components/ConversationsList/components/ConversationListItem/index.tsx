@@ -1,26 +1,40 @@
 import {
+   AvatarImg,
+   ConversationListItemContainer,
+   ConversationListItemContent,
+   ConversationMenuContainer,
+   FirstRowContent,
+   SecondRowContent,
+} from './styles'
+import {
    moveBackToList,
    selectConversation,
    setPrevConversationId,
    selectedConversation,
 } from '../../../../../../store/slices/conversationSlice'
-import {
-   AvatarImg,
-   ConversationListItemContainer,
-   ConversationListItemContent,
-   FirstRowContent,
-   SecondRowContent,
-} from './styles'
+import MoreMenuItem from '../../../../../Conversation/components/ConversationHeader/components/ConversationBtnGroup/MoreMenu/MoreMenuItem'
+import { DeleteIco } from '../../../../../Conversation/components/ConversationHeader/components/ConversationBtnGroup/MoreMenu/styles'
 import { selectInterlocutorLoading } from '../../../../../../store/slices/messageSlice'
 import { IConversation } from '../../../../../../models/storeModels/IConveration'
+import { IMenuItem } from '../../../SidebarHeader/components/SiderbarMenu'
+import { ModalTypes } from '../../../../../../models/storeModels/IModal'
 import { useAppDispatch, useAppSelector } from '../../../../../../hooks'
+import { openModal } from '../../../../../../store/slices/modalSlice'
 import { formattedDate, truncateStr } from '../../../../../../utils'
 import TypingIndicator from '../../../../../common/TypingIndicator'
-import { IGlobalState } from '../../../../../../models/storeModels'
+import React, { useCallback, useState } from 'react'
 import { Typography } from '@mui/material'
-import React, { useCallback } from 'react'
 
 const ConversationsListItem: React.FC<IConversation> = (conversation) => {
+   const [menuOpen, setMenuOpen] = useState(false)
+   const [menuPosition, setMenuPosition] = useState<
+      | {
+           left: number
+           top: number
+        }
+      | undefined
+   >()
+
    const {
       id,
       interlocutor: { name, img },
@@ -28,6 +42,7 @@ const ConversationsListItem: React.FC<IConversation> = (conversation) => {
    } = conversation || {}
    const message: string = text ? truncateStr(text, 70) : ''
    const date: string = createdAt ? formattedDate(createdAt) : ''
+
    const dispatch = useAppDispatch()
    const currConversation: IConversation = useAppSelector(selectedConversation)
    const isSelectedConversation = (
@@ -46,9 +61,43 @@ const ConversationsListItem: React.FC<IConversation> = (conversation) => {
       [dispatch]
    )
 
+   const handleContextMenu = (event: React.MouseEvent<HTMLDivElement>) => {
+      event.preventDefault()
+      const { clientX, clientY } = event
+      setMenuPosition({ left: clientX, top: clientY })
+      setMenuOpen(true)
+   }
+
+   const handleCloseMenu = () => {
+      setMenuOpen(false)
+   }
+
+   const handleDeleteModal = () => {
+      dispatch(
+         openModal({
+            open: true,
+            type: ModalTypes.DELETE_CONVERSATION,
+            modalBody: {
+               title: 'Are you sure to want to delete this conversation?',
+               children: null,
+            },
+         })
+      )
+      handleCloseMenu()
+   }
+
+   const menuSchema: IMenuItem[] = [
+      {
+         icon: <DeleteIco />,
+         text: 'Delete chat',
+         onClick: handleDeleteModal,
+      },
+   ]
+
    return (
       <ConversationListItemContainer
          onClick={() => handleConversationSelect(conversation)}
+         onContextMenu={handleContextMenu}
          selected={selected}
       >
          <AvatarImg src={img} />
@@ -65,6 +114,21 @@ const ConversationsListItem: React.FC<IConversation> = (conversation) => {
                )}
             </SecondRowContent>
          </ConversationListItemContent>
+         <ConversationMenuContainer
+            open={menuOpen}
+            onClose={handleCloseMenu}
+            anchorReference="anchorPosition"
+            anchorPosition={menuPosition}
+         >
+            {menuSchema.map(({ icon, text, onClick }, i) => (
+               <MoreMenuItem
+                  key={i}
+                  icon={icon}
+                  text={text}
+                  onClick={onClick}
+               />
+            ))}
+         </ConversationMenuContainer>
       </ConversationListItemContainer>
    )
 }
