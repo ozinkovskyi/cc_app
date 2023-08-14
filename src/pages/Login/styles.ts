@@ -45,6 +45,9 @@ export const ForgotPasswordContainer = styled(PrivacyPolicyContainer)`
    text-align: center;
    margin: 32px 0;
    cursor: pointer;
+   &:hover {
+      color: ${({ theme }) => theme.palette.white.primary};
+   }
 `
 
 export const HowToBeyondContainer = styled(ForgotPasswordContainer)`
