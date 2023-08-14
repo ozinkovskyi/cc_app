@@ -1,20 +1,19 @@
+import {
+   ForgotPasswordContainer,
+   HowToBeyondContainer,
+   LoginFormHeader,
+   LoginFormWrapper,
+   SubmitBtn,
+   LoginFormContainer,
+} from './styles'
+import { FormInput } from '../../components/common/FormInput'
+import HeaderLogo from '../../components/common/HeaderLogo'
 import { loginUser } from '../../store/slices/userSlice'
-import { Box, Button, TextField } from '@mui/material'
 import { ROUTES } from '../../models/router/IRoute'
 import { useNavigate } from 'react-router-dom'
 import { useAppDispatch } from '../../hooks'
+import { Typography } from '@mui/material'
 import React, { useState } from 'react'
-import { styled } from '@mui/system'
-
-const LoginFormContainer = styled(Box)`
-   display: flex;
-   flex-direction: column;
-   align-items: center;
-   gap: 16px;
-   width: 100%;
-   padding: 16px;
-   border: 1px solid #ccc;
-`
 
 const Login = () => {
    const [email, setEmail] = useState('')
@@ -40,28 +39,43 @@ const Login = () => {
       }
    }
 
+   const handleSignUpClick = () => {
+      navigate(ROUTES.SIGNUP)
+   }
+
    return (
-      <LoginFormContainer>
-         <h2>Login</h2>
-         <form onSubmit={handleSubmit}>
-            <TextField
-               label="Email"
-               variant="outlined"
-               value={email}
-               onChange={handleEmailChange}
-            />
-            <TextField
-               label="Password"
-               variant="outlined"
-               type="password"
-               value={password}
-               onChange={handlePasswordChange}
-            />
-            <Button type="submit" variant="contained" color="primary">
-               Login
-            </Button>
-         </form>
-      </LoginFormContainer>
+      <LoginFormWrapper>
+         <LoginFormHeader>
+            <HeaderLogo />
+         </LoginFormHeader>
+         <LoginFormContainer>
+            <Typography variant="h1">Sing in</Typography>
+            <form onSubmit={handleSubmit}>
+               <FormInput
+                  label="Email"
+                  variant="outlined"
+                  value={email}
+                  onChange={handleEmailChange}
+               />
+               <FormInput
+                  label="Password"
+                  variant="outlined"
+                  type="password"
+                  value={password}
+                  onChange={handlePasswordChange}
+               />
+               <ForgotPasswordContainer variant="body2">
+                  Forgot your password?
+               </ForgotPasswordContainer>
+
+               <SubmitBtn type="submit">Log in </SubmitBtn>
+               <HowToBeyondContainer variant="body2">
+                  How to Beyond?
+                  <span onClick={handleSignUpClick}>Create an account</span>
+               </HowToBeyondContainer>
+            </form>
+         </LoginFormContainer>
+      </LoginFormWrapper>
    )
 }
 

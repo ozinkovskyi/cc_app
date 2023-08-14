@@ -101,10 +101,26 @@ const typography = {
       fontWeight: 400,
       lineHeight: '120%',
    },
-   h3: {
+   h1: {
+      color: palette.white.primary,
+      fontFamily: 'Manrope, sans-serif',
+      fontSize: '28px',
+      fontStyle: 'normal',
+      fontWeight: 700,
+      lineHeight: '120%',
+   },
+   h2: {
       color: palette.white.primary,
       fontFamily: 'Manrope, sans-serif',
       fontSize: '24px',
+      fontStyle: 'normal',
+      fontWeight: 700,
+      lineHeight: '120%',
+   },
+   h3: {
+      color: palette.white.primary,
+      fontFamily: 'Manrope, sans-serif',
+      fontSize: '20px',
       fontStyle: 'normal',
       fontWeight: 700,
       lineHeight: '120%',

@@ -29,7 +29,7 @@ const DeleteMessageModal = () => {
 
    return (
       <DeleteMessageModalContainer>
-         <Typography variant="h3">{modal.modalBody.title}</Typography>
+         <Typography variant="h2">{modal.modalBody.title}</Typography>
          <ModalLine />
          <Typography variant="body2">{modal.modalBody.children}</Typography>
          <DeleteMessageBtnWrapper>

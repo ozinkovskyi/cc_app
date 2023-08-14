@@ -1,20 +1,19 @@
+import {
+   HaveAccountContainer,
+   PrivacyPolicyContainer,
+   RegistrationFormContainer,
+   RegistrationFormHeader,
+   RegistrationFormWrapper,
+   SubmitBtn,
+} from './styles'
+import { FormInput } from '../../components/common/FormInput'
+import HeaderLogo from '../../components/common/HeaderLogo'
 import { registerUser } from '../../store/slices/userSlice'
-import { Box, Button, TextField } from '@mui/material'
 import { ROUTES } from '../../models/router/IRoute'
 import { useNavigate } from 'react-router-dom'
 import { useAppDispatch } from '../../hooks'
+import { Typography } from '@mui/material'
 import React, { useState } from 'react'
-import { styled } from '@mui/system'
-
-const RegistrationFormContainer = styled(Box)`
-   display: flex;
-   flex-direction: column;
-   align-items: center;
-   gap: 16px;
-   width: 100%;
-   padding: 16px;
-   border: 1px solid #ccc;
-`
 
 const SignUp = () => {
    const [email, setEmail] = useState('')
@@ -22,6 +21,9 @@ const SignUp = () => {
    const navigate = useNavigate()
    const dispatch = useAppDispatch()
 
+   const handleLoginClick = () => {
+      navigate(ROUTES.LOGIN)
+   }
    const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       setEmail(e.target.value)
    }
@@ -41,27 +43,39 @@ const SignUp = () => {
    }
 
    return (
-      <RegistrationFormContainer>
-         <h2>Sign Up</h2>
-         <form onSubmit={handleSubmit}>
-            <TextField
-               label="Email"
-               variant="outlined"
-               value={email}
-               onChange={handleEmailChange}
-            />
-            <TextField
-               label="Password"
-               variant="outlined"
-               type="password"
-               value={password}
-               onChange={handlePasswordChange}
-            />
-            <Button type="submit" variant="contained" color="primary">
-               Register
-            </Button>
-         </form>
-      </RegistrationFormContainer>
+      <RegistrationFormWrapper>
+         <RegistrationFormHeader>
+            <HeaderLogo />
+         </RegistrationFormHeader>
+         <RegistrationFormContainer>
+            <Typography variant="h1">Create an account</Typography>
+            <form onSubmit={handleSubmit}>
+               <FormInput
+                  label="Email"
+                  variant="outlined"
+                  value={email}
+                  onChange={handleEmailChange}
+               />
+               <FormInput
+                  label="Password"
+                  variant="outlined"
+                  type="password"
+                  value={password}
+                  onChange={handlePasswordChange}
+               />
+               <PrivacyPolicyContainer variant="body2">
+                  By signing up or logging in, you agree to our Terms of use and
+                  Privacy policy
+               </PrivacyPolicyContainer>
+
+               <SubmitBtn type="submit">Create an account </SubmitBtn>
+               <HaveAccountContainer variant="body2">
+                  Have an account?
+                  <span onClick={handleLoginClick}>Log in</span>
+               </HaveAccountContainer>
+            </form>
+         </RegistrationFormContainer>
+      </RegistrationFormWrapper>
    )
 }
 
