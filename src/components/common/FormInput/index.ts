@@ -23,4 +23,21 @@ export const FormInput = styled(TextField)`
    & .MuiInputLabel-root.Mui-focused {
       color: ${({ theme }) => theme.palette.white.primary};
    }
+
+   & .MuiInputBase-input:-webkit-autofill,
+   & .MuiInputBase-input:-webkit-autofill:hover,
+   & .MuiInputBase-input:-webkit-autofill:focus,
+   & .MuiInputBase-input:-webkit-autofill:active {
+      -webkit-box-shadow: 0 0 0 100px #262626 inset !important; // Увеличено значение
+      -webkit-text-fill-color: ${({ theme }) => theme.palette.white.primary};
+      border: 0 !important;
+      outline: 0 !important;
+      border-radius: 16px !important;
+   }
+
+   // Убрать контур автокомплита
+   & .MuiInputBase-input:-webkit-autofill::first-line {
+      font-family: inherit;
+      font-size: inherit;
+   }
 `
