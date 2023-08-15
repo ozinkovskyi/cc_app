@@ -11,7 +11,10 @@ const Analytics = () => {
       //       gtmId: GTM_ID,
       //    })
       if (MIXPANEL_TOKEN !== undefined) {
+         console.log(MIXPANEL_TOKEN, 'MIXPANEL_TOKEN!!!!')
+
          mixpanel.init(MIXPANEL_TOKEN)
+         console.log(MIXPANEL_TOKEN, 'MIXPANEL_TOKEN!!!2222!')
       } else {
          console.error('MIXPANEL_TOKEN is undefined')
       }
