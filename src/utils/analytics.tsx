@@ -4,9 +4,8 @@ import mixpanel from 'mixpanel-browser'
 
 const Analytics = () => {
    // const GTM_ID = process.env.REACT_APP_GTM_ID
-   const MIXPANEL_TOKEN =
-      process.env.REACT_APP_MIXPANEL_TOKEN || 'default_token'
-
+   const MIXPANEL_TOKEN = process.env.REACT_APP_MIXPANEL_TOKEN
+   console.log(MIXPANEL_TOKEN, 'MIXPANEL_TOKEN')
    useEffect(() => {
       //    TagManager.initialize({
       //       gtmId: GTM_ID,
