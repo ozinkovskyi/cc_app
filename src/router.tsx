@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom'
+import Unavailable from './pages/Unavailable/Unavailable'
 import routes from './models/router/routes'
 import React from 'react'
 
@@ -21,6 +22,7 @@ const AppRouter: React.FC = () => {
                   />
                )
             )}
+            <Route path="*" element={<Unavailable />} />
          </Routes>
       </Router>
    )
