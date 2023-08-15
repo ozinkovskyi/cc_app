@@ -5,8 +5,10 @@ import {
    DeleteMessageModalContainer,
    DeleteMessageText,
 } from './styles'
+import AnalyticsService from '../../../services/analyticsService'
 import { useAppDispatch, useAppSelector } from '../../../hooks'
 import { closeModal } from '../../../store/slices/modalSlice'
+import { InteractionEvents } from '../../../models/analitycs'
 import { IGlobalState } from '../../../models/storeModels'
 import { ModalLine } from '../common/styles'
 import { Typography } from '@mui/material'
@@ -22,6 +24,7 @@ const DeleteMessageModal = () => {
 
    const handleClick = () => {
       if (modal.onClick) {
+         AnalyticsService.track(InteractionEvents.CTA_MESSAGE_DELETED, {})
          modal.onClick()
       }
       handleClose()

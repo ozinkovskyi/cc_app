@@ -1,6 +1,11 @@
 import { ReactComponent as ProfileIco } from '@material-design-icons/svg/filled/manage_accounts.svg'
 import { ReactComponent as SettingsIco } from '@material-design-icons/svg/filled/settings.svg'
 import { ReactComponent as ExitIco } from '@material-design-icons/svg/filled/exit_to_app.svg'
+import {
+   InteractionEvents,
+   UserEvents,
+} from '../../../../../../models/analitycs'
+import AnalyticsService from '../../../../../../services/analyticsService'
 import { logoutUser } from '../../../../../../store/slices/userSlice'
 import { useAppDispatch } from '../../../../../../hooks'
 import React, { ReactElement, useState } from 'react'
@@ -22,6 +27,7 @@ const SidebarMenu = () => {
    const handleLogout = async () => {
       try {
          await dispatch(logoutUser()).unwrap()
+         AnalyticsService.track(UserEvents.LOGOUT, {})
          window.location.reload()
       } catch (e) {
          console.error(e)
@@ -29,6 +35,7 @@ const SidebarMenu = () => {
    }
 
    const handleOpen = (event: React.MouseEvent<HTMLButtonElement>) => {
+      AnalyticsService.track(InteractionEvents.BURGER_MENU_CLICKED, {})
       setAnchorEl(event.currentTarget)
    }
 

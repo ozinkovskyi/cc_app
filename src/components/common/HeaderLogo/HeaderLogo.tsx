@@ -1,14 +1,20 @@
 import { Position } from '../../../pages/Dashboard/components/DashboardContent/DashboardContent'
+import AnalyticsService from '../../../services/analyticsService'
+import { InteractionEvents } from '../../../models/analitycs'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { ROUTES } from '../../../models/router/IRoute'
-import { useNavigate } from 'react-router-dom'
 import { HeaderLogoContainer } from './styles'
 import React, { useState } from 'react'
 
 const HeaderLogo = () => {
    const [position, setPosition] = useState<Position>({ x: 0, y: 0 })
    const navigate = useNavigate()
+   const location = useLocation()
 
    const handleClick = () => {
+      AnalyticsService.track(InteractionEvents.HEADER_LOGO_CLICKED, {
+         pageName: `${location.pathname}`,
+      })
       navigate(ROUTES.HOME)
    }
    const handleMouseMove = (

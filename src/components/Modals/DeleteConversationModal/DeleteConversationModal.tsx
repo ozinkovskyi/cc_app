@@ -14,8 +14,10 @@ import {
    selectedConversationId,
 } from '../../../store/slices/conversationSlice'
 import { IConversation } from '../../../models/storeModels/IConveration'
+import AnalyticsService from '../../../services/analyticsService'
 import { useAppDispatch, useAppSelector } from '../../../hooks'
 import { closeModal } from '../../../store/slices/modalSlice'
+import { InteractionEvents } from '../../../models/analitycs'
 import { IGlobalState } from '../../../models/storeModels'
 import { ModalLine } from '../common/styles'
 import { Typography } from '@mui/material'
@@ -47,6 +49,10 @@ const DeleteConversationModal = () => {
    const deleteConversationById = () => {
       dispatch(removeConversation(conversationId))
          .then(() => {
+            AnalyticsService.track(
+               InteractionEvents.CTA_CONVERSATION_DELETED,
+               {}
+            )
             dispatch(selectConversation(initConversation))
          })
          .then(() => {

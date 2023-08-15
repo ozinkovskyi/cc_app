@@ -14,9 +14,11 @@ import {
 } from '../../store/slices/searchSlice'
 import React, { ChangeEvent, useContext, useEffect, useRef } from 'react'
 import { selectMessages } from '../../store/slices/messageSlice'
+import AnalyticsService from '../../services/analyticsService'
 import { IMessage } from '../../models/storeModels/IMessage'
 import { useAppDispatch, useAppSelector } from '../../hooks'
 import { HomeContext } from '../../pages/Home/HomeContext'
+import { SearchEvents } from '../../models/analitycs'
 import { IconButton } from '@mui/material'
 import { useSpring } from 'react-spring'
 import Message from '../Message'
@@ -46,6 +48,7 @@ const SearchBar: React.FC = () => {
    const handleToggle = () => {
       dispatch(toggleSearchBar(false))
       dispatch(updateMessageSearchText(''))
+      AnalyticsService.track(SearchEvents.SEARCHBAR_CLOSED, {})
    }
 
    const filteredMessageList: IMessage[] = list.filter((msg: IMessage) =>

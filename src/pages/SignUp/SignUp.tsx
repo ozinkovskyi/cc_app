@@ -7,6 +7,8 @@ import {
    SubmitBtn,
 } from './styles'
 import useAnalyticsPageView from '../../hooks/Analitycs/AnalitycsPageView'
+import { InteractionEvents, UserEvents } from '../../models/analitycs'
+import AnalyticsService from '../../services/analyticsService'
 import { FormInput } from '../../components/common/FormInput'
 import HeaderLogo from '../../components/common/HeaderLogo'
 import { registerUser } from '../../store/slices/userSlice'
@@ -24,6 +26,10 @@ const SignUp = () => {
    useAnalyticsPageView()
 
    const handleLoginClick = () => {
+      AnalyticsService.track(
+         InteractionEvents.CTA_REDIRECTED_TO_LOGIN_FROM_SIGNUP_CLICKED,
+         {}
+      )
       navigate(ROUTES.LOGIN)
    }
    const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -38,6 +44,7 @@ const SignUp = () => {
       e.preventDefault()
       try {
          await dispatch(registerUser({ email, password })).unwrap()
+         AnalyticsService.track(UserEvents.SIGN_UP, {})
          navigate(ROUTES.HOME)
       } catch (e) {
          console.log(e)

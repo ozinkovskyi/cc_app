@@ -7,6 +7,8 @@ import {
    LoginFormContainer,
 } from './styles'
 import useAnalyticsPageView from '../../hooks/Analitycs/AnalitycsPageView'
+import { InteractionEvents, UserEvents } from '../../models/analitycs'
+import AnalyticsService from '../../services/analyticsService'
 import { FormInput } from '../../components/common/FormInput'
 import HeaderLogo from '../../components/common/HeaderLogo'
 import { loginUser } from '../../store/slices/userSlice'
@@ -31,10 +33,15 @@ const Login = () => {
       setPassword(e.target.value)
    }
 
+   const handleForgotPassClick = () => {
+      AnalyticsService.track(InteractionEvents.FORGOT_PASS_BTN_CLICKED, {})
+   }
+
    const handleSubmit = async (e: React.FormEvent) => {
       e.preventDefault()
       try {
          await dispatch(loginUser({ email, password })).unwrap()
+         AnalyticsService.track(UserEvents.LOGIN, {})
          navigate(ROUTES.HOME)
       } catch (e) {
          console.log(e)
@@ -42,6 +49,10 @@ const Login = () => {
    }
 
    const handleSignUpClick = () => {
+      AnalyticsService.track(
+         InteractionEvents.CTA_REDIRECTED_TO_SIGNUP_FROM_LOGIN_CLICKED,
+         {}
+      )
       navigate(ROUTES.SIGNUP)
    }
 
@@ -66,7 +77,10 @@ const Login = () => {
                   value={password}
                   onChange={handlePasswordChange}
                />
-               <ForgotPasswordContainer variant="body2">
+               <ForgotPasswordContainer
+                  variant="body2"
+                  onClick={handleForgotPassClick}
+               >
                   Forgot your password?
                </ForgotPasswordContainer>
 

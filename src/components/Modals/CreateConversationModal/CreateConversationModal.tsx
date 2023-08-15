@@ -12,8 +12,10 @@ import React, {
    useState,
 } from 'react'
 import { addConversation } from '../../../store/slices/conversationSlice'
+import AnalyticsService from '../../../services/analyticsService'
 import { useAppDispatch, useAppSelector } from '../../../hooks'
 import { closeModal } from '../../../store/slices/modalSlice'
+import { InteractionEvents } from '../../../models/analitycs'
 import { IGlobalState } from '../../../models/storeModels'
 import { ModalLine } from '../common/styles'
 import { Typography } from '@mui/material'
@@ -39,6 +41,10 @@ const CreateConversationModal = () => {
       if (interlocutor) {
          dispatch(addConversation(interlocutor)).finally(() => {
             setInterlocutor('')
+            AnalyticsService.track(
+               InteractionEvents.CTA_CONVERSATION_CREATED,
+               {}
+            )
             handleClose()
          })
       }

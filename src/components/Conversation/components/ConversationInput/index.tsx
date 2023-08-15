@@ -8,7 +8,9 @@ import {
    selectedConversationId,
 } from '../../../../store/slices/conversationSlice'
 import { getIsSearchBar } from '../../../../store/slices/searchSlice'
+import AnalyticsService from '../../../../services/analyticsService'
 import { useAppDispatch, useAppSelector } from '../../../../hooks'
+import { InteractionEvents } from '../../../../models/analitycs'
 import React, { ChangeEvent, useEffect, useState } from 'react'
 import { SendBtn } from '../ConversationContent/styles'
 import { CustomInput } from './styles'
@@ -37,6 +39,9 @@ const ConversationInput: React.FC = () => {
                   })
                )
             })
+            .then(() =>
+               AnalyticsService.track(InteractionEvents.CTA_MESSAGE_CREATED, {})
+            )
             .then(() => dispatch(fetchConversations()))
             .catch((error) => {
                console.error('Error occurred:', error)

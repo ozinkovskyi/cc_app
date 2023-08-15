@@ -18,8 +18,10 @@ import { selectedConversationId } from '../../store/slices/conversationSlice'
 import { selectSearchText } from '../../store/slices/searchSlice'
 import { formattedDate, highlightSearchText } from '../../utils'
 import { removeMessage } from '../../store/slices/messageSlice'
+import AnalyticsService from '../../services/analyticsService'
 import { ModalTypes } from '../../models/storeModels/IModal'
 import { useAppDispatch, useAppSelector } from '../../hooks'
+import { InteractionEvents } from '../../models/analitycs'
 import { openModal } from '../../store/slices/modalSlice'
 import { Typography } from '@mui/material'
 
@@ -82,6 +84,9 @@ const Message = forwardRef<HTMLDivElement, MessageProps>(
       const handleCopy = useCallback(() => {
          navigator.clipboard
             .writeText(content)
+            .then(() => {
+               AnalyticsService.track(InteractionEvents.CTA_MESSAGE_COPIED, {})
+            })
             .then(() => {
                console.log('Copying to clipboard was successful!')
             })

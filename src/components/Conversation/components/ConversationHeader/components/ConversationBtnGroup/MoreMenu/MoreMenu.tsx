@@ -1,5 +1,7 @@
 import { IMenuItem } from '../../../../../../Sidebar/components/SidebarHeader/components/SiderbarMenu'
+import AnalyticsService from '../../../../../../../services/analyticsService'
 import { ModalTypes } from '../../../../../../../models/storeModels/IModal'
+import { InteractionEvents } from '../../../../../../../models/analitycs'
 import { openModal } from '../../../../../../../store/slices/modalSlice'
 import { DeleteIco, MoreIco, MoreMenuContainer } from './styles'
 import { useAppDispatch } from '../../../../../../../hooks'
@@ -12,6 +14,10 @@ const MoreMenu = () => {
    const dispatch = useAppDispatch()
 
    const handleOpen = (event: React.MouseEvent<HTMLButtonElement>) => {
+      AnalyticsService.track(
+         InteractionEvents.CONVERSATION_HEADER_MENU_CLICKED,
+         {}
+      )
       setAnchorEl(event.currentTarget)
    }
 

@@ -17,8 +17,10 @@ import { DeleteIco } from '../../../../../Conversation/components/ConversationHe
 import { selectInterlocutorLoading } from '../../../../../../store/slices/messageSlice'
 import { IConversation } from '../../../../../../models/storeModels/IConveration'
 import { IMenuItem } from '../../../SidebarHeader/components/SiderbarMenu'
+import AnalyticsService from '../../../../../../services/analyticsService'
 import { ModalTypes } from '../../../../../../models/storeModels/IModal'
 import { useAppDispatch, useAppSelector } from '../../../../../../hooks'
+import { InteractionEvents } from '../../../../../../models/analitycs'
 import { openModal } from '../../../../../../store/slices/modalSlice'
 import { formattedDate, truncateStr } from '../../../../../../utils'
 import TypingIndicator from '../../../../../common/TypingIndicator'
@@ -66,6 +68,7 @@ const ConversationsListItem: React.FC<IConversation> = (conversation) => {
       const { clientX, clientY } = event
       setMenuPosition({ left: clientX, top: clientY })
       setMenuOpen(true)
+      AnalyticsService.track(InteractionEvents.CONVERSATION_MENU_CLICKED, {})
    }
 
    const handleCloseMenu = () => {

@@ -1,15 +1,8 @@
+import { NavigationEvents } from '../models/analitycs'
 import mixpanel from 'mixpanel-browser'
 
 interface IdentifyParams {
    userId: string
-}
-
-interface TrackParams {
-   [key: string]: any
-}
-
-interface PageParams {
-   [key: string]: any
 }
 
 class Analytics {
@@ -21,7 +14,7 @@ class Analytics {
       // });
    }
 
-   static track(trackName: string, params: TrackParams): void {
+   static track(trackName: string, params: any): void {
       mixpanel.track(trackName, params)
       // window.dataLayer.push({
       //    event: trackName,
@@ -29,14 +22,15 @@ class Analytics {
       // });
    }
 
-   static page(pageName: string): void {
+   static page(pageName: string, ...params: any): void {
       // window.dataLayer.push({
       //    event: 'page_view',
       //    pageName,
       //    ...params,
       // });
-      mixpanel.track('page_viewed', {
+      mixpanel.track(NavigationEvents.PAGE_VIEWED, {
          pageName,
+         ...params,
       })
    }
 
