@@ -6,6 +6,7 @@ import {
    RegistrationFormWrapper,
    SubmitBtn,
 } from './styles'
+import useAnalyticsPageView from '../../hooks/Analitycs/AnalitycsPageView'
 import { FormInput } from '../../components/common/FormInput'
 import HeaderLogo from '../../components/common/HeaderLogo'
 import { registerUser } from '../../store/slices/userSlice'
@@ -20,6 +21,7 @@ const SignUp = () => {
    const [password, setPassword] = useState('')
    const navigate = useNavigate()
    const dispatch = useAppDispatch()
+   useAnalyticsPageView()
 
    const handleLoginClick = () => {
       navigate(ROUTES.LOGIN)

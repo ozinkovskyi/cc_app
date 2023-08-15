@@ -11,12 +11,11 @@ import { getIsSearchBar } from '../../../../store/slices/searchSlice'
 import { useAppDispatch, useAppSelector } from '../../../../hooks'
 import React, { ChangeEvent, useEffect, useState } from 'react'
 import { SendBtn } from '../ConversationContent/styles'
-import { useSelector } from 'react-redux'
 import { CustomInput } from './styles'
 
 const ConversationInput: React.FC = () => {
    const [messageContent, setMessageContent] = useState<string>('')
-   const conversationId = useSelector(selectedConversationId)
+   const conversationId = useAppSelector(selectedConversationId)
    const isSearchBar: boolean = useAppSelector(getIsSearchBar)
    const dispatch = useAppDispatch()
 

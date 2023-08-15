@@ -6,6 +6,7 @@ import {
    SubmitBtn,
    LoginFormContainer,
 } from './styles'
+import useAnalyticsPageView from '../../hooks/Analitycs/AnalitycsPageView'
 import { FormInput } from '../../components/common/FormInput'
 import HeaderLogo from '../../components/common/HeaderLogo'
 import { loginUser } from '../../store/slices/userSlice'
@@ -20,6 +21,7 @@ const Login = () => {
    const [password, setPassword] = useState('')
    const dispatch = useAppDispatch()
    const navigate = useNavigate()
+   useAnalyticsPageView()
 
    const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       setEmail(e.target.value)
