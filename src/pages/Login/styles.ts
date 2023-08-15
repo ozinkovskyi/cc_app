@@ -50,7 +50,7 @@ export const ForgotPasswordContainer = styled(PrivacyPolicyContainer)`
    }
 `
 
-export const HowToBeyondContainer = styled(ForgotPasswordContainer)`
+export const HowToBeyondContainer = styled(PrivacyPolicyContainer)`
    font-weight: 700;
    span {
       margin: 0 4px;
