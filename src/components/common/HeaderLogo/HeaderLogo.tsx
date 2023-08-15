@@ -15,7 +15,6 @@ const HeaderLogo = () => {
       AnalyticsService.track(InteractionEvents.HEADER_LOGO_CLICKED, {
          pageName: `${location.pathname}`,
       })
-      console.log('test!!!LOGO')
       navigate(ROUTES.HOME)
    }
    const handleMouseMove = (
