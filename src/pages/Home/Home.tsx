@@ -1,20 +1,16 @@
-import useAnalyticsPageView from '../../hooks/Analitycs/AnalitycsPageView'
-import { isAuthenticated } from '../../services/authService'
+import useTrackTimeSpentOnPage from '../../hooks/Analitycs/useTrackTimeSpentOnPage'
+import useAnalyticsPageView from '../../hooks/Analitycs/useAnalyticsPageView'
+import { PageNames, SessionEvents } from '../../models/analitycs'
 import Conversation from '../../components/Conversation'
 import SearchBar from '../../components/SearchBar'
 import Sidebar from '../../components/Sidebar'
 import { HomeProvider } from './HomeContext'
 import { HomeContainer } from './styles'
-import Dashboard from '../Dashboard'
 import React from 'react'
 
-const Home: React.FC = () => {
-   const isAuth = isAuthenticated()
-   useAnalyticsPageView()
-
-   if (!isAuth) {
-      return <Dashboard />
-   }
+const HomeComponent = () => {
+   useAnalyticsPageView(PageNames.HOME)
+   useTrackTimeSpentOnPage(SessionEvents.TIME_SPENT_ON_HOME_PAGE)
 
    return (
       <HomeContainer>
@@ -27,4 +23,4 @@ const Home: React.FC = () => {
    )
 }
 
-export default Home
+export default HomeComponent

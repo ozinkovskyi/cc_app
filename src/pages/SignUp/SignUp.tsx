@@ -6,8 +6,12 @@ import {
    RegistrationFormWrapper,
    SubmitBtn,
 } from './styles'
-import useAnalyticsPageView from '../../hooks/Analitycs/AnalitycsPageView'
-import { InteractionEvents, UserEvents } from '../../models/analitycs'
+import {
+   InteractionEvents,
+   PageNames,
+   UserEvents,
+} from '../../models/analitycs'
+import useAnalyticsPageView from '../../hooks/Analitycs/useAnalyticsPageView'
 import AnalyticsService from '../../services/analyticsService'
 import { FormInput } from '../../components/common/FormInput'
 import HeaderLogo from '../../components/common/HeaderLogo'
@@ -23,7 +27,7 @@ const SignUp = () => {
    const [password, setPassword] = useState('')
    const navigate = useNavigate()
    const dispatch = useAppDispatch()
-   useAnalyticsPageView()
+   useAnalyticsPageView(PageNames.SIGNUP)
 
    const handleLoginClick = () => {
       AnalyticsService.track(
@@ -54,7 +58,7 @@ const SignUp = () => {
    return (
       <RegistrationFormWrapper>
          <RegistrationFormHeader>
-            <HeaderLogo />
+            <HeaderLogo pageName={PageNames.SIGNUP} />
          </RegistrationFormHeader>
          <RegistrationFormContainer>
             <Typography variant="h1">Create an account</Typography>

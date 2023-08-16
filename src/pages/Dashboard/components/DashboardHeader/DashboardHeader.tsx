@@ -5,7 +5,7 @@ import {
    SignUpBtn,
 } from './styles'
 
-import { InteractionEvents, UserEvents } from '../../../../models/analitycs'
+import { InteractionEvents, PageNames } from '../../../../models/analitycs'
 import AnalyticsService from '../../../../services/analyticsService'
 import HeaderLogo from '../../../../components/common/HeaderLogo'
 import { useLocation, useNavigate } from 'react-router-dom'
@@ -15,24 +15,25 @@ import React from 'react'
 const DashboardHeader = () => {
    const navigate = useNavigate()
    const location = useLocation()
-
    const handleLoginClick = () => {
       AnalyticsService.track(InteractionEvents.HEADER_LOGIN_BTN_CLICKED, {
-         pageName: `${location.pathname}`,
+         path_name: `${location.pathname}`,
+         page_name: PageNames.DASHBOARD,
       })
       navigate(ROUTES.LOGIN)
    }
 
    const handleSignUpClick = () => {
       AnalyticsService.track(InteractionEvents.HEADER_SIGNUP_BTN_CLICKED, {
-         pageName: `${location.pathname}`,
+         path_name: `${location.pathname}`,
+         page_name: PageNames.DASHBOARD,
       })
       navigate(ROUTES.SIGNUP)
    }
 
    return (
       <DashboardHeaderContainer>
-         <HeaderLogo />
+         <HeaderLogo pageName={PageNames.DASHBOARD} />
          <DashboardHeaderBtnGroup>
             <LoginBtn onClick={handleLoginClick} variant="body1">
                Log in

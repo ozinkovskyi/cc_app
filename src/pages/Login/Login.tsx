@@ -6,24 +6,30 @@ import {
    SubmitBtn,
    LoginFormContainer,
 } from './styles'
-import useAnalyticsPageView from '../../hooks/Analitycs/AnalitycsPageView'
-import { InteractionEvents, UserEvents } from '../../models/analitycs'
+import {
+   InteractionEvents,
+   PageNames,
+   UserEvents,
+} from '../../models/analitycs'
+import useAnalyticsPageView from '../../hooks/Analitycs/useAnalyticsPageView'
+import { loginUser, selectUser } from '../../store/slices/userSlice'
 import AnalyticsService from '../../services/analyticsService'
 import { FormInput } from '../../components/common/FormInput'
+import { useAppDispatch, useAppSelector } from '../../hooks'
 import HeaderLogo from '../../components/common/HeaderLogo'
-import { loginUser } from '../../store/slices/userSlice'
+import { IUser } from '../../models/storeModels/IUser'
 import { ROUTES } from '../../models/router/IRoute'
 import { useNavigate } from 'react-router-dom'
-import { useAppDispatch } from '../../hooks'
 import { Typography } from '@mui/material'
 import React, { useState } from 'react'
 
 const Login = () => {
    const [email, setEmail] = useState('')
    const [password, setPassword] = useState('')
+   const user = useAppSelector(selectUser) as IUser
    const dispatch = useAppDispatch()
    const navigate = useNavigate()
-   useAnalyticsPageView()
+   useAnalyticsPageView(PageNames.LOGIN)
 
    const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       setEmail(e.target.value)
@@ -41,7 +47,11 @@ const Login = () => {
       e.preventDefault()
       try {
          await dispatch(loginUser({ email, password })).unwrap()
-         AnalyticsService.track(UserEvents.LOGIN, {})
+         AnalyticsService.track(UserEvents.LOGIN, {
+            user_id: user?.id,
+            user_email: user?.email,
+            user_is_activated: user?.isActivated,
+         })
          navigate(ROUTES.HOME)
       } catch (e) {
          console.log(e)
@@ -59,7 +69,7 @@ const Login = () => {
    return (
       <LoginFormWrapper>
          <LoginFormHeader>
-            <HeaderLogo />
+            <HeaderLogo pageName={PageNames.LOGIN} />
          </LoginFormHeader>
          <LoginFormContainer>
             <Typography variant="h1">Sing in</Typography>

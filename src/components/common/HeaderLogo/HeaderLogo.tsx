@@ -6,14 +6,15 @@ import { ROUTES } from '../../../models/router/IRoute'
 import { HeaderLogoContainer } from './styles'
 import React, { useState } from 'react'
 
-const HeaderLogo = () => {
+const HeaderLogo = ({ pageName }: any) => {
    const [position, setPosition] = useState<Position>({ x: 0, y: 0 })
    const navigate = useNavigate()
    const location = useLocation()
 
    const handleClick = () => {
       AnalyticsService.track(InteractionEvents.HEADER_LOGO_CLICKED, {
-         pageName: `${location.pathname}`,
+         path_name: `${location.pathname}`,
+         page_name: pageName,
       })
       navigate(ROUTES.HOME)
    }

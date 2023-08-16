@@ -128,6 +128,7 @@ const userSlice = createSlice({
 
 export const selectIsAuth = (state: IGlobalState) => state.user.isAuth
 export const selectUser = (state: IGlobalState) => state.user.user
+export const selectUserId = (state: IGlobalState) => state.user.user?.id
 export const selectLoading = (state: IGlobalState) => state.user.loading
 export const selectError = (state: IGlobalState) => state.user.error
 

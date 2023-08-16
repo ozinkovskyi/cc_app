@@ -22,16 +22,13 @@ class Analytics {
       // });
    }
 
-   static page(pageName: string, ...params: any): void {
+   static page(params: any): void {
       // window.dataLayer.push({
       //    event: 'page_view',
-      //    pageName,
+      //    page_name:pageName,
       //    ...params,
       // });
-      mixpanel.track(NavigationEvents.PAGE_VIEWED, {
-         pageName,
-         ...params,
-      })
+      mixpanel.track(NavigationEvents.PAGE_VIEWED, params)
    }
 
    static reset(): void {

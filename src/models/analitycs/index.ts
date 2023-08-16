@@ -56,7 +56,14 @@ export enum NotificationEvents {
 }
 
 export enum SessionEvents {
-   SESSION_STARTED = 'session_started',
-   SESSION_ENDED = 'session_ended',
-   TIME_SPENT_ON_PAGE_X = 'time_spent_on_page_x',
+   SESSION_TIME = 'session_time',
+   TIME_SPENT_ON_HOME_PAGE = 'time_spent_on_home_page',
+   TIME_SPENT_ON_DASHBOARD_PAGE = 'time_spent_on_dashboard_page',
+}
+
+export const PageNames = {
+   DASHBOARD: 'DASHBOARD',
+   HOME: 'HOME',
+   LOGIN: 'LOGIN',
+   SIGNUP: 'SIGNUP',
 }

@@ -1,7 +1,7 @@
 import SignUp from '../../pages/SignUp/SignUp'
 import Login from '../../pages/Login/Login'
 import { IRoute, ROUTES } from './IRoute'
-import Home from '../../pages/Home/Home'
+import Home from '../../pages/Home'
 
 const routes: IRoute[] = [
    {

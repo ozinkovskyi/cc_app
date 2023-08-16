@@ -1,4 +1,5 @@
 import { StyledEngineProvider, ThemeProvider } from '@mui/material/styles'
+import useSessionTimer from './hooks/Analitycs/useSessionTimer'
 import GlobalModal from './components/Modals'
 import Analytics from './utils/analytics'
 import { Provider } from 'react-redux'
@@ -19,17 +20,25 @@ const AppContainer = styled(Box)`
    width: 100%;
 `
 
+const Main = () => {
+   useSessionTimer()
+
+   return (
+      <AppContainer>
+         <Analytics />
+         <AppRouter />
+         <GlobalModal />
+      </AppContainer>
+   )
+}
+
 const App: React.FC = () => {
    return (
       <React.StrictMode>
          <Provider store={store}>
             <StyledEngineProvider injectFirst>
                <ThemeProvider theme={theme}>
-                  <AppContainer>
-                     <Analytics />
-                     <AppRouter />
-                     <GlobalModal />
-                  </AppContainer>
+                  <Main />
                </ThemeProvider>
             </StyledEngineProvider>
          </Provider>
