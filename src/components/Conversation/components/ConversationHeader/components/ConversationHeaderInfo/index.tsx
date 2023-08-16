@@ -7,11 +7,15 @@ import { useAppDispatch, useAppSelector } from '../../../../../../hooks'
 import { ConversationAvatar, HeaderInfoWrapper } from './styles'
 import { ArrowWrapper, BackArrow } from '../../styles'
 import { Typography } from '@mui/material'
+import { shallowEqual } from 'react-redux'
 import React from 'react'
 
 const ConversationHeaderInfo = () => {
    const dispatch = useAppDispatch()
-   const currConversation: IConversation = useAppSelector(selectedConversation)
+   const currConversation: IConversation = useAppSelector(
+      selectedConversation,
+      shallowEqual
+   )
    const {
       interlocutor: { name, img },
    } = currConversation || {}

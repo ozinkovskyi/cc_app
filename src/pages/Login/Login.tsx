@@ -21,12 +21,13 @@ import { IUser } from '../../models/storeModels/IUser'
 import { ROUTES } from '../../models/router/IRoute'
 import { useNavigate } from 'react-router-dom'
 import { Typography } from '@mui/material'
+import { shallowEqual } from 'react-redux'
 import React, { useState } from 'react'
 
 const Login = () => {
    const [email, setEmail] = useState('')
    const [password, setPassword] = useState('')
-   const user = useAppSelector(selectUser) as IUser
+   const user = useAppSelector(selectUser, shallowEqual) as IUser
    const dispatch = useAppDispatch()
    const navigate = useNavigate()
    useAnalyticsPageView(PageNames.LOGIN)

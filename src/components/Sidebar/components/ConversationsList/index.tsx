@@ -3,10 +3,14 @@ import { IConversation } from '../../../../models/storeModels/IConveration'
 import ConversationsListItem from './components/ConversationListItem'
 import { ConversationListContainer } from './styles'
 import { useAppSelector } from '../../../../hooks'
+import { shallowEqual } from 'react-redux'
 import React from 'react'
 
 const ConversationsList: React.FC = () => {
-   const filteredList = useAppSelector(getConversationFilteredList)
+   const filteredList = useAppSelector(
+      getConversationFilteredList,
+      shallowEqual
+   )
 
    return (
       <ConversationListContainer>

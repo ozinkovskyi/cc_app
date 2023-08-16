@@ -21,11 +21,15 @@ import { InteractionEvents } from '../../../models/analitycs'
 import { IGlobalState } from '../../../models/storeModels'
 import { ModalLine } from '../common/styles'
 import { Typography } from '@mui/material'
+import { shallowEqual } from 'react-redux'
 import React from 'react'
 
 const DeleteConversationModal = () => {
-   const modal = useAppSelector((state: IGlobalState) => state.modal)
-   const conversationId = useAppSelector(selectedConversationId)
+   const modal = useAppSelector(
+      (state: IGlobalState) => state.modal,
+      shallowEqual
+   )
+   const conversationId = useAppSelector(selectedConversationId, shallowEqual)
    const initConversation: IConversation = {
       id: '',
       user_id: '',

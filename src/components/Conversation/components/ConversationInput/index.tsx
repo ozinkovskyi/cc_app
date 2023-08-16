@@ -13,12 +13,13 @@ import { useAppDispatch, useAppSelector } from '../../../../hooks'
 import { InteractionEvents } from '../../../../models/analitycs'
 import React, { ChangeEvent, useEffect, useState } from 'react'
 import { SendBtn } from '../ConversationContent/styles'
+import { shallowEqual } from 'react-redux'
 import { CustomInput } from './styles'
 
 const ConversationInput: React.FC = () => {
    const [messageContent, setMessageContent] = useState<string>('')
-   const conversationId = useAppSelector(selectedConversationId)
-   const isSearchBar: boolean = useAppSelector(getIsSearchBar)
+   const conversationId = useAppSelector(selectedConversationId, shallowEqual)
+   const isSearchBar: boolean = useAppSelector(getIsSearchBar, shallowEqual)
    const dispatch = useAppDispatch()
 
    useEffect(() => {

@@ -20,14 +20,15 @@ import { useAppDispatch, useAppSelector } from '../../hooks'
 import { HomeContext } from '../../pages/Home/HomeContext'
 import { SearchEvents } from '../../models/analitycs'
 import { IconButton } from '@mui/material'
+import { shallowEqual } from 'react-redux'
 import { useSpring } from 'react-spring'
 import Message from '../Message'
 
 const SearchBar: React.FC = () => {
    const inputRef = useRef<HTMLInputElement>(null)
-   const isSearchBar: boolean = useAppSelector(getIsSearchBar)
-   const searchText: string = useAppSelector(selectSearchText)
-   const list: IMessage[] = useAppSelector(selectMessages)
+   const isSearchBar: boolean = useAppSelector(getIsSearchBar, shallowEqual)
+   const searchText: string = useAppSelector(selectSearchText, shallowEqual)
+   const list: IMessage[] = useAppSelector(selectMessages, shallowEqual)
    const { scrollToRef } = useContext(HomeContext)
    const springProps = useSpring({
       opacity: isSearchBar ? 1 : 0,

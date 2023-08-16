@@ -9,11 +9,12 @@ import { useAppDispatch, useAppSelector } from '../../hooks'
 import SidebarHeader from './components/SidebarHeader'
 import { useMediaQuery } from '@mui/material'
 import { SidebarContainer } from './styles'
+import { shallowEqual } from 'react-redux'
 import { useHover } from 'usehooks-ts'
 import { device } from '../../theme'
 
 const Sidebar: React.FC = React.memo(() => {
-   const backToList: boolean = useAppSelector(getBackToList)
+   const backToList: boolean = useAppSelector(getBackToList, shallowEqual)
    const isSmallScreen = useMediaQuery(() => device.sm.max)
    const hidden = !backToList && isSmallScreen
    const hoverRef = useRef(null)

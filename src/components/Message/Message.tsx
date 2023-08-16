@@ -24,6 +24,7 @@ import { useAppDispatch, useAppSelector } from '../../hooks'
 import { InteractionEvents } from '../../models/analitycs'
 import { openModal } from '../../store/slices/modalSlice'
 import { Typography } from '@mui/material'
+import { shallowEqual } from 'react-redux'
 
 interface MessageProps {
    content: string
@@ -44,8 +45,11 @@ const Message = forwardRef<HTMLDivElement, MessageProps>(
          | undefined
       >()
       const menuRef = useRef<HTMLDivElement>(null)
-      const conversationId = useAppSelector(selectedConversationId)
-      const searchText: string = useAppSelector(selectSearchText)
+      const conversationId = useAppSelector(
+         selectedConversationId,
+         shallowEqual
+      )
+      const searchText: string = useAppSelector(selectSearchText, shallowEqual)
       const dispatch = useAppDispatch()
 
       const handleDelete = useCallback(() => {

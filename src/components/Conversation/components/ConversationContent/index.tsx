@@ -10,13 +10,14 @@ import { BgWrapper, ConversationContainer } from './styles'
 import ConversationInput from '../ConversationInput'
 import React, { useContext, useEffect } from 'react'
 import { useIsFirstRender } from 'usehooks-ts'
+import { shallowEqual } from 'react-redux'
 import Message from '../../../Message'
 
 const ConversationContent = () => {
    const { createRef } = useContext(HomeContext)
-   const list = useAppSelector(selectMessages)
-   const loading = useAppSelector(selectInterlocutorLoading)
-   const isSearchBar: boolean = useAppSelector(getIsSearchBar)
+   const list = useAppSelector(selectMessages, shallowEqual)
+   const loading = useAppSelector(selectInterlocutorLoading, shallowEqual)
+   const isSearchBar: boolean = useAppSelector(getIsSearchBar, shallowEqual)
    const [containerRef, scrollToBottom] = useScrollToBottom()
    const isFirstRender = useIsFirstRender()
 

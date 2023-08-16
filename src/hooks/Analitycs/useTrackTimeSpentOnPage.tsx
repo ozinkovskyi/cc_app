@@ -4,7 +4,6 @@ import { IUser } from '../../models/storeModels/IUser'
 import { useLocation } from 'react-router-dom'
 import { useAppSelector } from '../index'
 import { useEffect, useRef } from 'react'
-import mixpanel from 'mixpanel-browser'
 
 const useTrackTimeSpentOnPage = (sessionEventName: any) => {
    const user = useAppSelector(selectUser) as IUser

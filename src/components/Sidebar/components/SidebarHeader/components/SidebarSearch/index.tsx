@@ -11,11 +11,16 @@ import { IGlobalState } from '../../../../../../models/storeModels'
 import React, { ChangeEvent, useEffect } from 'react'
 import { SearchIco, SearchInput } from './styles'
 import { CombinedState } from '@reduxjs/toolkit'
+import { shallowEqual } from 'react-redux'
 
 const SidebarSearch: React.FC = () => {
-   const searchText: string = useAppSelector(getConversationSearchText)
+   const searchText: string = useAppSelector(
+      getConversationSearchText,
+      shallowEqual
+   )
    const list = useAppSelector(
-      (state: CombinedState<IGlobalState>) => state.conversation.list
+      (state: CombinedState<IGlobalState>) => state.conversation.list,
+      shallowEqual
    )
    const filteredList = list.filter((conversation: IConversation) =>
       conversation.interlocutor.name

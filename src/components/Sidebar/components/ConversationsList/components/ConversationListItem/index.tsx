@@ -26,6 +26,7 @@ import { formattedDate, truncateStr } from '../../../../../../utils'
 import TypingIndicator from '../../../../../common/TypingIndicator'
 import React, { useCallback, useState } from 'react'
 import { Typography } from '@mui/material'
+import { shallowEqual } from 'react-redux'
 
 const ConversationsListItem: React.FC<IConversation> = (conversation) => {
    const [menuOpen, setMenuOpen] = useState(false)
@@ -46,12 +47,15 @@ const ConversationsListItem: React.FC<IConversation> = (conversation) => {
    const date: string = createdAt ? formattedDate(createdAt) : ''
 
    const dispatch = useAppDispatch()
-   const currConversation: IConversation = useAppSelector(selectedConversation)
+   const currConversation: IConversation = useAppSelector(
+      selectedConversation,
+      shallowEqual
+   )
    const isSelectedConversation = (
       conversationId: string,
       selectedId: string
    ): boolean => conversationId === selectedId
-   const loading = useAppSelector(selectInterlocutorLoading)
+   const loading = useAppSelector(selectInterlocutorLoading, shallowEqual)
    const selected = isSelectedConversation(id, currConversation.id)
 
    const handleConversationSelect = useCallback(

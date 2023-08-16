@@ -5,6 +5,7 @@ import { IGlobalState } from '../../models/storeModels'
 import React, { FC, lazy, Suspense } from 'react'
 
 import { useAppDispatch, useAppSelector } from '../../hooks'
+import { shallowEqual } from 'react-redux'
 import { styled } from '@mui/system'
 
 const MODALS: Record<ModalType, FC> = {
@@ -21,7 +22,10 @@ export const ModalContainer = styled(Modal)`
 
 const GlobalModal: FC = () => {
    const dispatch = useAppDispatch()
-   const modal = useAppSelector((state: IGlobalState) => state.modal)
+   const modal = useAppSelector(
+      (state: IGlobalState) => state.modal,
+      shallowEqual
+   )
    const handleClose = () => {
       dispatch(closeModal())
    }
