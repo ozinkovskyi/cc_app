@@ -12,19 +12,21 @@ import {
    UserEvents,
 } from '../../models/analitycs'
 import useAnalyticsPageView from '../../hooks/Analitycs/useAnalyticsPageView'
+import { registerUser, selectUser } from '../../store/slices/userSlice'
 import AnalyticsService from '../../services/analyticsService'
 import { FormInput } from '../../components/common/FormInput'
+import { useAppDispatch, useAppSelector } from '../../hooks'
 import HeaderLogo from '../../components/common/HeaderLogo'
-import { registerUser } from '../../store/slices/userSlice'
+import { IUser } from '../../models/storeModels/IUser'
 import { ROUTES } from '../../models/router/IRoute'
 import { useNavigate } from 'react-router-dom'
-import { useAppDispatch } from '../../hooks'
 import { Typography } from '@mui/material'
 import React, { useState } from 'react'
 
 const SignUp = () => {
    const [email, setEmail] = useState('')
    const [password, setPassword] = useState('')
+   const user = useAppSelector(selectUser) as IUser
    const navigate = useNavigate()
    const dispatch = useAppDispatch()
    useAnalyticsPageView(PageNames.SIGNUP)
@@ -48,7 +50,12 @@ const SignUp = () => {
       e.preventDefault()
       try {
          await dispatch(registerUser({ email, password })).unwrap()
-         AnalyticsService.track(UserEvents.SIGN_UP, {})
+         AnalyticsService.track(UserEvents.SIGN_UP, {
+            user_id: user?.id,
+            user_email: user?.email,
+            user_is_activated: user?.isActivated,
+         })
+         AnalyticsService.identify(user?.id)
          navigate(ROUTES.HOME)
       } catch (e) {
          console.log(e)

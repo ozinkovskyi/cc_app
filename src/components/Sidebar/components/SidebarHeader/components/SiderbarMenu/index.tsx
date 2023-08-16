@@ -7,6 +7,7 @@ import {
 } from '../../../../../../models/analitycs'
 import AnalyticsService from '../../../../../../services/analyticsService'
 import { logoutUser } from '../../../../../../store/slices/userSlice'
+import Analytics from '../../../../../../services/analyticsService'
 import { useAppDispatch } from '../../../../../../hooks'
 import React, { ReactElement, useState } from 'react'
 import SidebarMenuItem from '../SidebarMenuItem'
@@ -28,6 +29,7 @@ const SidebarMenu = () => {
       try {
          await dispatch(logoutUser()).unwrap()
          AnalyticsService.track(UserEvents.LOGOUT, {})
+         Analytics.reset()
          window.location.reload()
       } catch (e) {
          console.error(e)

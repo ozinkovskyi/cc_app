@@ -1,10 +1,9 @@
 import { selectUser } from '../../store/slices/userSlice'
+import Analytics from '../../services/analyticsService'
 import { IUser } from '../../models/storeModels/IUser'
 import { SessionEvents } from '../../models/analitycs'
-import { useLocation } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { useAppSelector } from '../index'
-import mixpanel from 'mixpanel-browser'
 
 function useSessionTimer() {
    const [startTime] = useState(Date.now())
@@ -15,7 +14,7 @@ function useSessionTimer() {
          const endTime = Date.now()
          const duration = endTime - startTime
 
-         mixpanel.track(SessionEvents.SESSION_TIME, {
+         Analytics.track(SessionEvents.SESSION_TIME, {
             time_spent: duration,
             ...(user
                ? {
@@ -25,6 +24,7 @@ function useSessionTimer() {
                  }
                : { user: null }),
          })
+         Analytics.reset()
       }
 
       window.addEventListener('beforeunload', handleSessionEnd)

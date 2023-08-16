@@ -1,12 +1,8 @@
 import { NavigationEvents } from '../models/analitycs'
 import mixpanel from 'mixpanel-browser'
 
-interface IdentifyParams {
-   userId: string
-}
-
 class Analytics {
-   static identify({ userId }: IdentifyParams): void {
+   static identify(userId: string): void {
       mixpanel.identify(userId)
       // window.dataLayer.push({
       //    event: 'identify',

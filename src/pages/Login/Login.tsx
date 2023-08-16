@@ -52,6 +52,7 @@ const Login = () => {
             user_email: user?.email,
             user_is_activated: user?.isActivated,
          })
+         AnalyticsService.identify(user?.id)
          navigate(ROUTES.HOME)
       } catch (e) {
          console.log(e)
