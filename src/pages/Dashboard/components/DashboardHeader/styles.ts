@@ -1,4 +1,3 @@
-import { Position } from '../DashboardContent/DashboardContent'
 import { Box, Button, Typography } from '@mui/material'
 import { styled, keyframes } from '@mui/system'
 
@@ -68,5 +67,15 @@ export const SignUpBtn = styled(Button)`
    }
    &:hover {
       color: ${({ theme }) => theme.palette.white.primary};
+   }
+
+   &:disabled {
+      color: ${({ theme }) => theme.palette.grey[500]};
+      background-color: ${({ theme }) => theme.palette.grey[200]};
+      cursor: not-allowed;
+
+      &:before {
+         animation: none;
+      }
    }
 `

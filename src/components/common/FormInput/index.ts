@@ -2,7 +2,7 @@ import { TextField } from '@mui/material'
 import { styled } from '@mui/system'
 
 export const FormInput = styled(TextField)`
-   margin: 8px 0;
+   margin: 12px 0;
    width: 100%;
    height: 55px;
    border-radius: 16px;

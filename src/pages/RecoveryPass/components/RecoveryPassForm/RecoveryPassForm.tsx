@@ -43,7 +43,6 @@ const RecoveryPassForm = ({ callback }: RecoveryPassFormParams) => {
       // }
       AnalyticsService.track(UserEvents.RECOVERY_PASS_SUBMITTED, {})
       AnalyticsService.identify(user?.id)
-      console.log('test')
       callback(2)
    }
 

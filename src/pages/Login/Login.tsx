@@ -13,42 +13,62 @@ import {
 } from '../../models/analitycs'
 import useAnalyticsPageView from '../../hooks/Analitycs/useAnalyticsPageView'
 import { loginUser, selectUser } from '../../store/slices/userSlice'
+import { useForm, Controller, SubmitHandler } from 'react-hook-form'
 import AnalyticsService from '../../services/analyticsService'
 import { FormInput } from '../../components/common/FormInput'
 import { useAppDispatch, useAppSelector } from '../../hooks'
 import HeaderLogo from '../../components/common/HeaderLogo'
 import { IUser } from '../../models/storeModels/IUser'
+import { yupResolver } from '@hookform/resolvers/yup'
 import { ROUTES } from '../../models/router/IRoute'
 import { useNavigate } from 'react-router-dom'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
-import React, { useState } from 'react'
+import * as Yup from 'yup'
+import React from 'react'
+
+interface IFormInput {
+   email: string
+   password: string
+}
 
 const Login = () => {
-   const [email, setEmail] = useState('')
-   const [password, setPassword] = useState('')
    const user = useAppSelector(selectUser, shallowEqual) as IUser
    const dispatch = useAppDispatch()
    const navigate = useNavigate()
    useAnalyticsPageView(PageNames.LOGIN)
 
-   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-      setEmail(e.target.value)
-   }
+   const validationSchema = Yup.object().shape({
+      email: Yup.string()
+         .email('Invalid email format')
+         .required('Email is required'),
+      password: Yup.string()
+         .min(8, 'Password must be at least 8 characters')
+         .required('Password is required'),
+   })
 
-   const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-      setPassword(e.target.value)
-   }
+   const {
+      handleSubmit,
+      reset,
+      setError,
+      formState: { errors, isValid, isDirty, isLoading },
+      control,
+   } = useForm({
+      resolver: yupResolver(validationSchema),
+      mode: 'onBlur',
+   })
+   const disabledSubmitBtn = !isValid || !isDirty || isLoading
 
    const handleForgotPassClick = () => {
       AnalyticsService.track(InteractionEvents.FORGOT_PASS_BTN_CLICKED, {})
       navigate(ROUTES.FORGOT_PASS)
    }
 
-   const handleSubmit = async (e: React.FormEvent) => {
-      e.preventDefault()
+   const onSubmit: SubmitHandler<IFormInput> = async (data: IFormInput) => {
       try {
+         const { email, password } = data
          await dispatch(loginUser({ email, password })).unwrap()
+         reset()
          AnalyticsService.track(UserEvents.LOGIN, {
             user_id: user?.id,
             user_email: user?.email,
@@ -58,6 +78,14 @@ const Login = () => {
          navigate(ROUTES.HOME)
       } catch (e) {
          console.log(e)
+         setError('password', {
+            type: 'manual',
+            message: 'Failed to login. Please check your credentials.',
+         })
+         setError('email', {
+            type: 'manual',
+            message: '',
+         })
       }
    }
 
@@ -76,19 +104,37 @@ const Login = () => {
          </LoginFormHeader>
          <LoginFormContainer>
             <Typography variant="h1">Sing in</Typography>
-            <form onSubmit={handleSubmit}>
-               <FormInput
-                  label="Email"
-                  variant="outlined"
-                  value={email}
-                  onChange={handleEmailChange}
+            <form onSubmit={handleSubmit(onSubmit)}>
+               <Controller
+                  name="email"
+                  control={control}
+                  defaultValue=""
+                  render={({ field }) => (
+                     <FormInput
+                        label="Email"
+                        variant="outlined"
+                        {...field}
+                        error={!!errors?.email}
+                        helperText={errors?.email ? errors?.email?.message : ''}
+                     />
+                  )}
                />
-               <FormInput
-                  label="Password"
-                  variant="outlined"
-                  type="password"
-                  value={password}
-                  onChange={handlePasswordChange}
+               <Controller
+                  name="password"
+                  control={control}
+                  defaultValue=""
+                  render={({ field }) => (
+                     <FormInput
+                        label="Password"
+                        variant="outlined"
+                        type="password"
+                        {...field}
+                        error={!!errors?.password}
+                        helperText={
+                           errors?.password ? errors?.password?.message : ''
+                        }
+                     />
+                  )}
                />
                <ForgotPasswordContainer
                   variant="body2"
@@ -97,7 +143,9 @@ const Login = () => {
                   Forgot your password?
                </ForgotPasswordContainer>
 
-               <SubmitBtn type="submit">Log in </SubmitBtn>
+               <SubmitBtn type="submit" disabled={disabledSubmitBtn}>
+                  Log in
+               </SubmitBtn>
                <HowToBeyondContainer variant="body2">
                   How to Beyond?
                   <span onClick={handleSignUpClick}>Create an account</span>
