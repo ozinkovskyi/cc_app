@@ -42,6 +42,7 @@ const Login = () => {
 
    const handleForgotPassClick = () => {
       AnalyticsService.track(InteractionEvents.FORGOT_PASS_BTN_CLICKED, {})
+      navigate(ROUTES.FORGOT_PASS)
    }
 
    const handleSubmit = async (e: React.FormEvent) => {

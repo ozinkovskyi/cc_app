@@ -4,6 +4,8 @@ export enum UserEvents {
    LOGOUT = 'logout',
    ACTIVATED_ACCOUNT = 'activated_account',
    DEACTIVATED_ACCOUNT = 'deactivated_account',
+   FORGOT_PASS_SUBMITTED = 'forgot_pass_submitted',
+   RECOVERY_PASS_SUBMITTED = 'recovery_pass_submitted',
 }
 
 export enum NavigationEvents {
@@ -66,4 +68,6 @@ export const PageNames = {
    HOME: 'HOME',
    LOGIN: 'LOGIN',
    SIGNUP: 'SIGNUP',
+   FORGOT_PASS: 'FORGOT_PASS',
+   RECOVERY_PASS: 'RECOVERY_PASS',
 }
