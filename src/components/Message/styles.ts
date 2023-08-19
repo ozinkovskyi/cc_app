@@ -8,7 +8,7 @@ import { styled } from '@mui/system'
 import { Box } from '@mui/material'
 export const MsgContainer = styled(Box)`
    display: flex;
-   max-width: 480px;
+   max-width: 465px;
    flex-direction: column;
    border-radius: 16px;
    padding: 8px 16px;
@@ -16,7 +16,7 @@ export const MsgContainer = styled(Box)`
 `
 
 export const MsgWrapper = styled(Box)<{ role: Role }>`
-   margin: 2px 0;
+   margin: 4px 0;
    box-sizing: border-box;
    display: inline-flex;
    align-items: ${({ role }) => (role === 'user' ? 'flex-end' : 'flex-start')};
