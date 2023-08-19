@@ -16,5 +16,7 @@ export const CustomInput = styled(Input)<{ isSearchBar: boolean }>`
    }
    @media ${device.sm.max} {
       width: calc(100% - 18px);
+      height: 44px;
+      top: calc(100% - 54px);
    }
 `

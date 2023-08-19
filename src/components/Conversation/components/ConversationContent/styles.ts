@@ -17,6 +17,14 @@ export const SendBtn = styled(Send)<{ hidden: boolean }>`
    &:hover {
       fill: ${({ theme }) => theme.palette.white.primary};
    }
+
+   @media ${device.md.max} {
+      left: calc(100% - 64px);
+   }
+   @media ${device.sm.max} {
+      top: calc(100% - 44px);
+      left: calc(100% - 54px);
+   }
 `
 
 export const ConversationContainer = styled(animated(Box))<{
@@ -37,6 +45,7 @@ export const ConversationContainer = styled(animated(Box))<{
    }
    @media ${device.sm.max} {
       padding: 24px 2px 0 8px;
+      margin: 0 0 122px 0;
    }
 
    ::-webkit-scrollbar {

@@ -129,7 +129,11 @@ const Message = forwardRef<HTMLDivElement, MessageProps>(
 
       return (
          <MsgWrapper role={role} ref={ref} onClick={onClick}>
-            <MsgContainer onContextMenu={handleContextMenu} ref={menuRef}>
+            <MsgContainer
+               onContextMenu={handleContextMenu}
+               ref={menuRef}
+               role={role}
+            >
                <Typography variant="body1">
                   {searchText
                      ? highlightSearchText(content, searchText)

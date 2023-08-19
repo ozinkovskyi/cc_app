@@ -18,9 +18,11 @@ const AppContainer = styled(Box)`
    flex-direction: row;
    height: 100vh;
    width: 100%;
+   overflow: auto;
+   position: fixed;
 `
 
-const Main = () => {
+const Main: React.FC = () => {
    useSessionTimer()
 
    return (
