@@ -16,7 +16,7 @@ const AppContainer = styled(Box)`
    box-sizing: border-box;
    display: flex;
    flex-direction: row;
-   height: 100vh;
+   height: 100%;
    width: 100%;
    overflow: auto;
    position: fixed;

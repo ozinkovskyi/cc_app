@@ -18,7 +18,10 @@ export const MsgContainer = styled(Box)<{ role: Role }>`
          ? `${theme.palette.blue.primary}`
          : `${theme.palette.gray.secondary}`};
    @media ${device.md.max} {
-      max-width: 60%;
+      max-width: 70%;
+   }
+   @media ${device.xs.max} {
+      max-width: 80%;
    }
 `
 
