@@ -44,7 +44,7 @@ export const ConversationContainer = styled(animated(Box))<{
       padding: 24px 18px 0 24px;
    }
    @media ${device.sm.max} {
-      padding: 24px 2px 0 8px;
+      padding: 24px 8px 0 8px;
       margin: 0 0 122px 0;
    }
 

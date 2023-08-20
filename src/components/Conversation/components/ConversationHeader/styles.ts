@@ -8,11 +8,15 @@ export const ConversationHeaderContainer = styled(Box)`
    background-color: ${({ theme }) => theme.palette.black.secondary};
    width: 100%;
    display: flex;
-   padding: 8px 24px;
+   padding: 8px 12px 8px 24px;
    align-items: center;
    height: 56px;
    box-sizing: border-box;
    justify-content: space-between;
+
+   @media ${device.sm.max} {
+      padding: 8px;
+   }
 `
 export const BackArrow = styled(Arrow)`
    width: 28px;

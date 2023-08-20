@@ -7,6 +7,7 @@ export const MenuItem = styled(MuiMenuItem)`
    padding: 0 12px;
    width: 262px;
    height: 32px;
+   min-height: 32px;
    box-sizing: border-box;
    border-radius: 12px;
    display: flex;

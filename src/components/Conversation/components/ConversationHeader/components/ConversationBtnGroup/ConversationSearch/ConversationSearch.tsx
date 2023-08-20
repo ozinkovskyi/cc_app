@@ -2,8 +2,7 @@ import { toggleSearchBar } from '../../../../../../../store/slices/searchSlice'
 import AnalyticsService from '../../../../../../../services/analyticsService'
 import { SearchEvents } from '../../../../../../../models/analitycs'
 import { useAppDispatch } from '../../../../../../../hooks'
-import { IconButton } from '@mui/material'
-import { SearchIco } from './styles'
+import { SearchButton, SearchIco } from './styles'
 import React from 'react'
 
 const ConversationSearch = () => {
@@ -14,9 +13,9 @@ const ConversationSearch = () => {
       dispatch(toggleSearchBar(true))
    }
    return (
-      <IconButton onClick={handleToggle}>
+      <SearchButton onClick={handleToggle}>
          <SearchIco />
-      </IconButton>
+      </SearchButton>
    )
 }
 

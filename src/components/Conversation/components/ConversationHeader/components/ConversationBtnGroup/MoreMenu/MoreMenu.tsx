@@ -1,10 +1,17 @@
 import { IMenuItem } from '../../../../../../Sidebar/components/SidebarHeader/components/SiderbarMenu'
+import {
+   InteractionEvents,
+   SearchEvents,
+} from '../../../../../../../models/analitycs'
+import { toggleSearchBar } from '../../../../../../../store/slices/searchSlice'
 import AnalyticsService from '../../../../../../../services/analyticsService'
 import { ModalTypes } from '../../../../../../../models/storeModels/IModal'
-import { InteractionEvents } from '../../../../../../../models/analitycs'
 import { openModal } from '../../../../../../../store/slices/modalSlice'
 import { DeleteIco, MoreIco, MoreMenuContainer } from './styles'
 import { useAppDispatch } from '../../../../../../../hooks'
+import { SearchIco } from '../ConversationSearch/styles'
+import { device } from '../../../../../../../theme'
+import { useMediaQuery } from '@mui/material'
 import { IconButton } from '@mui/material'
 import MoreMenuItem from './MoreMenuItem'
 import React, { useState } from 'react'
@@ -12,6 +19,7 @@ import React, { useState } from 'react'
 const MoreMenu = () => {
    const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
    const dispatch = useAppDispatch()
+   const isShow = useMediaQuery(`${device.sm.max}`)
 
    const handleOpen = (event: React.MouseEvent<HTMLButtonElement>) => {
       AnalyticsService.track(
@@ -39,7 +47,21 @@ const MoreMenu = () => {
       handleClose()
    }
 
+   const handleToggleSearch = () => {
+      AnalyticsService.track(SearchEvents.SEARCHBAR_OPENED, {})
+      dispatch(toggleSearchBar(true))
+   }
+
    const menuSchema: IMenuItem[] = [
+      ...(isShow
+         ? [
+              {
+                 icon: <SearchIco />,
+                 text: 'Search',
+                 onClick: handleToggleSearch,
+              },
+           ]
+         : []),
       {
          icon: <DeleteIco />,
          text: 'Delete chat',
