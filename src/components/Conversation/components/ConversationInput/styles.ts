@@ -10,6 +10,7 @@ export const CustomInput = styled(Input)<{ isSearchBar: boolean }>`
    border-radius: 16px;
    padding: 16px 22px;
    position: absolute;
+   touch-action: manipulation;
    top: calc(100% - 80px);
    @media ${device.md.max} {
       width: calc(100% - 48px);
