@@ -7,4 +7,5 @@ export interface ISearchState {
    filteredMessageList: IMessage[]
    filteredConversationList: IConversation[]
    isSearchBar: boolean
+   isMobSearch: boolean
 }

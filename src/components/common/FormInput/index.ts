@@ -8,6 +8,7 @@ export const FormInput = styled(TextField)`
    border-radius: 16px;
    border: 1px solid var(--gray, #343434);
    background: #262626;
+   touch-action: manipulation;
 
    & .MuiInputLabel-root {
       color: ${({ theme }) => theme.palette.white.secondary};

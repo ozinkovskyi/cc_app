@@ -29,6 +29,7 @@ export const SendBtn = styled(Send)<{ hidden: boolean }>`
 
 export const ConversationContainer = styled(animated(Box))<{
    isSearchBar: boolean
+   isMobSearch: boolean
 }>`
    display: flex;
    flex-direction: column;
@@ -45,7 +46,8 @@ export const ConversationContainer = styled(animated(Box))<{
    }
    @media ${device.sm.max} {
       padding: 24px 8px 0 8px;
-      margin: 0 0 122px 0;
+      margin: ${({ isMobSearch }) =>
+         isMobSearch ? '0 0 104px 0;' : '0 0 122px 0;'};
    }
 
    ::-webkit-scrollbar {

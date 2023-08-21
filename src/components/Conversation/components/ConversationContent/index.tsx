@@ -2,10 +2,14 @@ import {
    selectInterlocutorLoading,
    selectMessages,
 } from '../../../../store/slices/messageSlice'
-import { getIsSearchBar } from '../../../../store/slices/searchSlice'
+import {
+   getIsMobSearch,
+   getIsSearchBar,
+} from '../../../../store/slices/searchSlice'
 import { useAppSelector, useScrollToBottom } from '../../../../hooks'
 import { HomeContext } from '../../../../pages/Home/HomeContext'
 import TypingIndicator from '../../../common/TypingIndicator'
+import ConversationSearchBar from '../ConversationSearchBar'
 import { BgWrapper, ConversationContainer } from './styles'
 import ConversationInput from '../ConversationInput'
 import React, { useContext, useEffect } from 'react'
@@ -18,6 +22,7 @@ const ConversationContent = () => {
    const list = useAppSelector(selectMessages, shallowEqual)
    const loading = useAppSelector(selectInterlocutorLoading, shallowEqual)
    const isSearchBar: boolean = useAppSelector(getIsSearchBar, shallowEqual)
+   const isMobSearch: boolean = useAppSelector(getIsMobSearch, shallowEqual)
    const [containerRef, scrollToBottom] = useScrollToBottom()
    const isFirstRender = useIsFirstRender()
 
@@ -27,7 +32,11 @@ const ConversationContent = () => {
 
    return (
       <BgWrapper>
-         <ConversationContainer ref={containerRef} isSearchBar={isSearchBar}>
+         <ConversationContainer
+            ref={containerRef}
+            isSearchBar={isSearchBar}
+            isMobSearch={isMobSearch}
+         >
             {list.map((msg) => (
                <Message
                   key={msg.id}
@@ -39,7 +48,7 @@ const ConversationContent = () => {
                />
             ))}
             {loading && !isFirstRender && <TypingIndicator type={'variant1'} />}
-            <ConversationInput />
+            {isMobSearch ? <ConversationSearchBar /> : <ConversationInput />}
          </ConversationContainer>
       </BgWrapper>
    )

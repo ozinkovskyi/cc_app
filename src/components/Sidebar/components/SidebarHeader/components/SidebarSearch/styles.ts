@@ -3,6 +3,7 @@ import { Input } from '@mui/material'
 import { styled } from '@mui/system'
 
 export const SearchInput = styled(Input)`
+   touch-action: manipulation;
    background-color: ${({ theme }) => theme.palette.gray.primary};
    display: flex;
    width: 100%;

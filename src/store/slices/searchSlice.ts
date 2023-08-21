@@ -9,12 +9,16 @@ const initialState: ISearchState = {
    filteredMessageList: [],
    filteredConversationList: [],
    isSearchBar: false,
+   isMobSearch: false,
 }
 
 const searchSlice = createSlice({
    name: 'search',
    initialState,
    reducers: {
+      toggleMobSearch: (state, action: PayloadAction<boolean>) => {
+         state.isMobSearch = action.payload
+      },
       toggleSearchBar: (state, action: PayloadAction<boolean>) => {
          state.isSearchBar = action.payload
       },
@@ -34,11 +38,17 @@ const searchSlice = createSlice({
 })
 
 export const {
+   toggleMobSearch,
    toggleSearchBar,
    updateMessageSearchText,
    updateConversationSearchText,
    setFilteredConversationList,
 } = searchSlice.actions
+
+export const getIsMobSearch = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.search.isMobSearch
+)
 export const getIsSearchBar = createSelector(
    (state: IGlobalState) => state,
    (state: IGlobalState) => state.search.isSearchBar

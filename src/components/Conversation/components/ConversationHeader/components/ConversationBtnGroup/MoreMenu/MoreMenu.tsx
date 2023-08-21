@@ -3,7 +3,7 @@ import {
    InteractionEvents,
    SearchEvents,
 } from '../../../../../../../models/analitycs'
-import { toggleSearchBar } from '../../../../../../../store/slices/searchSlice'
+import { toggleMobSearch } from '../../../../../../../store/slices/searchSlice'
 import AnalyticsService from '../../../../../../../services/analyticsService'
 import { ModalTypes } from '../../../../../../../models/storeModels/IModal'
 import { openModal } from '../../../../../../../store/slices/modalSlice'
@@ -49,7 +49,7 @@ const MoreMenu = () => {
 
    const handleToggleSearch = () => {
       AnalyticsService.track(SearchEvents.SEARCHBAR_OPENED, {})
-      dispatch(toggleSearchBar(true))
+      dispatch(toggleMobSearch(true))
    }
 
    const menuSchema: IMenuItem[] = [
