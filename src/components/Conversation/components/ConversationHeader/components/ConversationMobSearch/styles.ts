@@ -19,6 +19,7 @@ export const SearchInput = styled(Input)`
 export const ConversationMobSearchWrapper = styled(Box)`
    box-sizing: border-box;
    display: flex;
+   align-items: center;
    width: 100%;
 `
 
