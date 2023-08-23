@@ -4,11 +4,11 @@ import { Box } from '@mui/material'
 
 export const HeaderLogoContainer = styled(Box)<{ bgPosition: Position }>`
    cursor: pointer;
-   font-family: Dune Rise, sans-serif;
+   font-family: Poppins, sans-serif;
    font-size: 24px;
    font-style: normal;
    height: 51px;
-   font-weight: 500;
+   font-weight: 700;
    line-height: 120%;
    background: radial-gradient(
          circle at ${({ bgPosition }) => `${bgPosition.x}% ${bgPosition.y}%`},
@@ -28,6 +28,7 @@ export const HeaderLogoContainer = styled(Box)<{ bgPosition: Position }>`
    -webkit-text-fill-color: transparent;
 
    span {
-      font-size: 16px;
+      font-size: 38px;
+      vertical-align: -5px;
    }
 `

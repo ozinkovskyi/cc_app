@@ -26,7 +26,9 @@ const DashboardContent: React.FC = () => {
    return (
       <DashboardContentContainer>
          <DashboardContentWrapper>
-            <DashboardContentTitle>BEYOUND</DashboardContentTitle>
+            <DashboardContentTitle>
+               Be<span>{'>'}</span>Closer
+            </DashboardContentTitle>
             <DashboardContentSubTitle
                bgPosition={position}
                onMouseMove={handleMouseMove}

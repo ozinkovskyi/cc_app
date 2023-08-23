@@ -20,11 +20,16 @@ export const DashboardContentWrapper = styled(Box)`
 `
 export const DashboardContentTitle = styled(Box)`
    color: #fff;
-   font-family: Dune Rise, sans-serif;
-   font-size: 118px;
+   font-family: Poppins, sans-serif;
+   font-size: 170px;
    font-weight: 700;
    line-height: 120%;
    cursor: default;
+   align-items: center;
+   span {
+      font-size: 270px;
+      vertical-align: -34px;
+   }
 `
 
 export const DashboardContentSubTitle = styled(Box)<{ bgPosition: Position }>`

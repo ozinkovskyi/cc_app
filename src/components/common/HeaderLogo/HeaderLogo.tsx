@@ -31,7 +31,7 @@ const HeaderLogo = ({ pageName }: any) => {
          onMouseMove={handleMouseMove}
          onClick={handleClick}
       >
-         BEYOND<span>AI</span>
+         Be <span>{'>'}</span> Closer
       </HeaderLogoContainer>
    )
 }
