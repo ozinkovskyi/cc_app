@@ -29,7 +29,8 @@ const ConversationHeaderInfo = () => {
          <ArrowWrapper onClick={handleBack}>
             <BackArrow />
          </ArrowWrapper>
-         <ConversationAvatar src={img} />
+         {/*TEMPORARY MOCK*/}
+         <ConversationAvatar src={''} />
          <Typography variant="h4">{name}</Typography>
       </HeaderInfoWrapper>
    )

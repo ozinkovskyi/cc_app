@@ -1,86 +1,33 @@
-import {
-   ConversationCreateBtn,
-   ConversationInputWrapper,
-   ConversationModalContainer,
-   ConversationModalInput,
-} from './styles'
-import React, {
-   ChangeEvent,
-   FormEvent,
-   useEffect,
-   useRef,
-   useState,
-} from 'react'
-import { addConversation } from '../../../store/slices/conversationSlice'
-import AnalyticsService from '../../../services/analyticsService'
-import { useAppDispatch, useAppSelector } from '../../../hooks'
-import { closeModal } from '../../../store/slices/modalSlice'
-import { InteractionEvents } from '../../../models/analitycs'
 import { IGlobalState } from '../../../models/storeModels'
+import { ConversationModalContainer } from './styles'
+import { useAppSelector } from '../../../hooks'
 import { ModalLine } from '../common/styles'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
+import React, { useState } from 'react'
+import Step2 from './components/Step2'
+import Step1 from './components/Step1'
 
 const CreateConversationModal = () => {
-   const inputRef = useRef<HTMLInputElement>(null)
-   const modal = useAppSelector(
-      (state: IGlobalState) => state.modal,
+   const [currStep, setCurrStep] = useState<number>(1)
+   const title = useAppSelector(
+      (state: IGlobalState) => state.modal.modalBody.title,
       shallowEqual
    )
 
-   const handleClose = () => {
-      dispatch(closeModal())
-   }
-   const [interlocutor, setInterlocutor] = useState<string>('')
-   const dispatch = useAppDispatch()
-
-   useEffect(() => {
-      if (inputRef.current) {
-         inputRef.current.focus()
+   const getRenderStep = (step: number) => {
+      const steps: Record<number, React.ReactElement> = {
+         1: <Step1 callback={setCurrStep} />,
+         2: <Step2 />,
       }
-   }, [])
-
-   const createConversation = (e: FormEvent): void => {
-      e.preventDefault()
-      if (interlocutor) {
-         dispatch(addConversation(interlocutor)).finally(() => {
-            setInterlocutor('')
-            AnalyticsService.track(
-               InteractionEvents.CTA_CONVERSATION_CREATED,
-               {}
-            )
-            handleClose()
-         })
-      }
-   }
-   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-      setInterlocutor(e.target.value)
+      return steps[step] || <></>
    }
 
-   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-      if (event.key === 'Enter') {
-         event.preventDefault()
-         createConversation(event)
-      }
-   }
    return (
       <ConversationModalContainer>
-         <Typography variant="h2">{modal.modalBody.title}</Typography>
+         <Typography variant="h2">{title}</Typography>
          <ModalLine />
-         <Typography variant="body2">{modal.modalBody.children}</Typography>
-
-         <ConversationInputWrapper>
-            <ConversationModalInput
-               disableUnderline
-               value={interlocutor}
-               onChange={handleChange}
-               inputRef={inputRef}
-               onKeyDown={handleKeyDown}
-            />
-            <ConversationCreateBtn onClick={createConversation}>
-               <Typography variant="button">create</Typography>
-            </ConversationCreateBtn>
-         </ConversationInputWrapper>
+         {getRenderStep(currStep)}
       </ConversationModalContainer>
    )
 }

@@ -1,6 +1,6 @@
 import { ILatestMessage } from './IMessage'
 
-interface IInterlocutor {
+export interface IInterlocutor {
    name: string
    img: any
 }
@@ -34,7 +34,15 @@ export interface ConversationLoadingStatus {
    error: string | null
 }
 
+export interface IInterlocutorOption {
+   name: string
+   description: string
+   id: string
+}
+
 export interface IConversationState {
+   options: IInterlocutorOption[]
+   selectedInterlocutor: IInterlocutorOption
    list: IConversation[]
    fetchStatus: LoadingStatus
    addStatus: LoadingStatus

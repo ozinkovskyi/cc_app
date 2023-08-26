@@ -1,16 +1,18 @@
 import {
    ConversationLoadingStatus,
-   FAILED,
    IConversation,
    IConversationState,
+   FAILED,
    IDLE,
    LOADING,
    SUCCEEDED,
+   IInterlocutorOption,
 } from '../../models/storeModels/IConveration'
 import {
    createConversation,
    deleteConversation,
    getAllConversations,
+   getInterlocutorsOptions,
 } from '../../services/api/conversationApi'
 import {
    createAsyncThunk,
@@ -20,7 +22,15 @@ import {
 } from '@reduxjs/toolkit'
 import { IGlobalState } from '../../models/storeModels'
 
+const initInterlocutor = {
+   name: '',
+   description: '',
+   id: '',
+}
+
 const initialState: IConversationState & ConversationLoadingStatus = {
+   options: [],
+   selectedInterlocutor: initInterlocutor,
    list: [],
    fetchStatus: IDLE,
    addStatus: IDLE,
@@ -52,9 +62,24 @@ export const fetchConversations = createAsyncThunk(
    }
 )
 
+export const getConversationsOptions = createAsyncThunk(
+   'conversation/getConversationsOptions',
+   async (interlocutor: string, { rejectWithValue }) => {
+      try {
+         const response = await getInterlocutorsOptions(interlocutor)
+         return response.data
+      } catch (e) {
+         if (e instanceof Error) {
+            return rejectWithValue(e.message)
+         }
+         return rejectWithValue('An unknown error occurred')
+      }
+   }
+)
+//IInterlocutorsOption
 export const addConversation = createAsyncThunk(
    'conversation/addConversation',
-   async (interlocutor: string, { rejectWithValue }) => {
+   async (interlocutor: IInterlocutorOption, { rejectWithValue }) => {
       try {
          const response = await createConversation(interlocutor)
          return response.data
@@ -79,8 +104,21 @@ const conversationSlice = createSlice({
    name: 'conversation',
    initialState,
    reducers: {
+      removeSelectedInterlocutor: (state, action: PayloadAction<any>) => {
+         state.options = action.payload
+      },
+      removeInterlocutorsOptions: (state, action: PayloadAction<any>) => {
+         state.options = action.payload
+         state.selectedInterlocutor = initInterlocutor
+      },
       selectConversation: (state, action: PayloadAction<IConversation>) => {
          state.selectedConversation = action.payload
+      },
+      selectInterlocutor: (
+         state,
+         action: PayloadAction<IInterlocutorOption>
+      ) => {
+         state.selectedInterlocutor = action.payload
       },
       moveBackToList: (state, action: PayloadAction<boolean>) => {
          state.backToList = action.payload
@@ -126,6 +164,24 @@ const conversationSlice = createSlice({
                state.error = action.payload
             }
          )
+         .addCase(getConversationsOptions.pending, (state) => {
+            state.addStatus = LOADING
+         })
+         .addCase(
+            getConversationsOptions.fulfilled,
+            (state, action: PayloadAction<any>) => {
+               state.addStatus = SUCCEEDED
+               state.options = [...action.payload]
+            }
+         )
+         .addCase(
+            getConversationsOptions.rejected,
+            (state, action: PayloadAction<any>) => {
+               state.addStatus = FAILED
+               state.error = action.payload
+               state.options = []
+            }
+         )
          .addCase(removeConversation.pending, (state) => {
             state.deleteStatus = LOADING
          })
@@ -150,8 +206,14 @@ const conversationSlice = createSlice({
          )
    },
 })
-export const { selectConversation, moveBackToList, setPrevConversationId } =
-   conversationSlice.actions
+export const {
+   removeSelectedInterlocutor,
+   selectInterlocutor,
+   selectConversation,
+   moveBackToList,
+   setPrevConversationId,
+   removeInterlocutorsOptions,
+} = conversationSlice.actions
 export const selectedConversation = createSelector(
    (state: IGlobalState) => state,
    (state: IGlobalState) => state.conversation.selectedConversation
@@ -169,5 +231,24 @@ export const getPrevConversationId = createSelector(
 export const getBackToList = createSelector(
    (state: IGlobalState) => state,
    (state: IGlobalState) => state.conversation.backToList
+)
+
+export const selectInterlocutorsOptions = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.conversation.options
+)
+
+export const getSelectedInterlocutor = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.conversation.selectedInterlocutor
+)
+
+export const getSelectedInterlocutorName = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.conversation.selectedInterlocutor.name
+)
+export const getSelectedInterlocutorId = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.conversation.selectedInterlocutor.id
 )
 export default conversationSlice.reducer

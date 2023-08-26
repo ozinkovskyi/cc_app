@@ -8,7 +8,7 @@ export const CustomInput = styled(Input)<{ isSearchBar: boolean }>`
       isSearchBar ? 'calc(100% - 48px)' : 'calc(100% - 200px)'};
    height: 60px;
    border-radius: 16px;
-   padding: 16px 22px;
+   padding: 16px 62px 16px 22px;
    position: absolute;
    touch-action: manipulation;
    top: calc(100% - 80px);

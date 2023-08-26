@@ -107,7 +107,8 @@ const ConversationsListItem: React.FC<IConversation> = (conversation) => {
          onContextMenu={handleContextMenu}
          selected={selected}
       >
-         <AvatarImg src={img} />
+         {/*TEMPORARY MOCK*/}
+         <AvatarImg src={''} />
          <ConversationListItemContent>
             <FirstRowContent>
                <Typography variant="h4">{name}</Typography>

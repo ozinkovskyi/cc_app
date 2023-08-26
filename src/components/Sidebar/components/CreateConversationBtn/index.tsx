@@ -1,3 +1,7 @@
+import {
+   removeInterlocutorsOptions,
+   removeSelectedInterlocutor,
+} from '../../../../store/slices/conversationSlice'
 import { CreateConversationBtnContainer, CreateIco } from './styles'
 import { ModalTypes } from '../../../../models/storeModels/IModal'
 import { openModal } from '../../../../store/slices/modalSlice'
@@ -19,7 +23,11 @@ const CreateConversationBtn: React.FC<CreateConversationBtnProps> = ({
       opacity: shouldDisplay ? 1 : 0,
       transform: `translateY(${shouldDisplay ? '0%' : '50%'})`,
    })
+   const initInterlocutor = { name: '', description: '' }
+
    const handleModal = () => {
+      dispatch(removeSelectedInterlocutor(initInterlocutor))
+      dispatch(removeInterlocutorsOptions([]))
       dispatch(
          openModal({
             open: true,
