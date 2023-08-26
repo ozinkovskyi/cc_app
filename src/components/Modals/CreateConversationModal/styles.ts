@@ -17,6 +17,9 @@ export const ConversationModalContainer = styled(Box)`
    flex-direction: column;
    position: relative;
 
+   form {
+      width: 100%;
+   }
    @media ${device.sm.max} {
       width: 400px;
    }
