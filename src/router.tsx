@@ -7,21 +7,9 @@ const AppRouter: React.FC = () => {
    return (
       <Router>
          <Routes>
-            {routes.map((route, index) =>
-               route.exact ? (
-                  <Route
-                     key={index}
-                     path={route.path}
-                     element={<route.component />}
-                  />
-               ) : (
-                  <Route
-                     key={index}
-                     path={route.path}
-                     element={<route.component />}
-                  />
-               )
-            )}
+            {routes.map((route, i) => (
+               <Route key={i} path={route.path} element={<route.component />} />
+            ))}
             <Route path="*" element={<Unavailable />} />
          </Routes>
       </Router>

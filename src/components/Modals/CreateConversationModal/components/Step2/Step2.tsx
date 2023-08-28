@@ -17,11 +17,10 @@ import { useAppDispatch, useAppSelector } from '../../../../../hooks'
 import { closeModal } from '../../../../../store/slices/modalSlice'
 import { InteractionEvents } from '../../../../../models/analitycs'
 import { ConversationCreateBtn } from '../Step1/styles'
-import { useNavigate } from 'react-router-dom'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
 import { useForm } from 'react-hook-form'
-import React, { useEffect } from 'react'
+import React from 'react'
 
 interface Props {
    callback: React.Dispatch<React.SetStateAction<number>>

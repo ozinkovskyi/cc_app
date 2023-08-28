@@ -9,7 +9,6 @@ const routes: IRoute[] = [
    {
       path: ROUTES.HOME,
       component: Home,
-      exact: true,
    },
    {
       path: ROUTES.LOGIN,

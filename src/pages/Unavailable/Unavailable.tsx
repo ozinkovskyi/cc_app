@@ -5,6 +5,7 @@ import {
    UnavailableContentSubtitle,
 } from './style'
 import DashboardHeader from '../Dashboard/components/DashboardHeader'
+import { isAuthenticated } from '../../services/authService'
 import { ROUTES } from '../../models/router/IRoute'
 import { useNavigate } from 'react-router-dom'
 import { Typography } from '@mui/material'
@@ -12,10 +13,11 @@ import React from 'react'
 
 const Unavailable: React.FC = () => {
    const navigate = useNavigate()
+   const isAuth = isAuthenticated()
 
    return (
       <UnavailableContainer>
-         <DashboardHeader />
+         {!isAuth && <DashboardHeader />}
          <UnavailableContent>
             <Typography variant="h2">This page isn't available</Typography>
             <UnavailableContentSubtitle variant="h4">
