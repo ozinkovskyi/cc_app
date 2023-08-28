@@ -10,6 +10,7 @@ import Step1 from './components/Step1'
 
 const CreateConversationModal = () => {
    const [currStep, setCurrStep] = useState<number>(1)
+   const [error, setError] = useState<string | null>(null)
    const title = useAppSelector(
       (state: IGlobalState) => state.modal.modalBody.title,
       shallowEqual
@@ -17,8 +18,8 @@ const CreateConversationModal = () => {
 
    const getRenderStep = (step: number) => {
       const steps: Record<number, React.ReactElement> = {
-         1: <Step1 callback={setCurrStep} />,
-         2: <Step2 />,
+         1: <Step1 callback={setCurrStep} setError={setError} />,
+         2: <Step2 callback={setCurrStep} error={error} setError={setError} />,
       }
       return steps[step] || <></>
    }

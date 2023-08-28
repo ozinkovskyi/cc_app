@@ -1,11 +1,13 @@
-import { Box, Button, Input } from '@mui/material'
+import { ReactComponent as AddBtn } from '@material-design-icons/svg/filled/add.svg'
+import { Box, Button, IconButton } from '@mui/material'
 import { device } from '../../../../../theme'
 import { styled } from '@mui/system'
 
 export const ConversationInputWrapper = styled(Box)`
-   margin: 48px 0 0 0;
+   margin: 12px 0 0 0;
    width: 100%;
    display: flex;
+   flex-direction: column;
    align-items: center;
    gap: 8px;
    box-sizing: border-box;
@@ -15,17 +17,10 @@ export const ConversationInputWrapper = styled(Box)`
    }
 `
 
-export const ConversationModalInput = styled(Input)`
-   border: 2px solid ${({ theme }) => theme.palette.border};
-   backdrop-filter: blur(0px);
+export const ConversationCreateBtnWrapper = styled(Box)`
    display: flex;
    width: 100%;
-   padding: 11px 16px;
-   flex-direction: row;
-   align-items: center;
-   gap: 10px;
-   border-radius: 16px;
-   height: 40px;
+   justify-content: flex-end;
 `
 
 export const ConversationCreateBtn = styled(Button)`
@@ -44,4 +39,13 @@ export const ConversationCreateBtn = styled(Button)`
    @media ${device.xs.max} {
       width: 100%;
    }
+`
+export const DescriptionBtnWrapper = styled(Box)`
+   width: inherit;
+   display: flex;
+   justify-content: flex-start;
+`
+export const DescriptionBtn = styled(IconButton)``
+export const AddIco = styled(AddBtn)`
+   fill: ${({ theme }) => theme.palette.white.secondary};
 `

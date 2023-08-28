@@ -1,25 +1,36 @@
 import {
+   ConversationCreateBtnWrapper,
+   ConversationErrorWrapper,
+   ConversationFooterContainer,
+   ConversationLinkContainer,
+   ConversationOptionsWrapper,
+} from './styles'
+import {
    addConversation,
    getSelectedInterlocutor,
    getSelectedInterlocutorName,
    selectInterlocutorsOptions,
 } from '../../../../../store/slices/conversationSlice'
 import ConversationOptionsItem from './components/ConversationOptionsItem/ConversationOptionsItem'
-import {
-   ConversationCreateBtnWrapper,
-   ConversationOptionsWrapper,
-} from './styles'
 import AnalyticsService from '../../../../../services/analyticsService'
 import { useAppDispatch, useAppSelector } from '../../../../../hooks'
 import { closeModal } from '../../../../../store/slices/modalSlice'
 import { InteractionEvents } from '../../../../../models/analitycs'
 import { ConversationCreateBtn } from '../Step1/styles'
+import { useNavigate } from 'react-router-dom'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
 import { useForm } from 'react-hook-form'
-import React from 'react'
+import React, { useEffect } from 'react'
 
-const Step2 = () => {
+interface Props {
+   callback: React.Dispatch<React.SetStateAction<number>>
+
+   error: string | null
+   setError: React.Dispatch<React.SetStateAction<string | null>>
+}
+
+const Step2: React.FC<Props> = ({ callback, error, setError }: Props) => {
    const options = useAppSelector(selectInterlocutorsOptions, shallowEqual)
    const selectedInterlocutorName = useAppSelector(
       getSelectedInterlocutorName,
@@ -36,15 +47,19 @@ const Step2 = () => {
       formState: { isLoading },
    } = useForm()
    const isDisabled = !selectedInterlocutorName || isLoading
+
    const onSubmit = () => {
       if (selectedInterlocutorName) {
-         dispatch(addConversation(selectedInterlocutor)).finally(() => {
-            AnalyticsService.track(
-               InteractionEvents.CTA_CONVERSATION_CREATED,
-               {}
+         dispatch(addConversation(selectedInterlocutor))
+            .then((res: any) =>
+               res?.error ? setError(res.payload) : dispatch(closeModal())
             )
-            dispatch(closeModal())
-         })
+            .finally(() => {
+               AnalyticsService.track(
+                  InteractionEvents.CTA_CONVERSATION_CREATED,
+                  {}
+               )
+            })
       }
    }
 
@@ -55,6 +70,16 @@ const Step2 = () => {
                <ConversationOptionsItem key={i} interlocutor={item} />
             ))}
          </ConversationOptionsWrapper>
+         <ConversationFooterContainer>
+            <ConversationErrorWrapper error={!!error}>
+               <Typography variant="body1">{error}</Typography>
+            </ConversationErrorWrapper>
+            <ConversationLinkContainer onClick={() => callback(1)}>
+               <Typography variant="body1">
+                  Didn't find your interlocutor?
+               </Typography>
+            </ConversationLinkContainer>
+         </ConversationFooterContainer>
          <ConversationCreateBtnWrapper>
             <ConversationCreateBtn type="submit" disabled={isDisabled}>
                <Typography variant="button">create</Typography>

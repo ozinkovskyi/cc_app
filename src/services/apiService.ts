@@ -17,6 +17,10 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
    (config) => config,
    async (error) => {
+      if (error.response.status === 400) {
+         return Promise.reject(error.response)
+      }
+
       if (error.response.status === 401) {
          try {
             const originalRequest = error.config
@@ -28,6 +32,7 @@ api.interceptors.response.use(
             console.log(e)
          }
       }
+      return Promise.reject(error)
    }
 )
 

@@ -1,11 +1,27 @@
-import { IInterlocutorOption } from '../../models/storeModels/IConveration'
+import {
+   IInterlocutorOption,
+   IInterlocutorOptionResponse,
+} from '../../models/storeModels/IConveration'
 import api from '../apiService'
 
-export const getInterlocutorsOptions = async (name: string) => {
-   return api.get('/conversation/options', { params: { name } })
+export const getInterlocutorsOptions = async (
+   interlocutor: IInterlocutorOptionResponse
+) => {
+   try {
+      const { name, description } = interlocutor
+      return api.get('/conversation/options', {
+         params: { name, ...(description && { description }) },
+      })
+   } catch (e) {
+      throw e
+   }
 }
 export const createConversation = async (interlocutor: IInterlocutorOption) => {
-   return api.post('/conversation', { interlocutor })
+   try {
+      return await api.post('/conversation', { interlocutor })
+   } catch (e) {
+      throw e
+   }
 }
 
 export const getAllConversations = async () => {

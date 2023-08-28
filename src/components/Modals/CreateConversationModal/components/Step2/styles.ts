@@ -31,3 +31,29 @@ export const ConversationCreateBtnWrapper = styled(Box)`
    display: flex;
    justify-content: flex-end;
 `
+
+export const ConversationFooterContainer = styled(Box)`
+   margin: 12px 0 0 0;
+   display: flex;
+   justify-content: space-between;
+`
+export const ConversationErrorWrapper = styled(Box)<{ error: boolean }>`
+   visibility: ${({ error }) => (error ? 'visible' : 'hidden')};
+   display: flex;
+   p {
+      color: ${({ theme }) => theme.palette.red.primary};
+   }
+`
+
+export const ConversationLinkContainer = styled(Box)`
+   display: flex;
+   flex-direction: column;
+   p {
+      text-align: end;
+      cursor: pointer;
+      color: ${({ theme }) => theme.palette.white.secondary};
+      &:hover {
+         color: ${({ theme }) => theme.palette.white.primary};
+      }
+   }
+`

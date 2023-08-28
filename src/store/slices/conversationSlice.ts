@@ -7,6 +7,7 @@ import {
    LOADING,
    SUCCEEDED,
    IInterlocutorOption,
+   IInterlocutorOptionResponse,
 } from '../../models/storeModels/IConveration'
 import {
    createConversation,
@@ -64,11 +65,15 @@ export const fetchConversations = createAsyncThunk(
 
 export const getConversationsOptions = createAsyncThunk(
    'conversation/getConversationsOptions',
-   async (interlocutor: string, { rejectWithValue }) => {
+   async (interlocutor: IInterlocutorOptionResponse, { rejectWithValue }) => {
       try {
          const response = await getInterlocutorsOptions(interlocutor)
          return response.data
-      } catch (e) {
+      } catch (e: any) {
+         if (e.status === 400) {
+            return rejectWithValue(e.data.message)
+         }
+
          if (e instanceof Error) {
             return rejectWithValue(e.message)
          }
@@ -76,14 +81,17 @@ export const getConversationsOptions = createAsyncThunk(
       }
    }
 )
-//IInterlocutorsOption
 export const addConversation = createAsyncThunk(
    'conversation/addConversation',
    async (interlocutor: IInterlocutorOption, { rejectWithValue }) => {
       try {
          const response = await createConversation(interlocutor)
          return response.data
-      } catch (e) {
+      } catch (e: any) {
+         if (e.status === 400) {
+            return rejectWithValue(e.data.message)
+         }
+
          if (e instanceof Error) {
             return rejectWithValue(e.message)
          }

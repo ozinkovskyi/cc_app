@@ -1,31 +1,41 @@
 import {
+   AddIco,
    ConversationCreateBtn,
+   ConversationCreateBtnWrapper,
    ConversationInputWrapper,
-   ConversationModalInput,
+   DescriptionBtn,
+   DescriptionBtnWrapper,
 } from './styles'
 import { getConversationsOptions } from '../../../../../store/slices/conversationSlice'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../../../../../hooks'
 import { IGlobalState } from '../../../../../models/storeModels'
-import React, { useEffect, useCallback, useRef } from 'react'
+import { FormInput } from '../../../../common/FormInput'
 import { yupResolver } from '@hookform/resolvers/yup'
-import { useForm, Controller } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { Typography } from '@mui/material'
 import * as Yup from 'yup'
 
 interface Props {
    callback: React.Dispatch<React.SetStateAction<number>>
+   setError: React.Dispatch<React.SetStateAction<string | null>>
 }
 
 interface FormFields {
-   interlocutor: string
+   name: string
+   description?: string
 }
 
 const validationSchema = Yup.object().shape({
-   interlocutor: Yup.string().required('This field is required.'),
+   name: Yup.string()
+      .required('This field is required.')
+      .matches(/^[A-Za-zА-Яа-я\s]+$/, 'Only letters are allowed.'),
+   description: Yup.string(),
 })
 
-const Step1 = ({ callback }: Props) => {
+const Step1: React.FC<Props> = ({ callback, setError }: Props) => {
    const inputRef = useRef<HTMLInputElement>(null)
+   const [isDescription, setIsDescription] = useState<boolean>(false)
 
    const {
       control,
@@ -33,9 +43,11 @@ const Step1 = ({ callback }: Props) => {
       formState: { errors, isValid, isDirty, isLoading },
       setValue,
    } = useForm<FormFields>({
-      resolver: yupResolver(validationSchema),
+      resolver: yupResolver(validationSchema) as any,
+      mode: 'onChange',
       defaultValues: {
-         interlocutor: '',
+         name: '',
+         description: '',
       },
    })
    const dispatch = useAppDispatch()
@@ -46,12 +58,15 @@ const Step1 = ({ callback }: Props) => {
 
    const onCheck = useCallback(
       (data: any) => {
-         if (data.interlocutor) {
-            dispatch(getConversationsOptions(data.interlocutor))
-               .then(() => callback(2))
+         if (data.name) {
+            dispatch(getConversationsOptions(data))
+               .then((res: any) => {
+                  res?.error && setError(res.payload)
+                  callback(2)
+               })
                .finally(() => {
-                  setValue('interlocutor', '')
-                  // Handle additional logic if needed
+                  setValue('name', '')
+                  setValue('description', '')
                })
          }
       },
@@ -69,25 +84,51 @@ const Step1 = ({ callback }: Props) => {
          <Typography variant="body2">{subtitle}</Typography>
          <ConversationInputWrapper>
             <Controller
-               name="interlocutor"
+               name="name"
                control={control}
                render={({ field }) => (
-                  <ConversationModalInput
-                     disableUnderline
+                  <FormInput
                      {...field}
+                     placeholder={'interlocutors name'}
+                     label={'name'}
                      inputRef={inputRef}
-                     error={!!errors.interlocutor}
-                     // helperText={
-                     //    errors?.interlocutor
-                     //       ? errors?.interlocutor?.message
-                     //       : ''
-                     // }
+                     error={!!errors.name}
+                     helperText={errors?.name ? errors?.name?.message : ''}
                   />
                )}
             />
-            <ConversationCreateBtn type="submit" disabled={disabled}>
-               <Typography variant="button">check</Typography>
-            </ConversationCreateBtn>
+            {isDescription ? (
+               <Controller
+                  name="description"
+                  control={control}
+                  render={({ field }) => (
+                     <FormInput
+                        {...field}
+                        placeholder={'description in few words (optional)'}
+                        label={'description'}
+                        inputRef={inputRef}
+                        error={!!errors.description}
+                        helperText={
+                           errors?.description
+                              ? errors?.description?.message
+                              : ''
+                        }
+                     />
+                  )}
+               />
+            ) : (
+               <DescriptionBtnWrapper>
+                  <DescriptionBtn onClick={() => setIsDescription(true)}>
+                     <AddIco />
+                  </DescriptionBtn>
+               </DescriptionBtnWrapper>
+            )}
+
+            <ConversationCreateBtnWrapper>
+               <ConversationCreateBtn type="submit" disabled={disabled}>
+                  <Typography variant="button">check</Typography>
+               </ConversationCreateBtn>
+            </ConversationCreateBtnWrapper>
          </ConversationInputWrapper>
       </form>
    )

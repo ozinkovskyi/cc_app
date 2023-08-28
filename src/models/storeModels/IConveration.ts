@@ -34,6 +34,10 @@ export interface ConversationLoadingStatus {
    error: string | null
 }
 
+export interface IInterlocutorOptionResponse {
+   name: string
+   description?: string
+}
 export interface IInterlocutorOption {
    name: string
    description: string
