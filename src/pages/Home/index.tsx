@@ -1,16 +1,19 @@
 import { isAuthenticated } from '../../services/authService'
-import Dashboard from '../Dashboard'
-import HomeComponent from './Home'
-import React from 'react'
+import React, { Suspense } from 'react'
+
+const Dashboard = React.lazy(() => import('../Dashboard'))
+const HomeComponent = React.lazy(() => import('./Home'))
 
 const Home: React.FC = () => {
    const isAuth = isAuthenticated()
 
-   if (!isAuth) {
-      return <Dashboard />
-   }
+   const ComponentToRender = isAuth ? HomeComponent : Dashboard
 
-   return <HomeComponent />
+   return (
+      <Suspense fallback={<div>Loading...</div>}>
+         <ComponentToRender />
+      </Suspense>
+   )
 }
 
 export default Home

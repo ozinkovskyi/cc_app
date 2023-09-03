@@ -1,4 +1,5 @@
 import { ReactComponent as ProfileIco } from '@material-design-icons/svg/filled/manage_accounts.svg'
+import { ReactComponent as BugReportIco } from '@material-design-icons/svg/filled/bug_report.svg'
 import { ReactComponent as SettingsIco } from '@material-design-icons/svg/filled/settings.svg'
 import { ReactComponent as ExitIco } from '@material-design-icons/svg/filled/exit_to_app.svg'
 import {
@@ -54,6 +55,11 @@ const SidebarMenu = () => {
       {
          icon: <SettingsIco />,
          text: 'Settings',
+         onClick: handleClose,
+      },
+      {
+         icon: <BugReportIco />,
+         text: 'Bug Report',
          onClick: handleClose,
       },
       {
