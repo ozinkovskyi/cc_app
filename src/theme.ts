@@ -88,7 +88,7 @@ const typography = {
    subtitle1: {
       color: palette.white.secondary,
       fontFamily: 'Manrope, sans-serif',
-      fontSize: '12px',
+      fontSize: '14px',
       fontStyle: 'normal',
       fontWeight: 400,
       lineHeight: '130%',
@@ -96,7 +96,7 @@ const typography = {
    subtitle2: {
       color: palette.white.primary,
       fontFamily: 'Manrope, sans-serif',
-      fontSize: '12px',
+      fontSize: '14px',
       fontStyle: 'normal',
       fontWeight: 400,
       lineHeight: '130%',
