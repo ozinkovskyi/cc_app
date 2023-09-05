@@ -1,15 +1,17 @@
 import { ReactComponent as Send } from '@material-design-icons/svg/filled/send.svg'
+import { Box, IconButton } from '@mui/material'
 import bg from '../../../../assets/img/bg.png'
 import { device } from '../../../../theme'
 import { animated } from 'react-spring'
 import { styled } from '@mui/system'
-import { Box } from '@mui/material'
 
-export const SendBtn = styled(Send)<{ hidden: boolean }>`
-   fill: ${({ theme }) => theme.palette.white.primary};
+export const SendBtn = styled(IconButton)<{ hidden: boolean }>`
+   width: 38px;
+   height: 38px;
+   box-sizing: border-box;
    cursor: pointer;
    position: absolute;
-   top: calc(100% - 63px);
+   top: calc(100% - 68px);
    right: 120px;
    z-index: 2;
    display: ${({ hidden }) => (hidden ? 'none' : 'block')};
@@ -19,12 +21,16 @@ export const SendBtn = styled(Send)<{ hidden: boolean }>`
    }
 
    @media ${device.md.max} {
-      left: calc(100% - 64px);
+      left: calc(100% - 80px);
    }
    @media ${device.sm.max} {
-      top: calc(100% - 44px);
-      left: calc(100% - 54px);
+      top: calc(100% - 52px);
+      left: calc(100% - 65px);
    }
+`
+
+export const SendBtnIco = styled(Send)`
+   fill: ${({ theme }) => theme.palette.white.primary};
 `
 
 export const ConversationContainer = styled(animated(Box))<{

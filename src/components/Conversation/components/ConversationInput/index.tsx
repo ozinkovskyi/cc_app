@@ -9,10 +9,10 @@ import {
 } from '../../../../store/slices/conversationSlice'
 import { getIsSearchBar } from '../../../../store/slices/searchSlice'
 import AnalyticsService from '../../../../services/analyticsService'
+import { SendBtn, SendBtnIco } from '../ConversationContent/styles'
 import { useAppDispatch, useAppSelector } from '../../../../hooks'
 import { InteractionEvents } from '../../../../models/analitycs'
 import React, { ChangeEvent, useEffect, useState } from 'react'
-import { SendBtn } from '../ConversationContent/styles'
 import { shallowEqual } from 'react-redux'
 import { CustomInput } from './styles'
 
@@ -74,7 +74,7 @@ const ConversationInput: React.FC = () => {
             isSearchBar={isSearchBar}
          />
          <SendBtn onClick={handleMessageSubmit} hidden={!messageContent}>
-            Send
+            <SendBtnIco />
          </SendBtn>
       </>
    )
