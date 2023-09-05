@@ -22,6 +22,7 @@ export const ConversationListItemContainer = styled(Box)<{
 export const ConversationListItemContent = styled(Box)`
    display: flex;
    flex-direction: column;
+   justify-content: center;
    width: 100%;
    overflow: hidden;
    text-overflow: ellipsis;
@@ -32,9 +33,9 @@ export const FirstRowContent = styled(Box)`
    display: flex;
    justify-content: space-between;
    align-items: center;
+   margin: 0 0 2px 0;
 `
 export const SecondRowContent = styled(Typography)`
-   line-height: 120%;
    overflow-wrap: break-word;
 `
 

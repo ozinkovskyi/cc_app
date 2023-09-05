@@ -12,7 +12,7 @@ export const MsgContainer = styled(Box)<{ role: Role }>`
    max-width: 440px;
    flex-direction: column;
    border-radius: 16px;
-   padding: 8px 16px;
+   padding: 8px;
    background-color: ${({ role, theme }) =>
       role === 'user'
          ? `${theme.palette.blue.primary}`
@@ -20,13 +20,10 @@ export const MsgContainer = styled(Box)<{ role: Role }>`
    @media ${device.md.max} {
       max-width: 70%;
    }
-   @media ${device.xs.max} {
-      max-width: 80%;
-   }
 `
 
 export const MsgWrapper = styled(Box)<{ role: Role }>`
-   margin: 4px 0;
+   margin: 8px 0;
    box-sizing: border-box;
    display: inline-flex;
    align-items: ${({ role }) => (role === 'user' ? 'flex-end' : 'flex-start')};

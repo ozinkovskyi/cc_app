@@ -43,7 +43,7 @@ const ConversationsListItem: React.FC<IConversation> = (conversation) => {
       interlocutor: { name, img },
       latestMessage: { text, createdAt },
    } = conversation || {}
-   const message: string = text ? truncateStr(text, 70) : ''
+   const message: string = text ? truncateStr(text, 27) : ''
    const date: string = createdAt ? formattedDate(createdAt) : ''
 
    const dispatch = useAppDispatch()

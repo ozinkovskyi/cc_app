@@ -3,6 +3,8 @@ import { Input } from '@mui/material'
 import { styled } from '@mui/system'
 
 export const CustomInput = styled(Input)<{ isSearchBar: boolean }>`
+   font-family: Manrope, sans-serif;
+   font-size: 16px !important;
    background-color: ${({ theme }) => theme.palette.gray.secondary};
    width: ${({ isSearchBar }) =>
       isSearchBar ? 'calc(100% - 48px)' : 'calc(100% - 200px)'};
