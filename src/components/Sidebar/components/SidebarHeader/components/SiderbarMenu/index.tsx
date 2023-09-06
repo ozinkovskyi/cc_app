@@ -1,3 +1,7 @@
+import {
+   removeInterlocutorsOptions,
+   removeSelectedInterlocutor,
+} from '../../../../../../store/slices/conversationSlice'
 import { ReactComponent as ProfileIco } from '@material-design-icons/svg/filled/manage_accounts.svg'
 import { ReactComponent as BugReportIco } from '@material-design-icons/svg/filled/bug_report.svg'
 import { ReactComponent as SettingsIco } from '@material-design-icons/svg/filled/settings.svg'
@@ -7,6 +11,8 @@ import {
    UserEvents,
 } from '../../../../../../models/analitycs'
 import AnalyticsService from '../../../../../../services/analyticsService'
+import { ModalTypes } from '../../../../../../models/storeModels/IModal'
+import { openModal } from '../../../../../../store/slices/modalSlice'
 import { logoutUser } from '../../../../../../store/slices/userSlice'
 import Analytics from '../../../../../../services/analyticsService'
 import { useAppDispatch } from '../../../../../../hooks'
@@ -46,6 +52,19 @@ const SidebarMenu = () => {
       setAnchorEl(null)
    }
 
+   const handleBugReportModal = () => {
+      dispatch(
+         openModal({
+            open: true,
+            type: ModalTypes.BUG_REPORT,
+            modalBody: {
+               title: 'Report bug',
+               children: 'Please detail your problem or provide feedback.',
+            },
+         })
+      )
+   }
+
    const menuSchema: IMenuItem[] = [
       {
          icon: <ProfileIco />,
@@ -60,7 +79,7 @@ const SidebarMenu = () => {
       {
          icon: <BugReportIco />,
          text: 'Bug Report',
-         onClick: handleClose,
+         onClick: handleBugReportModal,
       },
       {
          icon: <ExitIco />,

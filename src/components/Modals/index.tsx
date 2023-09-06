@@ -12,6 +12,7 @@ const MODALS: Record<ModalType, FC> = {
    CREATE_CONVERSATION: lazy(() => import('./CreateConversationModal')),
    DELETE_CONVERSATION: lazy(() => import('./DeleteConversationModal')),
    DELETE_MESSAGE: lazy(() => import('./DeleteMessageModal')),
+   BUG_REPORT: lazy(() => import('./BugReportModal')),
 }
 
 export const ModalContainer = styled(Modal)`

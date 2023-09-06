@@ -53,3 +53,14 @@ export const checkAuth = async (): Promise<AxiosResponse<AuthResponse>> => {
       return Promise.reject(e)
    }
 }
+
+export const sendReport = async (description: string) => {
+   try {
+      return api.post('/report', {
+         description,
+      })
+   } catch (e) {
+      console.error(e)
+      return Promise.reject(e)
+   }
+}
