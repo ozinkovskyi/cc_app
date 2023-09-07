@@ -54,9 +54,10 @@ export const checkAuth = async (): Promise<AxiosResponse<AuthResponse>> => {
    }
 }
 
-export const sendReport = async (description: string) => {
+export const sendReport = async (description: string, title: string) => {
    try {
       return api.post('/report', {
+         title,
          description,
       })
    } catch (e) {

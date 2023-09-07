@@ -14,14 +14,22 @@ import { Typography } from '@mui/material'
 import * as Yup from 'yup'
 
 interface FormFields {
+   title: string
    description: string
 }
 
 const validationSchema = Yup.object().shape({
+   title: Yup.string()
+      .max(80, 'Title can be at most 80 characters.')
+      .required('This field is required.'),
    description: Yup.string().required('This field is required.'),
 })
 
-const BugReportModalForm: React.FC = () => {
+interface Props {
+   callback: React.Dispatch<React.SetStateAction<number>>
+}
+
+const BugReportModalForm: React.FC<Props> = ({ callback }) => {
    const inputRef = useRef<HTMLInputElement>(null)
 
    const {
@@ -34,6 +42,7 @@ const BugReportModalForm: React.FC = () => {
       resolver: yupResolver(validationSchema) as any,
       mode: 'onChange',
       defaultValues: {
+         title: '',
          description: '',
       },
    })
@@ -44,10 +53,15 @@ const BugReportModalForm: React.FC = () => {
    const disabled = !isValid || !isDirty || isLoading
 
    const onCheck = useCallback(
-      async ({ description }: any) => {
-         if (description) {
-            await sendReport(description)
+      async ({ title, description }: any) => {
+         if (description && title) {
+            await sendReport(title, description)
+               .then(() => callback(2))
                .catch((e) => {
+                  setError('title', {
+                     type: 'manual',
+                     message: e.message,
+                  })
                   setError('description', {
                      type: 'manual',
                      message: e.message,
@@ -55,6 +69,7 @@ const BugReportModalForm: React.FC = () => {
                   console.error(e)
                })
                .finally(() => {
+                  setValue('title', '')
                   setValue('description', '')
                })
          }
@@ -73,12 +88,28 @@ const BugReportModalForm: React.FC = () => {
          <Typography variant="body2">{subtitle}</Typography>
          <BugReportInputWrapper>
             <Controller
+               name="title"
+               control={control}
+               render={({ field }) => (
+                  <FormInput
+                     {...field}
+                     placeholder={'Type in the main subject of your report...'}
+                     label={'title'}
+                     inputRef={inputRef}
+                     error={!!errors.title}
+                     helperText={errors?.title ? errors?.title?.message : ''}
+                  />
+               )}
+            />
+            <Controller
                name="description"
                control={control}
                render={({ field }) => (
                   <FormInput
                      {...field}
-                     placeholder={'Type here'}
+                     placeholder={
+                        'Enter a detailed overview of the report contents...'
+                     }
                      label={'description'}
                      inputRef={inputRef}
                      error={!!errors.description}
