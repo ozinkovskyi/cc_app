@@ -4,6 +4,7 @@ import { Box } from '@mui/material'
 export const ConversationListContainer = styled(Box)`
    height: 100%;
    overflow: auto;
+   box-sizing: border-box;
    ::-webkit-scrollbar {
       width: 6px;
    }

@@ -8,5 +8,5 @@ export const ConversationWrapper = styled(Box)<{ hidden: boolean }>`
    box-sizing: border-box;
    position: relative;
    overflow: hidden;
-   display: ${({ hidden }) => (hidden ? 'none' : '')};
+   display: ${({ hidden }) => (hidden ? 'none' : 'block')};
 `

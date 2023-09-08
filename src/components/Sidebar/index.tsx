@@ -3,17 +3,21 @@ import {
    getBackToList,
 } from '../../store/slices/conversationSlice'
 import CreateConversationBtn from './components/CreateConversationBtn'
+import { getIsSettings } from '../../store/slices/settingsSlice'
 import ConversationsList from './components/ConversationsList'
 import React, { useCallback, useEffect, useRef } from 'react'
 import { useAppDispatch, useAppSelector } from '../../hooks'
+import { SidebarWrapper, SidebarContainer } from './styles'
 import SidebarHeader from './components/SidebarHeader'
 import { useMediaQuery } from '@mui/material'
-import { SidebarContainer } from './styles'
 import { shallowEqual } from 'react-redux'
+import { useSpring } from 'react-spring'
 import { useHover } from 'usehooks-ts'
 import { device } from '../../theme'
+import Settings from '../Settings'
 
 const Sidebar: React.FC = React.memo(() => {
+   const isSettings: boolean = useAppSelector(getIsSettings, shallowEqual)
    const backToList: boolean = useAppSelector(getBackToList, shallowEqual)
    const isSmallScreen = useMediaQuery(() => device.sm.max)
    const hidden = !backToList && isSmallScreen
@@ -29,12 +33,19 @@ const Sidebar: React.FC = React.memo(() => {
       memoizedFetchConversations()
    }, [dispatch, fetchConversations])
 
+   const animation = useSpring({
+      transform: isSettings ? 'translateX(-100%)' : 'translateX(0%)',
+   })
+
    return (
-      <SidebarContainer hidden={hidden} ref={hoverRef}>
-         <SidebarHeader />
-         <ConversationsList />
-         <CreateConversationBtn isHover={isHover} />
-      </SidebarContainer>
+      <SidebarWrapper hidden={hidden} ref={hoverRef}>
+         <SidebarContainer hidden={isSettings} style={animation}>
+            <SidebarHeader />
+            <ConversationsList />
+            <CreateConversationBtn isHover={isHover} />
+         </SidebarContainer>
+         <Settings />
+      </SidebarWrapper>
    )
 })
 

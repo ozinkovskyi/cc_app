@@ -1,15 +1,11 @@
-import {
-   removeInterlocutorsOptions,
-   removeSelectedInterlocutor,
-} from '../../../../../../store/slices/conversationSlice'
 import { ReactComponent as ProfileIco } from '@material-design-icons/svg/filled/manage_accounts.svg'
 import { ReactComponent as BugReportIco } from '@material-design-icons/svg/filled/bug_report.svg'
-import { ReactComponent as SettingsIco } from '@material-design-icons/svg/filled/settings.svg'
 import { ReactComponent as ExitIco } from '@material-design-icons/svg/filled/exit_to_app.svg'
 import {
    InteractionEvents,
    UserEvents,
 } from '../../../../../../models/analitycs'
+import { toggleSettings } from '../../../../../../store/slices/settingsSlice'
 import AnalyticsService from '../../../../../../services/analyticsService'
 import { ModalTypes } from '../../../../../../models/storeModels/IModal'
 import { openModal } from '../../../../../../store/slices/modalSlice'
@@ -52,6 +48,11 @@ const SidebarMenu = () => {
       setAnchorEl(null)
    }
 
+   const handleOpenSettings = () => {
+      dispatch(toggleSettings(true))
+      handleClose()
+   }
+
    const handleBugReportModal = () => {
       dispatch(
          openModal({
@@ -63,22 +64,18 @@ const SidebarMenu = () => {
             },
          })
       )
+      handleClose()
    }
 
    const menuSchema: IMenuItem[] = [
       {
          icon: <ProfileIco />,
-         text: 'Profile',
-         onClick: handleClose,
-      },
-      {
-         icon: <SettingsIco />,
          text: 'Settings',
-         onClick: handleClose,
+         onClick: handleOpenSettings,
       },
       {
          icon: <BugReportIco />,
-         text: 'Bug Report',
+         text: 'Report Bug',
          onClick: handleBugReportModal,
       },
       {
