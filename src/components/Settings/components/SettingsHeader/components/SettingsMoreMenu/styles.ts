@@ -1,4 +1,4 @@
-import { SidebarMenuContainer } from '../../../../../Sidebar/components/SidebarHeader/components/SiderbarMenu/styles'
+import { SidebarMenuContainer } from '../../../../../Sidebar/components/MainSidebar/components/SidebarHeader/components/SiderbarMenu/styles'
 import { ReactComponent as Logout } from '@material-design-icons/svg/filled/exit_to_app.svg'
 import { ReactComponent as More } from '@material-design-icons/svg/filled/more_vert.svg'
 import { ReactComponent as Delete } from '@material-design-icons/svg/filled/delete.svg'

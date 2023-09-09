@@ -1,4 +1,4 @@
-import { IMenuItem } from '../../../../../../Sidebar/components/SidebarHeader/components/SiderbarMenu'
+import { IMenuItem } from '../../../../../../Sidebar/components/MainSidebar/components/SidebarHeader/components/SiderbarMenu'
 import { Typography } from '@mui/material'
 import { MenuItem } from './styles'
 import React from 'react'

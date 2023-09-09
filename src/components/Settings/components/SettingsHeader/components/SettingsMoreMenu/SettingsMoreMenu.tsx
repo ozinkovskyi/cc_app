@@ -1,4 +1,4 @@
-import { IMenuItem } from '../../../../../Sidebar/components/SidebarHeader/components/SiderbarMenu'
+import { IMenuItem } from '../../../../../Sidebar/components/MainSidebar/components/SidebarHeader/components/SiderbarMenu'
 import AnalyticsService from '../../../../../../services/analyticsService'
 import { LogoutIco, MoreIco, SettingsMoreMenuContainer } from './styles'
 import { logoutUser } from '../../../../../../store/slices/userSlice'

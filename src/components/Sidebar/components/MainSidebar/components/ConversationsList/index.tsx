@@ -1,8 +1,8 @@
-import { getConversationFilteredList } from '../../../../store/slices/searchSlice'
-import { IConversation } from '../../../../models/storeModels/IConveration'
+import { getConversationFilteredList } from '../../../../../../store/slices/searchSlice'
+import { IConversation } from '../../../../../../models/storeModels/IConveration'
 import ConversationsListItem from './components/ConversationListItem'
+import { useAppSelector } from '../../../../../../hooks'
 import { ConversationListContainer } from './styles'
-import { useAppSelector } from '../../../../hooks'
 import { shallowEqual } from 'react-redux'
 import React from 'react'
 

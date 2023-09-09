@@ -4,10 +4,10 @@ import {
    getConversationSearchText,
    setFilteredConversationList,
    updateConversationSearchText,
-} from '../../../../../../store/slices/searchSlice'
-import { IConversation } from '../../../../../../models/storeModels/IConveration'
-import { useAppDispatch, useAppSelector } from '../../../../../../hooks'
-import { IGlobalState } from '../../../../../../models/storeModels'
+} from '../../../../../../../../store/slices/searchSlice'
+import { IConversation } from '../../../../../../../../models/storeModels/IConveration'
+import { useAppDispatch, useAppSelector } from '../../../../../../../../hooks'
+import { IGlobalState } from '../../../../../../../../models/storeModels'
 import React, { ChangeEvent, useEffect } from 'react'
 import { SearchIco, SearchInput } from './styles'
 import { CombinedState } from '@reduxjs/toolkit'

@@ -6,6 +6,7 @@ import {
    DeleteIco,
    CopyIco,
 } from './styles'
+import { IMenuItem } from '../Sidebar/components/MainSidebar/components/SidebarHeader/components/SiderbarMenu'
 import React, {
    forwardRef,
    useCallback,
@@ -13,7 +14,6 @@ import React, {
    useRef,
    useState,
 } from 'react'
-import { IMenuItem } from '../Sidebar/components/SidebarHeader/components/SiderbarMenu'
 import { selectedConversationId } from '../../store/slices/conversationSlice'
 import { selectSearchText } from '../../store/slices/searchSlice'
 import { formattedDate, highlightSearchText } from '../../utils'
@@ -34,7 +34,7 @@ interface MessageProps {
    onClick?: () => void
 }
 
-const Message = forwardRef<HTMLDivElement, MessageProps>(
+const MessageComponent = forwardRef<HTMLDivElement, MessageProps>(
    ({ content, id, role, date, onClick }, ref) => {
       const [menuOpen, setMenuOpen] = useState(false)
       const [menuPosition, setMenuPosition] = useState<
@@ -160,6 +160,8 @@ const Message = forwardRef<HTMLDivElement, MessageProps>(
    }
 )
 
-Message.displayName = 'Message'
+MessageComponent.displayName = 'MessageComponent'
+
+const Message = React.memo(MessageComponent)
 
 export default Message

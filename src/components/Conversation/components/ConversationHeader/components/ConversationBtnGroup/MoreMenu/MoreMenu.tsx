@@ -1,4 +1,4 @@
-import { IMenuItem } from '../../../../../../Sidebar/components/SidebarHeader/components/SiderbarMenu'
+import { IMenuItem } from '../../../../../../Sidebar/components/MainSidebar/components/SidebarHeader/components/SiderbarMenu'
 import {
    InteractionEvents,
    SearchEvents,

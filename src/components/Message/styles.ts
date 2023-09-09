@@ -1,5 +1,5 @@
-import { SidebarMenuContainer } from '../Sidebar/components/SidebarHeader/components/SiderbarMenu/styles'
-import { MenuItem as Item } from '../Sidebar/components/SidebarHeader/components/SidebarMenuItem/styles'
+import { SidebarMenuContainer } from '../Sidebar/components/MainSidebar/components/SidebarHeader/components/SiderbarMenu/styles'
+import { MenuItem as Item } from '../Sidebar/components/MainSidebar/components/SidebarHeader/components/SidebarMenuItem/styles'
 
 import { ReactComponent as Copy } from '@material-design-icons/svg/filled/copy_all.svg'
 import { ReactComponent as Delete } from '@material-design-icons/svg/filled/delete.svg'

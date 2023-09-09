@@ -1,6 +1,6 @@
 import { styled } from '@mui/system'
 
-import { MoreMenuContainer } from '../../../../../Conversation/components/ConversationHeader/components/ConversationBtnGroup/MoreMenu/styles'
+import { MoreMenuContainer } from '../../../../../../../Conversation/components/ConversationHeader/components/ConversationBtnGroup/MoreMenu/styles'
 import { Box, Avatar, Typography } from '@mui/material'
 
 export const ConversationListItemContainer = styled(Box)<{

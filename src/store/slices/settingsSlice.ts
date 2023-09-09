@@ -4,6 +4,7 @@ import { IGlobalState } from '../../models/storeModels'
 
 const initialState: ISettingsState = {
    isSettings: false,
+   isProfile: false,
 }
 
 const settingsSlice = createSlice({
@@ -13,10 +14,14 @@ const settingsSlice = createSlice({
       toggleSettings: (state, action: PayloadAction<boolean>) => {
          state.isSettings = action.payload
       },
+      toggleProfile: (state, action: PayloadAction<boolean>) => {
+         state.isProfile = action.payload
+      },
    },
 })
 
 export const getIsSettings = (state: IGlobalState) => state.settings.isSettings
-export const { toggleSettings } = settingsSlice.actions
+export const getIsProfile = (state: IGlobalState) => state.settings.isProfile
+export const { toggleSettings, toggleProfile } = settingsSlice.actions
 
 export default settingsSlice.reducer

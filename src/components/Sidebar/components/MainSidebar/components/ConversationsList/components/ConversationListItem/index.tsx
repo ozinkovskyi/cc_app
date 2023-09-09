@@ -11,22 +11,27 @@ import {
    selectConversation,
    setPrevConversationId,
    selectedConversation,
-} from '../../../../../../store/slices/conversationSlice'
-import MoreMenuItem from '../../../../../Conversation/components/ConversationHeader/components/ConversationBtnGroup/MoreMenu/MoreMenuItem'
-import { DeleteIco } from '../../../../../Conversation/components/ConversationHeader/components/ConversationBtnGroup/MoreMenu/styles'
-import { selectInterlocutorLoading } from '../../../../../../store/slices/messageSlice'
-import { IConversation } from '../../../../../../models/storeModels/IConveration'
-import { IMenuItem } from '../../../SidebarHeader/components/SiderbarMenu'
-import AnalyticsService from '../../../../../../services/analyticsService'
-import { ModalTypes } from '../../../../../../models/storeModels/IModal'
-import { useAppDispatch, useAppSelector } from '../../../../../../hooks'
-import { InteractionEvents } from '../../../../../../models/analitycs'
-import { openModal } from '../../../../../../store/slices/modalSlice'
-import { formattedDate, truncateStr } from '../../../../../../utils'
-import TypingIndicator from '../../../../../common/TypingIndicator'
-import React, { useCallback, useState } from 'react'
+} from '../../../../../../../../store/slices/conversationSlice'
+import MoreMenuItem from '../../../../../../../Conversation/components/ConversationHeader/components/ConversationBtnGroup/MoreMenu/MoreMenuItem'
+import { DeleteIco } from '../../../../../../../Conversation/components/ConversationHeader/components/ConversationBtnGroup/MoreMenu/styles'
+import { selectInterlocutorLoading } from '../../../../../../../../store/slices/messageSlice'
+import { IConversation } from '../../../../../../../../models/storeModels/IConveration'
+import AnalyticsService from '../../../../../../../../services/analyticsService'
+import { ModalTypes } from '../../../../../../../../models/storeModels/IModal'
+import { useAppDispatch, useAppSelector } from '../../../../../../../../hooks'
+import { InteractionEvents } from '../../../../../../../../models/analitycs'
+import { openModal } from '../../../../../../../../store/slices/modalSlice'
+import { formattedDate, truncateStr } from '../../../../../../../../utils'
+import TypingIndicator from '../../../../../../../common/TypingIndicator'
+import React, { ReactElement, useCallback, useState } from 'react'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
+
+interface IMenuItem {
+   icon: ReactElement
+   text: string
+   onClick: () => void
+}
 
 const ConversationsListItem: React.FC<IConversation> = (conversation) => {
    const [menuOpen, setMenuOpen] = useState(false)

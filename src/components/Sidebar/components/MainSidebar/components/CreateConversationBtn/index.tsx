@@ -1,12 +1,12 @@
 import {
    removeInterlocutorsOptions,
    removeSelectedInterlocutor,
-} from '../../../../store/slices/conversationSlice'
+} from '../../../../../../store/slices/conversationSlice'
+import { ModalTypes } from '../../../../../../models/storeModels/IModal'
+import { openModal } from '../../../../../../store/slices/modalSlice'
 import { CreateConversationBtnContainer, CreateIco } from './styles'
-import { ModalTypes } from '../../../../models/storeModels/IModal'
-import { openModal } from '../../../../store/slices/modalSlice'
-import useDeviceType from '../../../../hooks/useDeviceType'
-import { useAppDispatch } from '../../../../hooks'
+import useDeviceType from '../../../../../../hooks/useDeviceType'
+import { useAppDispatch } from '../../../../../../hooks'
 import { useSpring } from 'react-spring'
 import React from 'react'
 
