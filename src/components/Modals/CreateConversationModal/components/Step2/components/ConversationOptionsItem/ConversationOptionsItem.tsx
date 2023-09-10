@@ -42,7 +42,9 @@ const ConversationOptionsItem: React.FC<ConversationOptionsItemProps> = ({
          selected={selected}
          onClick={() => handleInterlocutorSelect(interlocutor)}
       >
-         <Typography variant="body1">{name}</Typography>
+         <Typography variant="body1" sx={{ margin: '0 0 4px 0' }}>
+            {name}
+         </Typography>
          <Typography variant="body2">{description}</Typography>
       </ConversationOptionsItemContainer>
    )

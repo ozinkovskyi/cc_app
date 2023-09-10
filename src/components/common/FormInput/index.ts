@@ -6,7 +6,7 @@ export const FormInput = styled(TextField)`
    width: 100%;
    height: 55px;
    border-radius: 16px;
-   border: 1px solid var(--gray, #343434);
+   border: 1px solid #343434;
    background: #262626;
    touch-action: manipulation;
 
@@ -39,5 +39,20 @@ export const FormInput = styled(TextField)`
    & .MuiInputBase-input:-webkit-autofill::first-line {
       font-family: inherit;
       font-size: inherit;
+   }
+`
+
+export const SmallFormInput = styled(FormInput)`
+   height: 44px;
+
+   input {
+      height: 44px;
+      padding: 0 16px;
+   }
+   & .MuiInputLabel-root {
+      top: -5px;
+   }
+   &:focus-within .MuiFormLabel-filled .MuiInputLabel-root {
+      line-height: 2em;
    }
 `

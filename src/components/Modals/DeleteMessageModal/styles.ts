@@ -1,5 +1,5 @@
 import { ReactComponent as Close } from '@material-design-icons/svg/filled/close.svg'
-import { Box, Button, IconButton, Typography } from '@mui/material'
+import { Box, Button, Typography } from '@mui/material'
 import { device } from '../../../theme'
 import { styled } from '@mui/system'
 
@@ -8,8 +8,8 @@ export const DeleteMessageModalContainer = styled(Box)`
    border-radius: 16px;
    background: ${({ theme }) => theme.palette.modal.background};
    backdrop-filter: blur(7.5px);
-   padding: 32px 24px;
-   width: 400px;
+   padding: 24px 16px;
+   width: 352px;
    height: auto;
    box-sizing: border-box;
    display: flex;

@@ -27,7 +27,7 @@ export const ConversationCreateBtn = styled(Button)`
    width: 150px;
    height: 40px;
    border-radius: 16px;
-   background-color: ${({ theme }) => theme.palette.blue.primary};
+   background-color: ${({ theme }) => theme.palette.purple.primary};
    color: ${({ theme }) => theme.palette.white.primary};
 
    &:disabled {
@@ -48,4 +48,11 @@ export const DescriptionBtnWrapper = styled(Box)`
 export const DescriptionBtn = styled(IconButton)``
 export const AddIco = styled(AddBtn)`
    fill: ${({ theme }) => theme.palette.white.secondary};
+`
+
+export const DescriptionHintContainer = styled(Box)`
+   display: flex;
+   width: 70%;
+   align-self: flex-start;
+   margin: -8px 0 0 0;
 `

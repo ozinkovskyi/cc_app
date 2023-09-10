@@ -67,7 +67,7 @@ const ConversationInput: React.FC = () => {
       <>
          <CustomInput
             disableUnderline
-            placeholder="Send a message…"
+            placeholder="Write a message…"
             value={messageContent}
             onChange={handleMessageChange}
             onKeyDown={handleKeyDown}

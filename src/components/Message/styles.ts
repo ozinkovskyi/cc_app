@@ -15,7 +15,7 @@ export const MsgContainer = styled(Box)<{ role: Role; shiftDate: boolean }>`
    padding: ${({ shiftDate }) => (shiftDate ? '6px 8px' : '6px 8px 8px 8px')};
    background-color: ${({ role, theme }) =>
       role === 'user'
-         ? `${theme.palette.blue.primary}`
+         ? `${theme.palette.purple.primary}`
          : `${theme.palette.gray.secondary}`};
    @media ${device.md.max} {
       max-width: 70%;

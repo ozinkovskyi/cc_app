@@ -7,8 +7,8 @@ export const DeleteConversationModalContainer = styled(Box)`
    cursor: default;
    background: ${({ theme }) => theme.palette.modal.background};
    backdrop-filter: blur(7.5px);
-   padding: 32px 24px;
-   width: 400px;
+   padding: 24px 16px;
+   width: 380px;
    border-radius: 16px;
    height: auto;
    box-sizing: border-box;

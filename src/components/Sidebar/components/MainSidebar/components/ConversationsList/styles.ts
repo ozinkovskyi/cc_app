@@ -1,7 +1,7 @@
 import { styled } from '@mui/system'
 import { Box } from '@mui/material'
 
-export const ConversationListContainer = styled(Box)`
+export const ConversationListContainer = styled(Box)<{ canScroll: boolean }>`
    height: 100%;
    overflow: auto;
    box-sizing: border-box;
@@ -21,6 +21,5 @@ export const ConversationListContainer = styled(Box)`
    ::-webkit-scrollbar-track {
       background-color: transparent;
    }
-   padding-right: 8px;
-   margin-right: -8px;
+   margin-right: ${({ canScroll }) => (canScroll ? '-8px' : '0')};
 `

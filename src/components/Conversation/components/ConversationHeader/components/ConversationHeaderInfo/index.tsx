@@ -30,8 +30,8 @@ const ConversationHeaderInfo = () => {
             <BackArrow />
          </ArrowWrapper>
          {/*TEMPORARY MOCK*/}
-         <ConversationAvatar src={''} />
-         <Typography variant="h4">{name}</Typography>
+         {/*<ConversationAvatar src={''} />*/}
+         <Typography variant="h3">{name}</Typography>
       </HeaderInfoWrapper>
    )
 }

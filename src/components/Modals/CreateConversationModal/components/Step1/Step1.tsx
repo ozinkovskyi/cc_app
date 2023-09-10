@@ -5,12 +5,13 @@ import {
    ConversationInputWrapper,
    DescriptionBtn,
    DescriptionBtnWrapper,
+   DescriptionHintContainer,
 } from './styles'
 import { getConversationsOptions } from '../../../../../store/slices/conversationSlice'
+import { FormInput, SmallFormInput } from '../../../../common/FormInput'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../../../../../hooks'
 import { IGlobalState } from '../../../../../models/storeModels'
-import { FormInput } from '../../../../common/FormInput'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { Controller, useForm } from 'react-hook-form'
 import { Typography } from '@mui/material'
@@ -35,7 +36,6 @@ const validationSchema = Yup.object().shape({
 
 const Step1: React.FC<Props> = ({ callback, setError }: Props) => {
    const inputRef = useRef<HTMLInputElement>(null)
-   const [isDescription, setIsDescription] = useState<boolean>(false)
 
    const {
       control,
@@ -81,49 +81,44 @@ const Step1: React.FC<Props> = ({ callback, setError }: Props) => {
 
    return (
       <form onSubmit={handleSubmit(onCheck)}>
-         <Typography variant="body2">{subtitle}</Typography>
+         <Typography variant="body1">{subtitle}</Typography>
          <ConversationInputWrapper>
             <Controller
                name="name"
                control={control}
                render={({ field }) => (
-                  <FormInput
+                  <SmallFormInput
                      {...field}
-                     placeholder={'interlocutors name'}
-                     label={'name'}
+                     required
+                     placeholder={'Name'}
+                     label={'Name'}
                      inputRef={inputRef}
                      error={!!errors.name}
                      helperText={errors?.name ? errors?.name?.message : ''}
                   />
                )}
             />
-            {isDescription ? (
-               <Controller
-                  name="description"
-                  control={control}
-                  render={({ field }) => (
-                     <FormInput
-                        {...field}
-                        placeholder={'description in few words (optional)'}
-                        label={'description'}
-                        inputRef={inputRef}
-                        error={!!errors.description}
-                        helperText={
-                           errors?.description
-                              ? errors?.description?.message
-                              : ''
-                        }
-                     />
-                  )}
-               />
-            ) : (
-               <DescriptionBtnWrapper>
-                  <DescriptionBtn onClick={() => setIsDescription(true)}>
-                     <AddIco />
-                  </DescriptionBtn>
-               </DescriptionBtnWrapper>
-            )}
-
+            <Controller
+               name="description"
+               control={control}
+               render={({ field }) => (
+                  <SmallFormInput
+                     {...field}
+                     placeholder={'Description (optional)'}
+                     label={'Description'}
+                     inputRef={inputRef}
+                     error={!!errors.description}
+                     helperText={
+                        errors?.description ? errors?.description?.message : ''
+                     }
+                  />
+               )}
+            />
+            <DescriptionHintContainer>
+               <Typography variant="body2" sx={{ fontSize: '12px' }}>
+                  For optimal search results, please provide a description
+               </Typography>
+            </DescriptionHintContainer>
             <ConversationCreateBtnWrapper>
                <ConversationCreateBtn type="submit" disabled={disabled}>
                   <Typography variant="button">check</Typography>

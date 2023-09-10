@@ -8,7 +8,7 @@ export const ConversationModalContainer = styled(Box)`
    border-radius: 16px;
    background-color: ${({ theme }) => theme.palette.modal.background};
    backdrop-filter: blur(7.5px);
-   padding: 32px 24px;
+   padding: 24px 16px;
    width: 560px;
    height: auto;
    box-sizing: border-box;

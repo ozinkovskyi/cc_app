@@ -38,7 +38,7 @@ const DeleteMessageModal = () => {
       <DeleteMessageModalContainer>
          <Typography variant="h2">{modal.modalBody.title}</Typography>
          <ModalLine />
-         <Typography variant="body2">{modal.modalBody.children}</Typography>
+         <Typography variant="body1">{modal.modalBody.children}</Typography>
          <DeleteMessageBtnWrapper>
             <CancelMessageBtn>
                <Typography variant="button" onClick={handleClose}>

@@ -13,7 +13,7 @@ export const ConversationHeaderContainer = styled(Box)`
    height: 56px;
    box-sizing: border-box;
    justify-content: space-between;
-
+   cursor: default;
    @media ${device.sm.max} {
       padding: 8px;
    }

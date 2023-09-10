@@ -70,7 +70,7 @@ const DeleteConversationModal = () => {
       <DeleteConversationModalContainer>
          <Typography variant="h2">{modal.modalBody.title}</Typography>
          <ModalLine />
-         <Typography variant="body2">{modal.modalBody.children}</Typography>
+         <Typography variant="body1">{modal.modalBody.children}</Typography>
          <DeleteConversationBtnWrapper>
             <CancelConversation>
                <Typography variant="button" onClick={handleClose}>

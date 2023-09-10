@@ -9,14 +9,21 @@ export const ConversationListItemContainer = styled(Box)<{
    box-sizing: border-box;
    display: flex;
    background-color: ${({ theme, selected }) =>
-      selected ? theme.palette.gray.secondary : theme.palette.black.secondary};
+      selected ? theme.palette.purple.primary : theme.palette.black.secondary};
    border-radius: 16px;
-   padding: 10px 12px;
+   padding: 12px 16px;
    width: 100%;
    height: 76px;
    cursor: pointer;
    &:hover {
-      background-color: ${({ theme }) => theme.palette.gray.primary};
+      background-color: ${({ theme, selected }) =>
+         selected ? theme.palette.purple.primary : theme.palette.gray.primary};
+   }
+   p {
+      color: ${({ theme, selected }) =>
+         selected
+            ? theme.palette.white.primary
+            : theme.palette.white.secondary};
    }
 `
 export const ConversationListItemContent = styled(Box)`
@@ -26,20 +33,26 @@ export const ConversationListItemContent = styled(Box)`
    width: 100%;
    overflow: hidden;
    text-overflow: ellipsis;
-   margin: 0 0 0 8px;
+   box-sizing: border-box;
 `
 
 export const FirstRowContent = styled(Box)`
    display: flex;
+   box-sizing: border-box;
    justify-content: space-between;
    align-items: center;
    margin: 0 0 2px 0;
+
    p:nth-child(2) {
       font-size: 12px;
    }
 `
 export const SecondRowContent = styled(Typography)`
    overflow-wrap: break-word;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+   overflow: hidden;
+   max-width: 100%;
 `
 
 export const AvatarImg = styled(Avatar)`

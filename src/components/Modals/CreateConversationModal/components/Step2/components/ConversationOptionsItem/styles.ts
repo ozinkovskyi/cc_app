@@ -16,5 +16,5 @@ export const ConversationOptionsItemContainer = styled(Box)<{
    &:hover {
       background-color: ${({ theme }) => theme.palette.gray.primary};
    }
-   margin: 2px 0;
+   margin: 4px 0;
 `

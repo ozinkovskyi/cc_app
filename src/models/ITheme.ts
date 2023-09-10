@@ -24,6 +24,7 @@ export interface IPalette {
    mode: mode
    transparent: string
    black: IColor
+   purple: IColor
    gray: IColor
    white: IColor
    blue: IColor

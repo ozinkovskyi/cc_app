@@ -1,17 +1,16 @@
 import {
-   AvatarImg,
+   moveBackToList,
+   selectConversation,
+   setPrevConversationId,
+   selectedConversation,
+} from '../../../../../../../../store/slices/conversationSlice'
+import {
    ConversationListItemContainer,
    ConversationListItemContent,
    ConversationMenuContainer,
    FirstRowContent,
    SecondRowContent,
 } from './styles'
-import {
-   moveBackToList,
-   selectConversation,
-   setPrevConversationId,
-   selectedConversation,
-} from '../../../../../../../../store/slices/conversationSlice'
 import MoreMenuItem from '../../../../../../../Conversation/components/ConversationHeader/components/ConversationBtnGroup/MoreMenu/MoreMenuItem'
 import { DeleteIco } from '../../../../../../../Conversation/components/ConversationHeader/components/ConversationBtnGroup/MoreMenu/styles'
 import { selectInterlocutorLoading } from '../../../../../../../../store/slices/messageSlice'
@@ -21,9 +20,9 @@ import { ModalTypes } from '../../../../../../../../models/storeModels/IModal'
 import { useAppDispatch, useAppSelector } from '../../../../../../../../hooks'
 import { InteractionEvents } from '../../../../../../../../models/analitycs'
 import { openModal } from '../../../../../../../../store/slices/modalSlice'
-import { formattedDate, truncateStr } from '../../../../../../../../utils'
 import TypingIndicator from '../../../../../../../common/TypingIndicator'
 import React, { ReactElement, useCallback, useState } from 'react'
+import { formattedDate } from '../../../../../../../../utils'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
 
@@ -45,10 +44,9 @@ const ConversationsListItem: React.FC<IConversation> = (conversation) => {
 
    const {
       id,
-      interlocutor: { name, img },
+      interlocutor: { name },
       latestMessage: { text, createdAt },
    } = conversation || {}
-   const message: string = text ? truncateStr(text, 27) : ''
    const date: string = createdAt ? formattedDate(createdAt) : ''
 
    const dispatch = useAppDispatch()
@@ -113,17 +111,17 @@ const ConversationsListItem: React.FC<IConversation> = (conversation) => {
          selected={selected}
       >
          {/*TEMPORARY MOCK*/}
-         <AvatarImg src={''} />
+         {/*<AvatarImg src={''} />*/}
          <ConversationListItemContent>
             <FirstRowContent>
-               <Typography variant="h4">{name}</Typography>
+               <Typography variant="h3">{name}</Typography>
                <Typography variant="body2">{date}</Typography>
             </FirstRowContent>
             <SecondRowContent variant="body2">
                {loading && selected ? (
                   <TypingIndicator type="variant2" />
                ) : (
-                  message
+                  text
                )}
             </SecondRowContent>
          </ConversationListItemContent>
