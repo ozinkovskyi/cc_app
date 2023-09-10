@@ -1,5 +1,5 @@
 import { ReactComponent as Close } from '@material-design-icons/svg/filled/close.svg'
-import { Box, Button, IconButton, Input } from '@mui/material'
+import { Box, IconButton } from '@mui/material'
 import { device } from '../../../theme'
 import { styled } from '@mui/system'
 

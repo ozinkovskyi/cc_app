@@ -14,6 +14,16 @@ export const SearchInput = styled(Input)`
    gap: 10px;
    border-radius: 16px;
    height: 40px;
+   box-sizing: border-box;
+   &:hover {
+      box-shadow: 0 0 0 1px ${({ theme }) => theme.palette.white.secondary};
+   }
+   &:focus-within {
+      box-shadow: 0 0 0 2px ${({ theme }) => theme.palette.purple.primary};
+      svg {
+         fill: ${({ theme }) => theme.palette.purple.primary};
+      }
+   }
 `
 
 export const SearchIco = styled(Search)`

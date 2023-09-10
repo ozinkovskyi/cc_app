@@ -10,7 +10,7 @@ const Home: React.FC = () => {
    const ComponentToRender = isAuth ? HomeComponent : Dashboard
 
    return (
-      <Suspense fallback={<div>Loading...</div>}>
+      <Suspense fallback={<></>}>
          <ComponentToRender />
       </Suspense>
    )

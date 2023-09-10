@@ -105,7 +105,7 @@ const Step1: React.FC<Props> = ({ callback, setError }: Props) => {
                   <SmallFormInput
                      {...field}
                      placeholder={'Description (optional)'}
-                     label={'Description'}
+                     label={'Description (optional)'}
                      inputRef={inputRef}
                      error={!!errors.description}
                      helperText={

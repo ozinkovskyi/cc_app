@@ -1,7 +1,6 @@
-import { ReactComponent as Close } from '@material-design-icons/svg/filled/close.svg'
-import { Box, Button, IconButton, Input } from '@mui/material'
 import { device } from '../../../theme'
 import { styled } from '@mui/system'
+import { Box } from '@mui/material'
 
 export const BugReportModalContainer = styled(Box)`
    cursor: default;
@@ -26,14 +25,4 @@ export const BugReportModalContainer = styled(Box)`
    @media ${device.xs.max} {
       width: 280px;
    }
-`
-
-export const CloseIco = styled(Close)`
-   fill: ${({ theme }) => theme.palette.white.primary};
-`
-
-export const CloseBtn = styled(IconButton)`
-   position: absolute;
-   left: calc(100% - 50px);
-   top: 10px;
 `
