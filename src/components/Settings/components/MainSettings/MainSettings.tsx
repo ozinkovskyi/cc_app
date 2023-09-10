@@ -21,6 +21,7 @@ const MainSettings = React.memo(() => {
    const animation = useSpring({
       transform: isSettings ? 'translateX(0%)' : 'translateX(100%)',
    })
+
    return (
       <MainSettingsContainer
          hidden={!isSettings || isProfile}

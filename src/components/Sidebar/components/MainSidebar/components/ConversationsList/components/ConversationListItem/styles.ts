@@ -34,6 +34,9 @@ export const FirstRowContent = styled(Box)`
    justify-content: space-between;
    align-items: center;
    margin: 0 0 2px 0;
+   p:nth-child(2) {
+      font-size: 12px;
+   }
 `
 export const SecondRowContent = styled(Typography)`
    overflow-wrap: break-word;

@@ -32,6 +32,4 @@ export const CreateConversationBtnContainer = styled(animated(IconButton))<{
 
 export const CreateIco = styled(PencilIco)`
    fill: ${({ theme }) => theme.palette.white.primary};
-   width: 28px;
-   height: 28px;
 `

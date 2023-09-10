@@ -14,9 +14,9 @@ import React, {
    useRef,
    useState,
 } from 'react'
+import { formattedDate, getShiftDate, highlightSearchText } from '../../utils'
 import { selectedConversationId } from '../../store/slices/conversationSlice'
 import { selectSearchText } from '../../store/slices/searchSlice'
-import { formattedDate, highlightSearchText } from '../../utils'
 import { removeMessage } from '../../store/slices/messageSlice'
 import AnalyticsService from '../../services/analyticsService'
 import { ModalTypes } from '../../models/storeModels/IModal'
@@ -51,6 +51,7 @@ const MessageComponent = forwardRef<HTMLDivElement, MessageProps>(
       )
       const searchText: string = useAppSelector(selectSearchText, shallowEqual)
       const dispatch = useAppDispatch()
+      const shiftDate = getShiftDate(content.length)
 
       const handleDelete = useCallback(() => {
          if (conversationId && id) {
@@ -133,15 +134,14 @@ const MessageComponent = forwardRef<HTMLDivElement, MessageProps>(
                onContextMenu={handleContextMenu}
                ref={menuRef}
                role={role}
+               shiftDate={shiftDate}
             >
                <Typography variant="body1">
                   {searchText
                      ? highlightSearchText(content, searchText)
                      : content}
                </Typography>
-               <Typography variant="subtitle1" sx={{ textAlign: 'right' }}>
-                  {formattedDate(date)}
-               </Typography>
+               <Typography variant="body2">{formattedDate(date)}</Typography>
             </MsgContainer>
             <MessageMenuContainer
                open={menuOpen}

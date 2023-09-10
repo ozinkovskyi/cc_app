@@ -7,4 +7,5 @@ export const ProfileHeaderContainer = styled(Box)`
    display: flex;
    align-items: center;
    cursor: default;
+   gap: 14px;
 `

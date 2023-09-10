@@ -7,8 +7,6 @@ import { styled } from '@mui/system'
 
 export const MoreIco = styled(More)`
    fill: ${({ theme }) => theme.palette.white.secondary};
-   width: 28px;
-   height: 28px;
 `
 
 export const DeleteIco = styled(Delete)`

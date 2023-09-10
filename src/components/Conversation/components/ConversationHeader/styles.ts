@@ -19,8 +19,8 @@ export const ConversationHeaderContainer = styled(Box)`
    }
 `
 export const BackArrow = styled(Arrow)`
-   width: 28px;
-   height: 28px;
+   width: 24px;
+   height: 24px;
    fill: ${({ theme }) => theme.palette.white.secondary};
 `
 

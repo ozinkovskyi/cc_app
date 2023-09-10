@@ -117,7 +117,7 @@ const ConversationsListItem: React.FC<IConversation> = (conversation) => {
          <ConversationListItemContent>
             <FirstRowContent>
                <Typography variant="h4">{name}</Typography>
-               <Typography variant="subtitle1">{date}</Typography>
+               <Typography variant="body2">{date}</Typography>
             </FirstRowContent>
             <SecondRowContent variant="body2">
                {loading && selected ? (

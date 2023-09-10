@@ -3,8 +3,6 @@ import { IconButton } from '@mui/material'
 import { styled } from '@mui/system'
 
 export const BackArrow = styled(Arrow)`
-   width: 28px;
-   height: 28px;
    fill: ${({ theme }) => theme.palette.white.secondary};
 `
 

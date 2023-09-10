@@ -9,7 +9,7 @@ import { useMediaQuery } from '@mui/material'
 import { shallowEqual } from 'react-redux'
 import { SidebarWrapper } from './styles'
 import { device } from '../../theme'
-import Settings from '../Settings'
+const Settings = React.lazy(() => import('../Settings'))
 
 const Sidebar: React.FC = React.memo(() => {
    const backToList: boolean = useAppSelector(getBackToList, shallowEqual)

@@ -18,6 +18,4 @@ export const SearchInput = styled(Input)`
 
 export const SearchIco = styled(Search)`
    fill: ${({ theme }) => theme.palette.white.secondary};
-   height: 18px;
-   width: 18px;
 `

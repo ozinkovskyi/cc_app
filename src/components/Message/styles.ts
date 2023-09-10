@@ -7,18 +7,26 @@ import { Role } from '../../models/storeModels/IMessage'
 import { styled } from '@mui/system'
 import { device } from '../../theme'
 import { Box } from '@mui/material'
-export const MsgContainer = styled(Box)<{ role: Role }>`
+export const MsgContainer = styled(Box)<{ role: Role; shiftDate: boolean }>`
    display: flex;
    max-width: 440px;
-   flex-direction: column;
+   flex-direction: ${({ shiftDate }) => (shiftDate ? 'column' : 'row')};
    border-radius: 16px;
-   padding: 8px;
+   padding: ${({ shiftDate }) => (shiftDate ? '6px 8px' : '6px 8px 8px 8px')};
    background-color: ${({ role, theme }) =>
       role === 'user'
          ? `${theme.palette.blue.primary}`
          : `${theme.palette.gray.secondary}`};
    @media ${device.md.max} {
       max-width: 70%;
+   }
+
+   p:nth-child(2) {
+      transform: ${({ shiftDate }) =>
+         shiftDate ? 'translateY(0%)' : 'translateY(35%)'};
+      font-size: 12px;
+      text-align: right;
+      margin: 0 0 0 6px;
    }
 `
 

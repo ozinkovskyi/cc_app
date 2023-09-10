@@ -30,13 +30,9 @@ export const ArrowBtn = styled(IconButton)`
 `
 
 export const UpArrow = styled(UpArrowIco)`
-   width: 28px;
-   height: 28px;
    fill: ${({ theme }) => theme.palette.white.secondary};
 `
 
 export const DownArrow = styled(DownArrowIco)`
-   width: 28px;
-   height: 28px;
    fill: ${({ theme }) => theme.palette.white.secondary};
 `
