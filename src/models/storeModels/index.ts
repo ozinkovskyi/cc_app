@@ -1,6 +1,7 @@
 import { IConversationState } from './IConveration'
 import { ISettingsState } from './ISettings'
 import { IMessageState } from './IMessage'
+import { IProfileState } from './IProfile'
 import { ISearchState } from './ISearch'
 import { IModalState } from './IModal'
 import { IUserState } from './IUser'
@@ -12,4 +13,5 @@ export interface IGlobalState {
    user: IUserState
    search: ISearchState
    settings: ISettingsState
+   profile: IProfileState
 }

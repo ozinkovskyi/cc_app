@@ -1,3 +1,4 @@
+import { device } from '../../../../../theme'
 import { styled } from '@mui/system'
 import { Box } from '@mui/material'
 
@@ -29,7 +30,13 @@ export const ConversationCreateBtnWrapper = styled(Box)`
    margin: 32px 0 0 0;
    width: 100%;
    display: flex;
-   justify-content: flex-end;
+   justify-content: space-between;
+   align-items: center;
+
+   @media ${device.xs.max} {
+      flex-direction: column;
+      align-items: flex-start;
+   }
 `
 
 export const ConversationFooterContainer = styled(Box)`
@@ -42,6 +49,7 @@ export const ConversationErrorWrapper = styled(Box)<{ error: boolean }>`
    display: flex;
    p {
       color: ${({ theme }) => theme.palette.red.primary};
+      font-size: 12px;
    }
 `
 
@@ -53,6 +61,13 @@ export const ConversationLinkContainer = styled(Box)`
       cursor: pointer;
       color: ${({ theme }) => theme.palette.white.secondary};
       &:hover {
+         color: ${({ theme }) => theme.palette.white.primary};
+      }
+   }
+
+   @media ${device.xs.max} {
+      margin: -24px 0 32px 0;
+      p {
          color: ${({ theme }) => theme.palette.white.primary};
       }
    }

@@ -1,17 +1,14 @@
 import {
-   AddIco,
    ConversationCreateBtn,
    ConversationCreateBtnWrapper,
    ConversationInputWrapper,
-   DescriptionBtn,
-   DescriptionBtnWrapper,
    DescriptionHintContainer,
 } from './styles'
 import { getConversationsOptions } from '../../../../../store/slices/conversationSlice'
-import { FormInput, SmallFormInput } from '../../../../common/FormInput'
-import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../../../../../hooks'
 import { IGlobalState } from '../../../../../models/storeModels'
+import React, { useCallback, useEffect, useRef } from 'react'
+import { FormInput } from '../../../../common/FormInput'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { Controller, useForm } from 'react-hook-form'
 import { Typography } from '@mui/material'
@@ -87,7 +84,7 @@ const Step1: React.FC<Props> = ({ callback, setError }: Props) => {
                name="name"
                control={control}
                render={({ field }) => (
-                  <SmallFormInput
+                  <FormInput
                      {...field}
                      required
                      placeholder={'Name'}
@@ -95,6 +92,7 @@ const Step1: React.FC<Props> = ({ callback, setError }: Props) => {
                      inputRef={inputRef}
                      error={!!errors.name}
                      helperText={errors?.name ? errors?.name?.message : ''}
+                     size={'small'}
                   />
                )}
             />
@@ -102,7 +100,7 @@ const Step1: React.FC<Props> = ({ callback, setError }: Props) => {
                name="description"
                control={control}
                render={({ field }) => (
-                  <SmallFormInput
+                  <FormInput
                      {...field}
                      placeholder={'Description (optional)'}
                      label={'Description (optional)'}
@@ -111,6 +109,9 @@ const Step1: React.FC<Props> = ({ callback, setError }: Props) => {
                      helperText={
                         errors?.description ? errors?.description?.message : ''
                      }
+                     multiline
+                     size={'small'}
+                     maxRows={4}
                   />
                )}
             />

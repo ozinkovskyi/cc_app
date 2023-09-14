@@ -1,14 +1,22 @@
 import { TextField } from '@mui/material'
 import { styled } from '@mui/system'
-
 export const FormInput = styled(TextField)`
    margin: 12px 0;
    width: 100%;
-   height: 55px;
    box-sizing: border-box;
-   border-radius: 16px;
-   background: #262626;
    touch-action: manipulation;
+
+   & .MuiInputBase-root {
+      background: ${({ theme }) => theme.palette.gray.primary};
+      border-radius: 16px;
+   }
+
+   & .MuiInputBase-sizeSmall {
+      min-height: 44px;
+   }
+   & .MuiInputBase-multiline {
+      height: inherit;
+   }
 
    & .MuiInputLabel-root {
       color: ${({ theme }) => theme.palette.white.secondary};
@@ -48,17 +56,5 @@ export const FormInput = styled(TextField)`
    & .MuiInputBase-input:-webkit-autofill::first-line {
       font-family: inherit;
       font-size: inherit;
-   }
-`
-
-export const SmallFormInput = styled(FormInput)`
-   height: 44px;
-
-   input {
-      height: 44px;
-      padding: 0 16px;
-   }
-   & .MuiInputLabel-root {
-      top: -5px;
    }
 `

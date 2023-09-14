@@ -3,11 +3,11 @@ import {
    BugReportBtnWrapper,
    BugReportInputWrapper,
 } from './styles'
-import { FormInput, SmallFormInput } from '../../../../common/FormInput'
 import { useAppDispatch, useAppSelector } from '../../../../../hooks'
 import { sendReport } from '../../../../../services/api/userApi'
 import { IGlobalState } from '../../../../../models/storeModels'
 import React, { useCallback, useEffect, useRef } from 'react'
+import { FormInput } from '../../../../common/FormInput'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { Controller, useForm } from 'react-hook-form'
 import { Typography } from '@mui/material'
@@ -91,13 +91,16 @@ const BugReportModalForm: React.FC<Props> = ({ callback }) => {
                name="title"
                control={control}
                render={({ field }) => (
-                  <SmallFormInput
+                  <FormInput
                      {...field}
                      placeholder={'Type in the main subject of your report...'}
                      label={'title'}
                      inputRef={inputRef}
                      error={!!errors.title}
                      helperText={errors?.title ? errors?.title?.message : ''}
+                     multiline
+                     size={'small'}
+                     maxRows={2}
                   />
                )}
             />
@@ -105,7 +108,7 @@ const BugReportModalForm: React.FC<Props> = ({ callback }) => {
                name="description"
                control={control}
                render={({ field }) => (
-                  <SmallFormInput
+                  <FormInput
                      {...field}
                      placeholder={
                         'Enter a detailed overview of the report contents...'
@@ -116,6 +119,9 @@ const BugReportModalForm: React.FC<Props> = ({ callback }) => {
                      helperText={
                         errors?.description ? errors?.description?.message : ''
                      }
+                     multiline
+                     size={'small'}
+                     maxRows={4}
                   />
                )}
             />

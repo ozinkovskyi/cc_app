@@ -25,7 +25,7 @@ export const ConversationCreateBtnWrapper = styled(Box)`
 
 export const ConversationCreateBtn = styled(Button)`
    width: 150px;
-   height: 40px;
+   height: 44px;
    border-radius: 16px;
    background-color: ${({ theme }) => theme.palette.purple.primary};
    color: ${({ theme }) => theme.palette.white.primary};

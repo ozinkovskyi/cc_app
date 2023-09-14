@@ -11,10 +11,12 @@ import {
    PageNames,
    UserEvents,
 } from '../../models/analitycs'
+import InputPasswordAdornment from '../../components/common/InputPasswordAdorment'
 import useAnalyticsPageView from '../../hooks/Analitycs/useAnalyticsPageView'
 import { registerUser, selectUser } from '../../store/slices/userSlice'
 import { useForm, Controller, SubmitHandler } from 'react-hook-form'
 import AnalyticsService from '../../services/analyticsService'
+import { fetchProfile } from '../../store/slices/profileSlice'
 import { FormInput } from '../../components/common/FormInput'
 import { useAppDispatch, useAppSelector } from '../../hooks'
 import HeaderLogo from '../../components/common/HeaderLogo'
@@ -33,6 +35,7 @@ interface IFormInput {
 }
 
 const SignUp = () => {
+   const [showPassword, setShowPassword] = useState(false)
    const user = useAppSelector(selectUser, shallowEqual) as IUser
    const navigate = useNavigate()
    const dispatch = useAppDispatch()
@@ -67,6 +70,8 @@ const SignUp = () => {
    })
    const disabledSubmitBtn = !isValid || !isDirty || isLoading
 
+   const handleShowPassword = () => setShowPassword((show) => !show)
+
    const handleLoginClick = () => {
       AnalyticsService.track(
          InteractionEvents.CTA_REDIRECTED_TO_LOGIN_FROM_SIGNUP_CLICKED,
@@ -80,6 +85,7 @@ const SignUp = () => {
          const { email, password } = data
          await dispatch(registerUser({ email, password })).unwrap()
          reset()
+         await dispatch(fetchProfile())
          AnalyticsService.track(UserEvents.SIGN_UP, {
             user_id: user?.id,
             user_email: user?.email,
@@ -126,12 +132,20 @@ const SignUp = () => {
                      <FormInput
                         label="Password"
                         variant="outlined"
-                        type="password"
                         {...field}
                         error={!!errors?.password}
                         helperText={
                            errors?.password ? errors?.password?.message : ''
                         }
+                        type={showPassword ? 'text' : 'password'}
+                        InputProps={{
+                           endAdornment: (
+                              <InputPasswordAdornment
+                                 onClick={handleShowPassword}
+                                 isOpen={showPassword}
+                              />
+                           ),
+                        }}
                      />
                   )}
                />

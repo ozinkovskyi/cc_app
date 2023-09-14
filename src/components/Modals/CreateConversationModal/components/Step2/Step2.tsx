@@ -73,13 +73,13 @@ const Step2: React.FC<Props> = ({ callback, error, setError }: Props) => {
             <ConversationErrorWrapper error={!!error}>
                <Typography variant="body1">{error}</Typography>
             </ConversationErrorWrapper>
+         </ConversationFooterContainer>
+         <ConversationCreateBtnWrapper>
             <ConversationLinkContainer onClick={() => callback(1)}>
                <Typography variant="body1">
                   Didn't find your interlocutor?
                </Typography>
             </ConversationLinkContainer>
-         </ConversationFooterContainer>
-         <ConversationCreateBtnWrapper>
             <ConversationCreateBtn type="submit" disabled={isDisabled}>
                <Typography variant="button">create</Typography>
             </ConversationCreateBtn>

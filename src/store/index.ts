@@ -8,6 +8,7 @@ import conversationSlice from './slices/conversationSlice'
 import { IGlobalState } from '../models/storeModels'
 import settingsSlice from './slices/settingsSlice'
 import messageSlice from './slices/messageSlice'
+import profileSlice from './slices/profileSlice'
 import searchSlice from './slices/searchSlice'
 import modalSlice from './slices/modalSlice'
 import userSlice from './slices/userSlice'
@@ -19,6 +20,7 @@ const reducers = combineReducers({
    user: userSlice,
    search: searchSlice,
    settings: settingsSlice,
+   profile: profileSlice,
 })
 
 const rootReducer = (
