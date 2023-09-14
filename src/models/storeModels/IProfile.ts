@@ -8,6 +8,6 @@ export interface IProfileState {
    username: string | null
    avatar: string | null
    bio: string | null
-   status: 'idle' | 'loading' | 'failed'
+   loading: boolean
    error: string | null
 }

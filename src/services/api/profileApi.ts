@@ -1,9 +1,10 @@
 import { ProfileData } from '../../models/storeModels/IProfile'
 import api from '../apiService'
 
-export const updateProfile = async (newData: ProfileData) => {
+export const updateProfile = async (data: ProfileData) => {
    try {
-      const response = await api.put(`/profile`, newData)
+      console.log(data, 'data args API ')
+      const response = await api.put(`/profile`, data)
       return response.data
    } catch (e) {
       console.error(e)
