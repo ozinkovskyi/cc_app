@@ -13,10 +13,10 @@ import {
 import { useAppDispatch, useAppSelector } from '../../../hooks'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { Controller, useForm } from 'react-hook-form'
+import React, { useCallback, useEffect } from 'react'
 import { FormInput } from '../../common/FormInput'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
-import React, { useCallback } from 'react'
 import * as Yup from 'yup'
 
 interface FormFields {
@@ -30,22 +30,27 @@ const validationSchema = Yup.object({
 })
 
 const ProfileForm: React.FC = () => {
-   const { username, bio } = useAppSelector(selectProfile, shallowEqual)
    const dispatch = useAppDispatch()
-
+   const { username, bio } = useAppSelector(selectProfile, shallowEqual)
    const {
       control,
       handleSubmit,
       formState: { errors, isValid, isDirty, isLoading },
       setError,
+      setValue,
    } = useForm<FormFields>({
       resolver: yupResolver(validationSchema) as any,
       mode: 'onChange',
       defaultValues: {
-         username: username || '',
-         bio: bio || '',
+         username: '',
+         bio: '',
       },
    })
+
+   useEffect(() => {
+      setValue('username', username || '')
+      setValue('bio', bio || '')
+   }, [username, bio])
 
    const disabled = !isValid || !isDirty || isLoading
 

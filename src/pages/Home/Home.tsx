@@ -17,7 +17,7 @@ const HomeComponent = () => {
 
    useEffect(() => {
       dispatch(fetchProfile())
-   }, [dispatch, fetchProfile])
+   }, [])
 
    return (
       <HomeProvider>

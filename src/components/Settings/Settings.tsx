@@ -1,7 +1,7 @@
-import MainSettings from './components/MainSettings'
 import { SettingsWrapper } from './styles'
-import React from 'react'
-const Profile = React.lazy(() => import('../Profile'))
+import React, { lazy } from 'react'
+const Profile = lazy(() => import('../Profile'))
+const MainSettings = lazy(() => import('./components/MainSettings'))
 
 const Settings: React.FC = () => {
    return (
