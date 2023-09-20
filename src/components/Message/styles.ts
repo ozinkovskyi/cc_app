@@ -21,7 +21,7 @@ export const MsgContainer = styled(Box)<{ role: Role; shiftDate: boolean }>`
       max-width: 70%;
    }
 
-   p:nth-child(2) {
+   p:nth-of-type(2) {
       transform: ${({ shiftDate }) =>
          shiftDate ? 'translateY(0%)' : 'translateY(35%)'};
       font-size: 12px;
