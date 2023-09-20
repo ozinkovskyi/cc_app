@@ -1,20 +1,18 @@
 import {
-   ProfileAvatarContainer,
    ProfileBtn,
    ProfileBtnWrapper,
    ProfileFormContainer,
    ProfileFormDescriptionContainer,
-   UploadPhotoIco,
 } from './styles'
 import {
    selectProfile,
    updateProfile,
-} from '../../../store/slices/profileSlice'
-import { useAppDispatch, useAppSelector } from '../../../hooks'
+} from '../../../../store/slices/profileSlice'
+import { useAppDispatch, useAppSelector } from '../../../../hooks'
+import { FormInput } from '../../../common/FormInput'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { Controller, useForm } from 'react-hook-form'
 import React, { useCallback, useEffect } from 'react'
-import { FormInput } from '../../common/FormInput'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
 import * as Yup from 'yup'
@@ -76,9 +74,6 @@ const ProfileForm: React.FC = () => {
    return (
       <form onSubmit={handleSubmit(onSubmit)}>
          <ProfileFormContainer>
-            <ProfileAvatarContainer>
-               <UploadPhotoIco />
-            </ProfileAvatarContainer>
             <Controller
                name="username"
                control={control}

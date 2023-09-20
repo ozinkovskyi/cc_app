@@ -20,3 +20,25 @@ export const getProfile = async () => {
       return Promise.reject(e)
    }
 }
+
+export const uploadAvatar = async (avatarFile: File) => {
+   try {
+      const formData = new FormData()
+      formData.append('avatar', avatarFile)
+      const response = await api.post('/profile/avatar', formData)
+      return response.data
+   } catch (e) {
+      console.error(e)
+      return Promise.reject(e)
+   }
+}
+
+export const deleteAvatar = async () => {
+   try {
+      const response = await api.delete('/profile/avatar')
+      return response.data
+   } catch (e) {
+      console.error(e)
+      return Promise.reject(e)
+   }
+}

@@ -1,5 +1,5 @@
-import { toggleProfile } from '../../../../../store/slices/settingsSlice'
-import { useAppDispatch } from '../../../../../hooks'
+import { toggleProfile } from '../../../../../../store/slices/settingsSlice'
+import { useAppDispatch } from '../../../../../../hooks'
 import { ArrowBtn, BackArrow } from './styles'
 import React from 'react'
 

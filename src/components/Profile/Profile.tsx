@@ -1,11 +1,12 @@
 import { ProfileContainer, ScrollProfileContainer } from './styles'
 import { getIsProfile } from '../../store/slices/settingsSlice'
+import ProfileAvatarForm from './components/ProfileAvatarForm'
+import ProfileHeader from './components/ProfileHeader'
 import useScrollable from '../../hooks/useScrollable'
+import ProfileForm from './components/ProfileForm'
 import { useAppSelector } from '../../hooks'
-import ProfileHeader from './ProfileHeader'
 import { shallowEqual } from 'react-redux'
 import { useSpring } from 'react-spring'
-import ProfileForm from './ProfileForm'
 import React, { useRef } from 'react'
 
 const Profile: React.FC = React.memo(() => {
@@ -19,6 +20,7 @@ const Profile: React.FC = React.memo(() => {
       <ProfileContainer hidden={!isProfile} style={animation}>
          <ProfileHeader />
          <ScrollProfileContainer canScroll={canScroll} ref={containerRef}>
+            <ProfileAvatarForm />
             <ProfileForm />
          </ScrollProfileContainer>
       </ProfileContainer>
