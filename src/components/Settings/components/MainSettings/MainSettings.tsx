@@ -1,4 +1,5 @@
 import {
+   getIsLanguage,
    getIsProfile,
    getIsSettings,
 } from '../../../../store/slices/settingsSlice'
@@ -15,6 +16,7 @@ import React, { useRef } from 'react'
 const MainSettings = React.memo(() => {
    const isProfile: boolean = useAppSelector(getIsProfile, shallowEqual)
    const isSettings: boolean = useAppSelector(getIsSettings, shallowEqual)
+   const isLanguage: boolean = useAppSelector(getIsLanguage, shallowEqual)
    const containerRef = useRef<HTMLElement>(null)
    const canScroll = useScrollable(containerRef)
 
@@ -24,7 +26,7 @@ const MainSettings = React.memo(() => {
 
    return (
       <MainSettingsContainer
-         hidden={!isSettings || isProfile}
+         hidden={!isSettings || isProfile || isLanguage}
          style={animation}
       >
          <SettingsHeader />

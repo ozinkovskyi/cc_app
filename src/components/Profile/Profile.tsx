@@ -16,6 +16,7 @@ const Profile: React.FC = React.memo(() => {
    const animation = useSpring({
       transform: isProfile ? 'translateX(0%)' : 'translateX(100%)',
    })
+
    return (
       <ProfileContainer hidden={!isProfile} style={animation}>
          <ProfileHeader />

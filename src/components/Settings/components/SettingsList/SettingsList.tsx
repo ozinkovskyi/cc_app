@@ -5,6 +5,7 @@ import {
    SecurityIco,
    SettingsListContainer,
 } from './styles'
+import { toggleLanguage } from '../../../../store/slices/settingsSlice'
 import { ModalTypes } from '../../../../models/storeModels/IModal'
 import { openModal } from '../../../../store/slices/modalSlice'
 import SettingsListItem from './components/SettingsListItem'
@@ -40,7 +41,7 @@ const SettingsList = () => {
       {
          icon: <LanguageIco />,
          text: 'Language',
-         onClick: () => null,
+         onClick: () => dispatch(toggleLanguage(true)),
       },
       {
          icon: <BugReportIco />,
