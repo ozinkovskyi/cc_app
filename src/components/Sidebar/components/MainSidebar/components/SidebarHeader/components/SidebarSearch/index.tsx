@@ -11,6 +11,7 @@ import { IGlobalState } from '../../../../../../../../models/storeModels'
 import React, { ChangeEvent, useEffect } from 'react'
 import { SearchIco, SearchInput } from './styles'
 import { CombinedState } from '@reduxjs/toolkit'
+import { useTranslation } from 'react-i18next'
 import { shallowEqual } from 'react-redux'
 
 const SidebarSearch: React.FC = () => {
@@ -28,6 +29,7 @@ const SidebarSearch: React.FC = () => {
          .includes(searchText.toLowerCase())
    )
    const dispatch = useAppDispatch()
+   const { t } = useTranslation()
 
    useEffect(() => {
       dispatch(setFilteredConversationList(filteredList))
@@ -49,7 +51,7 @@ const SidebarSearch: React.FC = () => {
                <SearchIco />
             </InputAdornment>
          }
-         placeholder="Search"
+         placeholder={t('common.search')}
       />
    )
 }

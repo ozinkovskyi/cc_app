@@ -10,6 +10,7 @@ import { ModalTypes } from '../../../../models/storeModels/IModal'
 import { openModal } from '../../../../store/slices/modalSlice'
 import SettingsListItem from './components/SettingsListItem'
 import { useAppDispatch } from '../../../../hooks'
+import { useTranslation } from 'react-i18next'
 import React, { ReactElement } from 'react'
 
 export interface IMenuItem {
@@ -18,6 +19,7 @@ export interface IMenuItem {
    onClick: () => void
 }
 const SettingsList = () => {
+   const { t } = useTranslation()
    const dispatch = useAppDispatch()
    const handleBugReportModal = () => {
       dispatch(
@@ -25,8 +27,8 @@ const SettingsList = () => {
             open: true,
             type: ModalTypes.BUG_REPORT,
             modalBody: {
-               title: 'Report bug',
-               children: 'Please detail your problem or provide feedback.',
+               title: t('modals.report_bug.title'),
+               children: t('modals.report_bug.subtitle'),
             },
          })
       )
@@ -35,22 +37,22 @@ const SettingsList = () => {
    const schema: IMenuItem[] = [
       {
          icon: <SecurityIco />,
-         text: 'Privacy and Security',
+         text: t('settings.privacy_and_security'),
          onClick: () => null,
       },
       {
          icon: <LanguageIco />,
-         text: 'Language',
+         text: t('settings.language'),
          onClick: () => dispatch(toggleLanguage(true)),
       },
       {
          icon: <BugReportIco />,
-         text: 'Report bug',
+         text: t('settings.report_bug'),
          onClick: handleBugReportModal,
       },
       {
          icon: <FileIco />,
-         text: 'Terms of use',
+         text: t('settings.terms_of_use'),
          onClick: () => null,
       },
    ]

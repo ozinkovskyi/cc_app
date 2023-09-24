@@ -17,6 +17,7 @@ import { useAppDispatch, useAppSelector } from '../../../../../hooks'
 import { closeModal } from '../../../../../store/slices/modalSlice'
 import { InteractionEvents } from '../../../../../models/analitycs'
 import { ConversationCreateBtn } from '../Step1/styles'
+import { useTranslation } from 'react-i18next'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
 import { useForm } from 'react-hook-form'
@@ -40,6 +41,7 @@ const Step2: React.FC<Props> = ({ callback, error, setError }: Props) => {
       getSelectedInterlocutor,
       shallowEqual
    )
+   const { t } = useTranslation()
    const dispatch = useAppDispatch()
    const {
       handleSubmit,
@@ -77,11 +79,11 @@ const Step2: React.FC<Props> = ({ callback, error, setError }: Props) => {
          <ConversationCreateBtnWrapper>
             <ConversationLinkContainer onClick={() => callback(1)}>
                <Typography variant="body1">
-                  Didn't find your interlocutor?
+                  {t('modals.create_interlocutor.back_label_link')}
                </Typography>
             </ConversationLinkContainer>
             <ConversationCreateBtn type="submit" disabled={isDisabled}>
-               <Typography variant="button">create</Typography>
+               <Typography variant="button">{t('common.create')}</Typography>
             </ConversationCreateBtn>
          </ConversationCreateBtnWrapper>
       </form>

@@ -23,6 +23,7 @@ import { openModal } from '../../../../../../../../store/slices/modalSlice'
 import TypingIndicator from '../../../../../../../common/TypingIndicator'
 import React, { ReactElement, useCallback, useState } from 'react'
 import { formattedDate } from '../../../../../../../../utils'
+import { useTranslation } from 'react-i18next'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
 
@@ -60,6 +61,7 @@ const ConversationsListItem: React.FC<IConversation> = (conversation) => {
    ): boolean => conversationId === selectedId
    const loading = useAppSelector(selectInterlocutorLoading, shallowEqual)
    const selected = isSelectedConversation(id, currConversation.id)
+   const { t } = useTranslation()
 
    const handleConversationSelect = useCallback(
       (conversation: IConversation) => {
@@ -88,8 +90,8 @@ const ConversationsListItem: React.FC<IConversation> = (conversation) => {
             open: true,
             type: ModalTypes.DELETE_CONVERSATION,
             modalBody: {
-               title: 'Delete Conversation',
-               children: 'Are you sure to want to delete this conversation?',
+               title: t('modals.delete_conversation.title'),
+               children: t('modals.delete_conversation.subtitle'),
             },
          })
       )
@@ -99,7 +101,7 @@ const ConversationsListItem: React.FC<IConversation> = (conversation) => {
    const menuSchema: IMenuItem[] = [
       {
          icon: <DeleteIco />,
-         text: 'Delete chat',
+         text: t('context_menu.delete_chat'),
          onClick: handleDeleteModal,
       },
    ]

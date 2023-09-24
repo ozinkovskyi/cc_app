@@ -1,10 +1,10 @@
 import {
    ForgotPasswordContainer,
    HowToBeyondContainer,
+   LoginFormContainer,
    LoginFormHeader,
    LoginFormWrapper,
    SubmitBtn,
-   LoginFormContainer,
 } from './styles'
 import {
    InteractionEvents,
@@ -14,7 +14,7 @@ import {
 import InputPasswordAdornment from '../../components/common/InputPasswordAdorment'
 import useAnalyticsPageView from '../../hooks/Analitycs/useAnalyticsPageView'
 import { loginUser, selectUser } from '../../store/slices/userSlice'
-import { useForm, Controller, SubmitHandler } from 'react-hook-form'
+import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 import AnalyticsService from '../../services/analyticsService'
 import { fetchProfile } from '../../store/slices/profileSlice'
 import { FormInput } from '../../components/common/FormInput'
@@ -24,10 +24,12 @@ import { IUser } from '../../models/storeModels/IUser'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { ROUTES } from '../../models/router/IRoute'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
 import React, { useState } from 'react'
 import * as Yup from 'yup'
+
 interface IFormInput {
    email: string
    password: string
@@ -38,15 +40,16 @@ const Login = () => {
    const user = useAppSelector(selectUser, shallowEqual) as IUser
    const dispatch = useAppDispatch()
    const navigate = useNavigate()
+   const { t } = useTranslation()
    useAnalyticsPageView(PageNames.LOGIN)
 
    const validationSchema = Yup.object().shape({
       email: Yup.string()
-         .email('Invalid email format')
-         .required('Email is required'),
+         .email(t('validation_messages.invalidEmailFormat'))
+         .required(t('validation_messages.required')),
       password: Yup.string()
-         .min(8, 'Password must be at least 8 characters')
-         .required('Password is required'),
+         .min(8, t('validation_messages.passLength', { count: 8 }))
+         .required(t('validation_messages.required')),
    })
 
    const {
@@ -85,7 +88,7 @@ const Login = () => {
          console.log(e)
          setError('password', {
             type: 'manual',
-            message: 'Failed to login. Please check your credentials.',
+            message: t('validation_messages.failedLogin'),
          })
          setError('email', {
             type: 'manual',
@@ -108,7 +111,7 @@ const Login = () => {
             <HeaderLogo pageName={PageNames.LOGIN} />
          </LoginFormHeader>
          <LoginFormContainer>
-            <Typography variant="h1">Sing in</Typography>
+            <Typography variant="h1">{t('pages.login.title')}</Typography>
             <form onSubmit={handleSubmit(onSubmit)}>
                <Controller
                   name="email"
@@ -116,7 +119,7 @@ const Login = () => {
                   defaultValue=""
                   render={({ field }) => (
                      <FormInput
-                        label="Email"
+                        label={t('common.email')}
                         variant="outlined"
                         {...field}
                         error={!!errors?.email}
@@ -130,7 +133,7 @@ const Login = () => {
                   defaultValue=""
                   render={({ field }) => (
                      <FormInput
-                        label="Password"
+                        label={t('common.password')}
                         variant="outlined"
                         {...field}
                         error={!!errors?.password}
@@ -153,15 +156,17 @@ const Login = () => {
                   variant="body2"
                   onClick={handleForgotPassClick}
                >
-                  Forgot your password?
+                  {t('pages.login.forgotPass')}
                </ForgotPasswordContainer>
 
                <SubmitBtn type="submit" disabled={disabledSubmitBtn}>
-                  Log in
+                  {t('pages.login.btn')}
                </SubmitBtn>
                <HowToBeyondContainer variant="body2">
-                  How to Beyond?
-                  <span onClick={handleSignUpClick}>Create an account</span>
+                  {t('pages.login.howTo')}
+                  <span onClick={handleSignUpClick}>
+                     {t('pages.login.createAccount')}
+                  </span>
                </HowToBeyondContainer>
             </form>
          </LoginFormContainer>

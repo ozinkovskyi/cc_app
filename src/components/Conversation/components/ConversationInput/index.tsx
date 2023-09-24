@@ -13,6 +13,7 @@ import { SendBtn, SendBtnIco } from '../ConversationContent/styles'
 import { useAppDispatch, useAppSelector } from '../../../../hooks'
 import { InteractionEvents } from '../../../../models/analitycs'
 import React, { ChangeEvent, useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { shallowEqual } from 'react-redux'
 import { CustomInput } from './styles'
 
@@ -21,6 +22,7 @@ const ConversationInput: React.FC = () => {
    const conversationId = useAppSelector(selectedConversationId, shallowEqual)
    const isSearchBar: boolean = useAppSelector(getIsSearchBar, shallowEqual)
    const dispatch = useAppDispatch()
+   const { t } = useTranslation()
 
    useEffect(() => {
       if (conversationId) {
@@ -67,7 +69,7 @@ const ConversationInput: React.FC = () => {
       <>
          <CustomInput
             disableUnderline
-            placeholder="Write a message…"
+            placeholder={t('conversation.placeholder')}
             value={messageContent}
             onChange={handleMessageChange}
             onKeyDown={handleKeyDown}

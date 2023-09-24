@@ -1,4 +1,4 @@
-import { LanguageLabelContainer } from './styles'
+import { LanguageLabelContainer, LanguageLabelSubtitle } from './styles'
 import { Typography } from '@mui/material'
 import React from 'react'
 
@@ -15,9 +15,9 @@ const LanguageLabel: React.FC<LanguageLabelProps> = ({
    return (
       <LanguageLabelContainer>
          <Typography variant={'body1'}>{title}</Typography>
-         <Typography variant={'body2'} sx={{ fontSize: '12px' }}>
+         <LanguageLabelSubtitle variant={'body2'} rtl={rtl}>
             {subtitle}
-         </Typography>
+         </LanguageLabelSubtitle>
       </LanguageLabelContainer>
    )
 }

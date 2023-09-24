@@ -13,6 +13,7 @@ import { FormInput } from '../../../common/FormInput'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { Controller, useForm } from 'react-hook-form'
 import React, { useCallback, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
 import * as Yup from 'yup'
@@ -28,6 +29,7 @@ const validationSchema = Yup.object({
 })
 
 const ProfileForm: React.FC = () => {
+   const { t } = useTranslation()
    const dispatch = useAppDispatch()
    const { username, bio } = useAppSelector(selectProfile, shallowEqual)
    const {
@@ -80,8 +82,8 @@ const ProfileForm: React.FC = () => {
                render={({ field }) => (
                   <FormInput
                      {...field}
-                     placeholder="Name"
-                     label="Name"
+                     placeholder={t('common.name')}
+                     label={t('common.name')}
                      error={!!errors.username}
                      helperText={errors.username?.message || ''}
                      multiline
@@ -96,8 +98,8 @@ const ProfileForm: React.FC = () => {
                render={({ field }) => (
                   <FormInput
                      {...field}
-                     placeholder="Bio"
-                     label="Bio (optional)"
+                     placeholder={t('profile.bio')}
+                     label={t('profile.bio_optional')}
                      error={!!errors.bio}
                      helperText={errors.bio?.message || ''}
                      multiline
@@ -108,16 +110,11 @@ const ProfileForm: React.FC = () => {
             />
             <ProfileBtnWrapper>
                <ProfileBtn type="submit" disabled={disabled}>
-                  <Typography variant="button">update</Typography>
+                  <Typography variant="button">{t('common.update')}</Typography>
                </ProfileBtn>
             </ProfileBtnWrapper>
             <ProfileFormDescriptionContainer>
-               <Typography variant="body2">
-                  Within your bio, kindly share what you'd like your
-                  conversation partner to learn about you. This will aid in
-                  delivering responses that are better tailored and more precise
-                  to your needs.
-               </Typography>
+               <Typography variant="body2">{t('profile.bio_hint')}</Typography>
             </ProfileFormDescriptionContainer>
          </ProfileFormContainer>
       </form>

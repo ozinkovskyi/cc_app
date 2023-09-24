@@ -2,8 +2,6 @@ import {
    DeleteConversation,
    DeleteConversationBtnWrapper,
    DeleteConversationModalContainer,
-   CloseBtn,
-   CloseIco,
    CancelConversation,
    DeleteConversationText,
 } from './styles'
@@ -21,8 +19,9 @@ import { InteractionEvents } from '../../../models/analitycs'
 import { IGlobalState } from '../../../models/storeModels'
 import { ModalLine } from '../common/styles'
 import { Typography } from '@mui/material'
+
+import { useTranslation } from 'react-i18next'
 import { shallowEqual } from 'react-redux'
-import React from 'react'
 
 const DeleteConversationModal = () => {
    const modal = useAppSelector(
@@ -45,7 +44,7 @@ const DeleteConversationModal = () => {
       },
    }
    const dispatch = useAppDispatch()
-
+   const { t } = useTranslation()
    const handleClose = () => {
       dispatch(closeModal())
    }
@@ -74,7 +73,7 @@ const DeleteConversationModal = () => {
          <DeleteConversationBtnWrapper>
             <CancelConversation>
                <Typography variant="button" onClick={handleClose}>
-                  CANCEL
+                  {t('common.cancel')}
                </Typography>
             </CancelConversation>
             <DeleteConversation>
@@ -82,7 +81,7 @@ const DeleteConversationModal = () => {
                   variant="button"
                   onClick={deleteConversationById}
                >
-                  DELETE
+                  {t('common.delete')}
                </DeleteConversationText>
             </DeleteConversation>
          </DeleteConversationBtnWrapper>

@@ -10,6 +10,7 @@ import { useAppDispatch, useAppSelector } from '../../../hooks'
 import { closeModal } from '../../../store/slices/modalSlice'
 import { InteractionEvents } from '../../../models/analitycs'
 import { IGlobalState } from '../../../models/storeModels'
+import { useTranslation } from 'react-i18next'
 import { ModalLine } from '../common/styles'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
@@ -21,6 +22,7 @@ const DeleteMessageModal = () => {
       shallowEqual
    )
    const dispatch = useAppDispatch()
+   const { t } = useTranslation()
 
    const handleClose = () => {
       dispatch(closeModal())
@@ -42,11 +44,13 @@ const DeleteMessageModal = () => {
          <DeleteMessageBtnWrapper>
             <CancelMessageBtn>
                <Typography variant="button" onClick={handleClose}>
-                  CANCEL
+                  {t('common.cancel')}
                </Typography>
             </CancelMessageBtn>
             <DeleteMessageBtn onClick={handleClick}>
-               <DeleteMessageText variant="button">DELETE</DeleteMessageText>
+               <DeleteMessageText variant="button">
+                  {t('common.delete')}
+               </DeleteMessageText>
             </DeleteMessageBtn>
          </DeleteMessageBtnWrapper>
       </DeleteMessageModalContainer>

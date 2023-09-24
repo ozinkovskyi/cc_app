@@ -1,8 +1,10 @@
 import { StyledEngineProvider, ThemeProvider } from '@mui/material/styles'
 import useSessionTimer from './hooks/Analitycs/useSessionTimer'
+import { I18nextProvider } from 'react-i18next'
 import GlobalModal from './components/Modals'
 import Analytics from './utils/analytics'
 import { Provider } from 'react-redux'
+import i18n from './utils/i18n/i18n'
 import { styled } from '@mui/system'
 import { Box } from '@mui/material'
 import AppRouter from './router'
@@ -40,7 +42,9 @@ const App: React.FC = () => {
          <Provider store={store}>
             <StyledEngineProvider injectFirst>
                <ThemeProvider theme={theme}>
-                  <Main />
+                  <I18nextProvider i18n={i18n} defaultNS={'translation'}>
+                     <Main />
+                  </I18nextProvider>
                </ThemeProvider>
             </StyledEngineProvider>
          </Provider>

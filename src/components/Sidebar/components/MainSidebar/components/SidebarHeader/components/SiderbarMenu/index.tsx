@@ -15,6 +15,7 @@ import { useAppDispatch } from '../../../../../../../../hooks'
 import React, { ReactElement, useState } from 'react'
 import SidebarMenuItem from '../SidebarMenuItem'
 import { SidebarMenuContainer } from './styles'
+import { useTranslation } from 'react-i18next'
 import { IconButton } from '@mui/material'
 import { MenuIco } from '../../styles'
 
@@ -27,6 +28,7 @@ export interface IMenuItem {
 const SidebarMenu = () => {
    const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
    const dispatch = useAppDispatch()
+   const { t } = useTranslation()
 
    const handleLogout = async () => {
       try {
@@ -59,8 +61,8 @@ const SidebarMenu = () => {
             open: true,
             type: ModalTypes.BUG_REPORT,
             modalBody: {
-               title: 'Report bug',
-               children: 'Please detail your problem or provide feedback.',
+               title: t('modals.report_bug.title'),
+               children: t('modals.report_bug.subtitle'),
             },
          })
       )
@@ -70,17 +72,17 @@ const SidebarMenu = () => {
    const menuSchema: IMenuItem[] = [
       {
          icon: <ProfileIco />,
-         text: 'Settings',
+         text: t('context_menu.settings'),
          onClick: handleOpenSettings,
       },
       {
          icon: <BugReportIco />,
-         text: 'Report Bug',
+         text: t('context_menu.report_bug'),
          onClick: handleBugReportModal,
       },
       {
          icon: <ExitIco />,
-         text: 'Logout',
+         text: t('context_menu.logout'),
          onClick: handleLogout,
       },
    ]

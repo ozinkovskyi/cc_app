@@ -19,6 +19,7 @@ import { IMessage } from '../../models/storeModels/IMessage'
 import { useAppDispatch, useAppSelector } from '../../hooks'
 import { HomeContext } from '../../pages/Home/HomeContext'
 import { SearchEvents } from '../../models/analitycs'
+import { useTranslation } from 'react-i18next'
 import { IconButton } from '@mui/material'
 import { shallowEqual } from 'react-redux'
 import { useSpring } from 'react-spring'
@@ -35,6 +36,7 @@ const SearchBar: React.FC = () => {
       left: isSearchBar ? '0%' : '-5%',
    })
    const dispatch = useAppDispatch()
+   const { t } = useTranslation()
 
    useEffect(() => {
       if (isSearchBar && inputRef.current) {
@@ -64,7 +66,7 @@ const SearchBar: React.FC = () => {
             <SearchInput
                onChange={handleMessageSearch}
                disableUnderline
-               placeholder="Search"
+               placeholder={t('common.search')}
                value={searchText}
                inputRef={inputRef}
             />
@@ -72,8 +74,8 @@ const SearchBar: React.FC = () => {
          <SearchBarContentContainer>
             <CountContainer variant={'body2'}>
                {filteredMessageList.length && searchText
-                  ? `${filteredMessageList.length} messages found`
-                  : 'No messages found'}
+                  ? `${filteredMessageList.length} ${t('search.found')}`
+                  : t('search.empty')}
             </CountContainer>
             {searchText &&
                filteredMessageList.map((msg) => (

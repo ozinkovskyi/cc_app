@@ -11,6 +11,7 @@ import { DeleteIco, MoreIco, MoreMenuContainer } from './styles'
 import { useAppDispatch } from '../../../../../../../hooks'
 import { SearchIco } from '../ConversationSearch/styles'
 import { device } from '../../../../../../../theme'
+import { useTranslation } from 'react-i18next'
 import { useMediaQuery } from '@mui/material'
 import { IconButton } from '@mui/material'
 import MoreMenuItem from './MoreMenuItem'
@@ -19,6 +20,7 @@ import React, { useState } from 'react'
 const MoreMenu = () => {
    const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
    const dispatch = useAppDispatch()
+   const { t } = useTranslation()
    const isShow = useMediaQuery(`${device.sm.max}`)
 
    const handleOpen = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -39,7 +41,7 @@ const MoreMenu = () => {
             open: true,
             type: ModalTypes.DELETE_CONVERSATION,
             modalBody: {
-               title: 'Are you sure to want to delete this conversation?',
+               title: t('modals.delete_conversation.subtitle'),
                children: null,
             },
          })
@@ -57,14 +59,14 @@ const MoreMenu = () => {
          ? [
               {
                  icon: <SearchIco />,
-                 text: 'Search',
+                 text: t('context_menu.search'),
                  onClick: handleToggleSearch,
               },
            ]
          : []),
       {
          icon: <DeleteIco />,
-         text: 'Delete chat',
+         text: t('context_menu.delete_chat'),
          onClick: handleDeleteModal,
       },
    ]

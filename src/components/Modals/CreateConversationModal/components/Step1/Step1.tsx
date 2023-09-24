@@ -11,9 +11,9 @@ import React, { useCallback, useEffect, useRef } from 'react'
 import { FormInput } from '../../../../common/FormInput'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { Controller, useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import { Typography } from '@mui/material'
 import * as Yup from 'yup'
-
 interface Props {
    callback: React.Dispatch<React.SetStateAction<number>>
    setError: React.Dispatch<React.SetStateAction<string | null>>
@@ -33,7 +33,7 @@ const validationSchema = Yup.object().shape({
 
 const Step1: React.FC<Props> = ({ callback, setError }: Props) => {
    const inputRef = useRef<HTMLInputElement>(null)
-
+   const { t } = useTranslation()
    const {
       control,
       handleSubmit,
@@ -87,8 +87,8 @@ const Step1: React.FC<Props> = ({ callback, setError }: Props) => {
                   <FormInput
                      {...field}
                      required
-                     placeholder={'Name'}
-                     label={'Name'}
+                     placeholder={t('common.name')}
+                     label={t('common.name')}
                      inputRef={inputRef}
                      error={!!errors.name}
                      helperText={errors?.name ? errors?.name?.message : ''}
@@ -102,8 +102,8 @@ const Step1: React.FC<Props> = ({ callback, setError }: Props) => {
                render={({ field }) => (
                   <FormInput
                      {...field}
-                     placeholder={'Description (optional)'}
-                     label={'Description (optional)'}
+                     placeholder={t('common.description_optional')}
+                     label={t('common.description_optional')}
                      inputRef={inputRef}
                      error={!!errors.description}
                      helperText={
@@ -117,12 +117,12 @@ const Step1: React.FC<Props> = ({ callback, setError }: Props) => {
             />
             <DescriptionHintContainer>
                <Typography variant="body2" sx={{ fontSize: '12px' }}>
-                  For optimal search results, please provide a description
+                  {t('modals.create_interlocutor.description_hint')}
                </Typography>
             </DescriptionHintContainer>
             <ConversationCreateBtnWrapper>
                <ConversationCreateBtn type="submit" disabled={disabled}>
-                  <Typography variant="button">check</Typography>
+                  <Typography variant="button">{t('common.check')}</Typography>
                </ConversationCreateBtn>
             </ConversationCreateBtnWrapper>
          </ConversationInputWrapper>

@@ -10,6 +10,7 @@ import React, { useCallback, useEffect, useRef } from 'react'
 import { FormInput } from '../../../../common/FormInput'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { Controller, useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import { Typography } from '@mui/material'
 import * as Yup from 'yup'
 
@@ -18,19 +19,20 @@ interface FormFields {
    description: string
 }
 
-const validationSchema = Yup.object().shape({
-   title: Yup.string()
-      .max(80, 'Title can be at most 80 characters.')
-      .required('This field is required.'),
-   description: Yup.string().required('This field is required.'),
-})
-
 interface Props {
    callback: React.Dispatch<React.SetStateAction<number>>
 }
 
 const BugReportModalForm: React.FC<Props> = ({ callback }) => {
    const inputRef = useRef<HTMLInputElement>(null)
+   const { t } = useTranslation()
+
+   const validationSchema = Yup.object().shape({
+      title: Yup.string()
+         .max(80, t('validation_messages.titleMaxLength', { count: 80 }))
+         .required(t('validation_messages.required')),
+      description: Yup.string().required(t('validation_messages.required')),
+   })
 
    const {
       control,
@@ -93,8 +95,8 @@ const BugReportModalForm: React.FC<Props> = ({ callback }) => {
                render={({ field }) => (
                   <FormInput
                      {...field}
-                     placeholder={'Type in the main subject of your report...'}
-                     label={'title'}
+                     placeholder={t('modals.report_bug.title_placeholder')}
+                     label={t('common.title')}
                      inputRef={inputRef}
                      error={!!errors.title}
                      helperText={errors?.title ? errors?.title?.message : ''}
@@ -110,10 +112,8 @@ const BugReportModalForm: React.FC<Props> = ({ callback }) => {
                render={({ field }) => (
                   <FormInput
                      {...field}
-                     placeholder={
-                        'Enter a detailed overview of the report contents...'
-                     }
-                     label={'description'}
+                     placeholder={t('modals.report_bug.subtitle_placeholder')}
+                     label={t('common.description')}
                      inputRef={inputRef}
                      error={!!errors.description}
                      helperText={
@@ -128,7 +128,7 @@ const BugReportModalForm: React.FC<Props> = ({ callback }) => {
 
             <BugReportBtnWrapper>
                <BugReportBtn type="submit" disabled={disabled}>
-                  <Typography variant="button">send</Typography>
+                  <Typography variant="button">{t('common.send')}</Typography>
                </BugReportBtn>
             </BugReportBtnWrapper>
          </BugReportInputWrapper>

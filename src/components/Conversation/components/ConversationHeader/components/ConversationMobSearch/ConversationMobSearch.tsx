@@ -11,9 +11,11 @@ import { SearchEvents } from '../../../../../../models/analitycs'
 import React, { ChangeEvent, useEffect, useRef } from 'react'
 import { ArrowWrapper, BackArrow } from '../../styles'
 import { InputAdornment } from '@mui/material'
+import { useTranslation } from 'react-i18next'
 import { shallowEqual } from 'react-redux'
 
 const ConversationMobSearch = () => {
+   const { t } = useTranslation()
    const dispatch = useAppDispatch()
    const inputRef = useRef<HTMLInputElement>(null)
    const searchText: string = useAppSelector(selectSearchText, shallowEqual)
@@ -43,7 +45,7 @@ const ConversationMobSearch = () => {
          <SearchInput
             onChange={handleMessageSearch}
             disableUnderline
-            placeholder="Search"
+            placeholder={t('common.search')}
             value={searchText}
             inputRef={inputRef}
             startAdornment={

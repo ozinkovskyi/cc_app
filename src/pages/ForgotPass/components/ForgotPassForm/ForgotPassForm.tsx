@@ -8,6 +8,7 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import { SubmitBtn } from '../../../SignUp/styles'
 import { useAppSelector } from '../../../../hooks'
 import { ForgotPassFormContainer } from './styles'
+import { useTranslation } from 'react-i18next'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
 import * as Yup from 'yup'
@@ -21,14 +22,15 @@ interface IFormInput {
    email: string
 }
 
-const validationSchema = Yup.object().shape({
-   email: Yup.string()
-      .email('Invalid email format')
-      .required('Email is required'),
-})
-
 const ForgotPassForm = ({ callback }: ForgotPassFormParams) => {
    const user = useAppSelector(selectUser, shallowEqual) as IUser
+   const { t } = useTranslation()
+
+   const validationSchema = Yup.object().shape({
+      email: Yup.string()
+         .email(t('validation_messages.invalidEmailFormat'))
+         .required(t('validation_messages.required')),
+   })
 
    const {
       handleSubmit,
@@ -56,9 +58,9 @@ const ForgotPassForm = ({ callback }: ForgotPassFormParams) => {
 
    return (
       <ForgotPassFormContainer>
-         <Typography variant="h1">Reset password</Typography>
+         <Typography variant="h1">{t('pages.forgot_pass.title')}</Typography>
          <Typography variant="body2">
-            Enter your email, and we'll send a link for password reset
+            {t('pages.forgot_pass.subtitle')}
          </Typography>
          <form onSubmit={handleSubmit(onSubmit)}>
             <Controller
@@ -67,7 +69,7 @@ const ForgotPassForm = ({ callback }: ForgotPassFormParams) => {
                defaultValue=""
                render={({ field }) => (
                   <FormInput
-                     label="Email"
+                     label={t('common.email')}
                      variant="outlined"
                      {...field}
                      error={!!errors?.email}
@@ -76,7 +78,7 @@ const ForgotPassForm = ({ callback }: ForgotPassFormParams) => {
                )}
             />
             <SubmitBtn type="submit" disabled={disabledSubmitBtn}>
-               Send link
+               {t('pages.forgot_pass.btn')}
             </SubmitBtn>
          </form>
       </ForgotPassFormContainer>

@@ -23,6 +23,7 @@ import { ModalTypes } from '../../models/storeModels/IModal'
 import { useAppDispatch, useAppSelector } from '../../hooks'
 import { InteractionEvents } from '../../models/analitycs'
 import { openModal } from '../../store/slices/modalSlice'
+import { useTranslation } from 'react-i18next'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
 
@@ -51,6 +52,7 @@ const MessageComponent = forwardRef<HTMLDivElement, MessageProps>(
       )
       const searchText: string = useAppSelector(selectSearchText, shallowEqual)
       const dispatch = useAppDispatch()
+      const { t } = useTranslation()
       const shiftDate = getShiftDate(content.length)
 
       const handleDelete = useCallback(() => {
@@ -78,8 +80,8 @@ const MessageComponent = forwardRef<HTMLDivElement, MessageProps>(
                type: ModalTypes.DELETE_MESSAGE,
                onClick: handleDelete,
                modalBody: {
-                  title: 'Delete Message',
-                  children: 'Are you sure you want to delete this message?',
+                  title: t('modals.delete_message.title'),
+                  children: t('modals.delete_message.subtitle'),
                },
             })
          )
@@ -118,12 +120,12 @@ const MessageComponent = forwardRef<HTMLDivElement, MessageProps>(
       const menuSchema: IMenuItem[] = [
          {
             icon: <CopyIco />,
-            text: 'Copy',
+            text: t('context_menu.copy'),
             onClick: handleCopy,
          },
          {
             icon: <DeleteIco />,
-            text: 'Delete',
+            text: t('context_menu.delete'),
             onClick: handleDeleteModal,
          },
       ]

@@ -8,17 +8,19 @@ interface LanguageListItemProps {
    native: string
    code: string
    rtl: boolean
+   onClick: () => void
 }
 const LanguageListItem: React.FC<LanguageListItemProps> = ({
    label,
    native,
    code,
    rtl,
+   onClick,
 }) => {
    const theme: any = useTheme()
 
    return (
-      <LanguageFormWrapper>
+      <LanguageFormWrapper onClick={onClick}>
          <LanguageFormControlLabel
             key={label}
             value={code}

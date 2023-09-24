@@ -6,11 +6,13 @@ import Analytics from '../../../../../../services/analyticsService'
 import { UserEvents } from '../../../../../../models/analitycs'
 import SettingsMoreMenuItem from './SettingsMoreMenuItem'
 import { useAppDispatch } from '../../../../../../hooks'
+import { useTranslation } from 'react-i18next'
 import { IconButton } from '@mui/material'
 import { useState } from 'react'
 
 const SettingsMoreMenu = () => {
    const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
+   const { t } = useTranslation()
    const dispatch = useAppDispatch()
 
    const handleLogout = async () => {
@@ -39,7 +41,7 @@ const SettingsMoreMenu = () => {
    const menuSchema: IMenuItem[] = [
       {
          icon: <LogoutIco />,
-         text: 'Logout',
+         text: t('context_menu.logout'),
          onClick: handleLogout,
       },
    ]

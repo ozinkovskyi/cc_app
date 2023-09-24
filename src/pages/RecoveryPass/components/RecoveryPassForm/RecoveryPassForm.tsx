@@ -8,6 +8,7 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import { RecoveryPassFormContainer } from './styles'
 import { SubmitBtn } from '../../../SignUp/styles'
 import { useAppSelector } from '../../../../hooks'
+import { useTranslation } from 'react-i18next'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
 import * as Yup from 'yup'
@@ -24,22 +25,20 @@ interface RecoveryPassFormParams {
 
 const RecoveryPassForm = ({ callback }: RecoveryPassFormParams) => {
    const user = useAppSelector(selectUser, shallowEqual) as IUser
+   const { t } = useTranslation()
 
    const validationSchema = Yup.object().shape({
       newPass: Yup.string()
-         .min(8, 'Password must be at least 8 characters')
-         .required('New Password is required')
-         .matches(
-            /[A-Z]/,
-            'Password must contain at least one uppercase letter'
-         )
-         .matches(
-            /[^a-zA-Z0-9]/,
-            'Password must contain at least one special character'
-         ),
+         .min(8, t('validation_messages.passLength', { count: 8 }))
+         .required(t('validation_messages.required'))
+         .matches(/[A-Z]/, t('validation_messages.passUppercase'))
+         .matches(/[^a-zA-Z0-9]/, t('validation_messages.passSpecialChar')),
       confirmNewPass: Yup.string()
-         .oneOf([Yup.ref('newPass'), undefined], 'Passwords must match')
-         .required('Confirm Password is required'),
+         .oneOf(
+            [Yup.ref('newPass'), undefined],
+            t('validation_messages.matchPass')
+         )
+         .required(t('validation_messages.confirmPass')),
    })
 
    const {
@@ -62,9 +61,9 @@ const RecoveryPassForm = ({ callback }: RecoveryPassFormParams) => {
 
    return (
       <RecoveryPassFormContainer>
-         <Typography variant="h1">Reset Password</Typography>
+         <Typography variant="h1">{t('pages.recovery_pass.title')}</Typography>
          <Typography variant="body2">
-            Enter your email, and we'll send a link for password reset
+            {t('pages.recovery_pass.subtitle')}
          </Typography>
          <form onSubmit={handleSubmit(onSubmit)}>
             <Controller
@@ -73,7 +72,7 @@ const RecoveryPassForm = ({ callback }: RecoveryPassFormParams) => {
                defaultValue=""
                render={({ field }) => (
                   <FormInput
-                     label="New Password"
+                     label={t('pages.recovery_pass.new_pass')}
                      variant="outlined"
                      type="password"
                      {...field}
@@ -90,7 +89,7 @@ const RecoveryPassForm = ({ callback }: RecoveryPassFormParams) => {
                defaultValue=""
                render={({ field }) => (
                   <FormInput
-                     label="Confirm Password"
+                     label={t('pages.recovery_pass.confirm_pass')}
                      variant="outlined"
                      type="password"
                      {...field}
@@ -104,7 +103,7 @@ const RecoveryPassForm = ({ callback }: RecoveryPassFormParams) => {
                )}
             />
             <SubmitBtn type="submit" disabled={disabledSubmitBtn}>
-               Save New Password
+               {t('pages.recovery_pass.btn')}
             </SubmitBtn>
          </form>
       </RecoveryPassFormContainer>

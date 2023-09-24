@@ -7,6 +7,7 @@ import { openModal } from '../../../../../../store/slices/modalSlice'
 import { CreateConversationBtnContainer, CreateIco } from './styles'
 import useDeviceType from '../../../../../../hooks/useDeviceType'
 import { useAppDispatch } from '../../../../../../hooks'
+import { useTranslation } from 'react-i18next'
 import { useSpring } from 'react-spring'
 import React from 'react'
 
@@ -16,6 +17,7 @@ interface CreateConversationBtnProps {
 const CreateConversationBtn: React.FC<CreateConversationBtnProps> = ({
    isHover,
 }) => {
+   const { t } = useTranslation()
    const dispatch = useAppDispatch()
    const { isTouchDevice } = useDeviceType()
    const shouldDisplay = isTouchDevice || isHover
@@ -33,9 +35,8 @@ const CreateConversationBtn: React.FC<CreateConversationBtnProps> = ({
             open: true,
             type: ModalTypes.CREATE_CONVERSATION,
             modalBody: {
-               title: 'Choose your interlocutor',
-               children:
-                  'Please enter the first and last name or nickname of the person with whom you want to communicate',
+               title: t('modals.create_interlocutor.title'),
+               children: t('modals.create_interlocutor.subtitle'),
             },
          })
       )
