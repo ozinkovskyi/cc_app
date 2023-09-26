@@ -59,6 +59,11 @@ const translation = {
          confirm_pass: '비밀번호 확인',
          btn: '새 비밀번호 저장',
       },
+      unavailable: {
+         title: '이 페이지를 사용할 수 없습니다',
+         subtitle: '죄송합니다, 이곳에 접근할 수 없습니다',
+         btn: '홈',
+      },
       dashboard: {},
    },
    modals: {

@@ -61,6 +61,11 @@ const translation = {
          confirm_pass: 'Şifreyi onayla',
          btn: 'Yeni Şifreyi Kaydet',
       },
+      unavailable: {
+         title: 'Bu sayfa mevcut değil',
+         subtitle: 'Üzgünüz, buna erişemezsiniz',
+         btn: 'Ana Sayfa',
+      },
       dashboard: {},
    },
    modals: {

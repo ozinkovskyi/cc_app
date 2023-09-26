@@ -61,6 +61,11 @@ const translation = {
          confirm_pass: 'تایید رمز عبور',
          btn: 'ذخیره رمز عبور جدید',
       },
+      unavailable: {
+         title: 'این صفحه در دسترس نیست',
+         subtitle: 'متاسفانه، شما نمی‌توانید به این دسترسی داشته باشید',
+         btn: 'خانه',
+      },
       dashboard: {},
    },
    modals: {

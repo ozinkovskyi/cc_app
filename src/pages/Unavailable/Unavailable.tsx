@@ -8,22 +8,26 @@ import DashboardHeader from '../Dashboard/components/DashboardHeader'
 import { isAuthenticated } from '../../services/authService'
 import { ROUTES } from '../../models/router/IRoute'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { Typography } from '@mui/material'
 import React from 'react'
 
 const Unavailable: React.FC = () => {
    const navigate = useNavigate()
    const isAuth = isAuthenticated()
+   const { t } = useTranslation()
 
    return (
       <UnavailableContainer>
          {!isAuth && <DashboardHeader />}
          <UnavailableContent>
-            <Typography variant="h2">This page isn't available</Typography>
+            <Typography variant="h2">{t('pages.unavailable.title')}</Typography>
             <UnavailableContentSubtitle variant="h4">
-               Sorry, you can't access this
+               {t('pages.unavailable.subtitle')}
             </UnavailableContentSubtitle>
-            <HomeBtn onClick={() => navigate(ROUTES.HOME)}>Home</HomeBtn>
+            <HomeBtn onClick={() => navigate(ROUTES.HOME)}>
+               {t('pages.unavailable.btn')}
+            </HomeBtn>
          </UnavailableContent>
       </UnavailableContainer>
    )

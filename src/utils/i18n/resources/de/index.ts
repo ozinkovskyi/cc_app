@@ -61,6 +61,11 @@ const translation = {
          confirm_pass: 'Passwort bestätigen',
          btn: 'Neues Passwort speichern',
       },
+      unavailable: {
+         title: 'Diese Seite ist nicht verfügbar',
+         subtitle: 'Entschuldigung, Sie können darauf nicht zugreifen',
+         btn: 'Start',
+      },
       dashboard: {},
    },
    modals: {

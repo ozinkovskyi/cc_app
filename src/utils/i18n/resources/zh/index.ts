@@ -58,6 +58,11 @@ const translation = {
          confirm_pass: '确认密码',
          btn: '保存新密码',
       },
+      unavailable: {
+         title: '此页面不可用',
+         subtitle: '对不起，您无法访问此内容',
+         btn: '首页',
+      },
       dashboard: {},
    },
    modals: {

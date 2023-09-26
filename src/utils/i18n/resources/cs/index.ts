@@ -61,6 +61,11 @@ const translation = {
          confirm_pass: 'Potvrdit heslo',
          btn: 'Uložit nové heslo',
       },
+      unavailable: {
+         title: 'Tato stránka není dostupná',
+         subtitle: 'Omlouváme se, nemůžete přistupovat',
+         btn: 'Domů',
+      },
       dashboard: {},
    },
    modals: {

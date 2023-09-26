@@ -61,6 +61,11 @@ const translation = {
          confirm_pass: 'تأكيد كلمة المرور',
          btn: 'حفظ كلمة المرور الجديدة',
       },
+      unavailable: {
+         title: 'هذه الصفحة غير متوفرة',
+         subtitle: 'عذرًا، لا يمكنك الوصول إلى هذا',
+         btn: 'الرئيسية',
+      },
       dashboard: {},
       modals: {
          create_interlocutor: {

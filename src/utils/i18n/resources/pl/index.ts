@@ -61,6 +61,11 @@ const translation = {
          confirm_pass: 'Potwierdź hasło',
          btn: 'Zapisz nowe hasło',
       },
+      unavailable: {
+         title: 'Ta strona jest niedostępna',
+         subtitle: 'Przykro nam, nie możesz uzyskać dostępu do tego',
+         btn: 'Strona główna',
+      },
       dashboard: {},
    },
    modals: {

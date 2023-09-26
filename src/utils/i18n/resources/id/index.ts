@@ -61,6 +61,11 @@ const translation = {
          confirm_pass: 'Konfirmasi kata sandi',
          btn: 'Simpan Kata Sandi Baru',
       },
+      unavailable: {
+         title: 'Halaman ini tidak tersedia',
+         subtitle: 'Maaf, Anda tidak dapat mengakses ini',
+         btn: 'Beranda',
+      },
       dashboard: {},
    },
    modals: {

@@ -61,6 +61,11 @@ const translation = {
          confirm_pass: 'パスワードの確認',
          btn: '新しいパスワードを保存',
       },
+      unavailable: {
+         title: 'このページは利用できません',
+         subtitle: '申し訳ございません、これにアクセスすることはできません',
+         btn: 'ホーム',
+      },
       dashboard: {},
    },
    modals: {

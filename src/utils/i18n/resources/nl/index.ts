@@ -61,6 +61,11 @@ const translation = {
          confirm_pass: 'Bevestig wachtwoord',
          btn: 'Nieuw wachtwoord opslaan',
       },
+      unavailable: {
+         title: 'Deze pagina is niet beschikbaar',
+         subtitle: 'Sorry, je kunt dit niet bereiken',
+         btn: 'Startpagina',
+      },
       dashboard: {},
    },
    modals: {
