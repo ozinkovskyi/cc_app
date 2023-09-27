@@ -5,7 +5,10 @@ import {
    SecurityIco,
    SettingsListContainer,
 } from './styles'
-import { toggleLanguage } from '../../../../store/slices/settingsSlice'
+import {
+   toggleLanguage,
+   togglePrivacy,
+} from '../../../../store/slices/settingsSlice'
 import { ModalTypes } from '../../../../models/storeModels/IModal'
 import { openModal } from '../../../../store/slices/modalSlice'
 import SettingsListItem from './components/SettingsListItem'
@@ -38,7 +41,7 @@ const SettingsList = () => {
       {
          icon: <SecurityIco />,
          text: t('settings.privacy_and_security'),
-         onClick: () => null,
+         onClick: () => dispatch(togglePrivacy(true)),
       },
       {
          icon: <LanguageIco />,

@@ -108,6 +108,10 @@ const translation = {
       bio_hint:
          "Within your bio, kindly share what you'd like your conversation partner to learn about you. This will aid in delivering responses that are better tailored and more precise to your needs.",
    },
+   privacy: {
+      change_pass: 'Change password',
+      MFA: 'Two-step verification',
+   },
    validation_messages: {
       required: 'This field is required.',
       titleMaxLength: 'Title can be at most {{count}} characters.',

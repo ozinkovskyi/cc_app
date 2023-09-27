@@ -1,5 +1,6 @@
 import {
    getIsLanguage,
+   getIsPrivacy,
    getIsProfile,
    getIsSettings,
 } from '../../../../store/slices/settingsSlice'
@@ -14,6 +15,7 @@ import { useSpring } from 'react-spring'
 import React, { useRef } from 'react'
 
 const MainSettings = React.memo(() => {
+   const isPrivacy: boolean = useAppSelector(getIsPrivacy, shallowEqual)
    const isProfile: boolean = useAppSelector(getIsProfile, shallowEqual)
    const isSettings: boolean = useAppSelector(getIsSettings, shallowEqual)
    const isLanguage: boolean = useAppSelector(getIsLanguage, shallowEqual)
@@ -26,7 +28,7 @@ const MainSettings = React.memo(() => {
 
    return (
       <MainSettingsContainer
-         hidden={!isSettings || isProfile || isLanguage}
+         hidden={!isSettings || isProfile || isLanguage || isPrivacy}
          style={animation}
       >
          <SettingsHeader />
