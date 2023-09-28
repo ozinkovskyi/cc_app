@@ -3,4 +3,6 @@ export interface ISettingsState {
    isProfile: boolean
    isLanguage: boolean
    isPrivacy: boolean
+   isChangePass: boolean
+   isMFA: boolean
 }

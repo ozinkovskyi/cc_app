@@ -2,6 +2,7 @@ import { SignUpBtn } from '../Dashboard/components/DashboardHeader/styles'
 import { PrivacyPolicyContainer } from '../SignUp/styles'
 import { styled } from '@mui/system'
 import { Box } from '@mui/material'
+
 export const LoginFormWrapper = styled(Box)`
    cursor: default;
    display: flex;
@@ -44,6 +45,7 @@ export const ForgotPasswordContainer = styled(PrivacyPolicyContainer)`
    text-align: center;
    margin: 32px 0;
    cursor: pointer;
+
    &:hover {
       color: ${({ theme }) => theme.palette.white.primary};
    }
@@ -51,6 +53,7 @@ export const ForgotPasswordContainer = styled(PrivacyPolicyContainer)`
 
 export const HowToBeyondContainer = styled(PrivacyPolicyContainer)`
    font-weight: 700;
+
    span {
       margin: 0 4px;
       cursor: pointer;

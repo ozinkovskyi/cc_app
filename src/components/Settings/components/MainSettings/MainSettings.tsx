@@ -1,5 +1,7 @@
 import {
+   getIsChangePass,
    getIsLanguage,
+   getIsMFA,
    getIsPrivacy,
    getIsProfile,
    getIsSettings,
@@ -15,6 +17,8 @@ import { useSpring } from 'react-spring'
 import React, { useRef } from 'react'
 
 const MainSettings = React.memo(() => {
+   const isMFA: boolean = useAppSelector(getIsMFA, shallowEqual)
+   const isChangePass: boolean = useAppSelector(getIsChangePass, shallowEqual)
    const isPrivacy: boolean = useAppSelector(getIsPrivacy, shallowEqual)
    const isProfile: boolean = useAppSelector(getIsProfile, shallowEqual)
    const isSettings: boolean = useAppSelector(getIsSettings, shallowEqual)
@@ -25,12 +29,16 @@ const MainSettings = React.memo(() => {
    const animation = useSpring({
       transform: isSettings ? 'translateX(0%)' : 'translateX(100%)',
    })
+   const hidden =
+      !isSettings ||
+      isProfile ||
+      isLanguage ||
+      isPrivacy ||
+      isChangePass ||
+      isMFA
 
    return (
-      <MainSettingsContainer
-         hidden={!isSettings || isProfile || isLanguage || isPrivacy}
-         style={animation}
-      >
+      <MainSettingsContainer hidden={hidden} style={animation}>
          <SettingsHeader />
          <ScrollMainSettingsContainer canScroll={canScroll} ref={containerRef}>
             <SettingsContent />

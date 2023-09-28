@@ -1,5 +1,6 @@
 import { TextField } from '@mui/material'
 import { styled } from '@mui/system'
+
 export const FormInput = styled(TextField)`
    margin: 12px 0;
    width: 100%;
@@ -14,6 +15,7 @@ export const FormInput = styled(TextField)`
    & .MuiInputBase-sizeSmall {
       min-height: 44px;
    }
+
    & .MuiInputBase-multiline {
       height: inherit;
    }
@@ -21,9 +23,11 @@ export const FormInput = styled(TextField)`
    & .MuiInputLabel-root {
       color: ${({ theme }) => theme.palette.white.secondary};
    }
+
    & .MuiOutlinedInput-notchedOutline {
       border: none;
    }
+
    .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline {
       border: 1px solid ${({ theme }) => theme.palette.gray.primary};
       box-sizing: border-box;
