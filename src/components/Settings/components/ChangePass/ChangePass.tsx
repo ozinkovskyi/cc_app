@@ -3,6 +3,7 @@ import {
    toggleChangePass,
 } from '../../../../store/slices/settingsSlice'
 import { useAppDispatch, useAppSelector } from '../../../../hooks'
+import ChangePassForm from './components/ChangePassForm'
 import { useTranslation } from 'react-i18next'
 import Sidebar from '../../../common/Sidebar'
 import { shallowEqual } from 'react-redux'
@@ -15,7 +16,7 @@ const ChangePass = () => {
    const handleBack = () => {
       dispatch(toggleChangePass(false))
    }
-   const child = <div>test</div>
+   const child = <ChangePassForm />
 
    return (
       <Sidebar
