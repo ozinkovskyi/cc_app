@@ -12,12 +12,14 @@ import profileSlice from './slices/profileSlice'
 import searchSlice from './slices/searchSlice'
 import modalSlice from './slices/modalSlice'
 import userSlice from './slices/userSlice'
+import passSlice from './slices/passSlice'
 
 const reducers = combineReducers({
    modal: modalSlice,
    conversation: conversationSlice,
    message: messageSlice,
    user: userSlice,
+   password: passSlice,
    search: searchSlice,
    settings: settingsSlice,
    profile: profileSlice,

@@ -1,11 +1,14 @@
 import { ChangePassFormContainer } from './styles'
-import React, { useState } from 'react'
 import Step1 from './components/Step1'
 import Step2 from './components/Step2'
+import React from 'react'
 
-const ChangePassForm = () => {
-   const [currStep, setCurrStep] = useState<number>(1)
+interface Props {
+   currStep: number
+   setCurrStep: React.Dispatch<React.SetStateAction<number>>
+}
 
+const ChangePassForm: React.FC<Props> = ({ currStep, setCurrStep }) => {
    const getRenderStep = (step: number) => {
       const steps: Record<number, React.ReactElement> = {
          1: <Step1 callback={setCurrStep} />,

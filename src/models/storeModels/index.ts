@@ -5,6 +5,7 @@ import { IProfileState } from './IProfile'
 import { ISearchState } from './ISearch'
 import { IModalState } from './IModal'
 import { IUserState } from './IUser'
+import { IPassState } from './IPass'
 
 export interface IGlobalState {
    conversation: IConversationState
@@ -14,4 +15,5 @@ export interface IGlobalState {
    search: ISearchState
    settings: ISettingsState
    profile: IProfileState
+   password: IPassState
 }

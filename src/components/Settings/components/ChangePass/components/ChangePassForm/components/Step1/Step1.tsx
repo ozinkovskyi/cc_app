@@ -1,15 +1,13 @@
 import InputPasswordAdornment from '../../../../../../../common/InputPasswordAdorment'
-import { selectUser } from '../../../../../../../../store/slices/userSlice'
-import { IUser } from '../../../../../../../../models/storeModels/IUser'
+import { checkPassword } from '../../../../../../../../store/slices/passSlice'
 import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 import { FormInput } from '../../../../../../../common/FormInput'
 import { DoneIco, SubmitBtn, SubmitBtnWrapper } from './styles'
-import { useAppSelector } from '../../../../../../../../hooks'
+import { useAppDispatch } from '../../../../../../../../hooks'
 import { yupResolver } from '@hookform/resolvers/yup'
+import React, { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Typography } from '@mui/material'
-import { shallowEqual } from 'react-redux'
-import React, { useState } from 'react'
 import * as Yup from 'yup'
 
 interface IFormInput {
@@ -22,8 +20,8 @@ interface Props {
 
 const Step1: React.FC<Props> = ({ callback }) => {
    const [showPassword, setShowPassword] = useState(false)
-   const user = useAppSelector(selectUser, shallowEqual) as IUser
    const { t } = useTranslation()
+   const dispatch = useAppDispatch()
 
    const validationSchema = Yup.object().shape({
       oldPass: Yup.string()
@@ -37,6 +35,8 @@ const Step1: React.FC<Props> = ({ callback }) => {
 
    const {
       handleSubmit,
+      setValue,
+      setError,
       formState: { errors, isValid, isDirty, isLoading },
       control,
    } = useForm({
@@ -46,12 +46,27 @@ const Step1: React.FC<Props> = ({ callback }) => {
 
    const disabledSubmitBtn = !isValid || !isDirty || isLoading
 
-   const onSubmit: SubmitHandler<IFormInput> = async (data: IFormInput) => {
-      // ...submit logic
-      // AnalyticsService.track(UserEvents.RECOVERY_PASS_SUBMITTED, {})
-      // AnalyticsService.identify(user?.id)
-      callback(2)
-   }
+   const onSubmit: SubmitHandler<IFormInput> = useCallback(
+      (data: IFormInput) => {
+         if (data.oldPass) {
+            dispatch(checkPassword({ password: data.oldPass }))
+               .then((res: any) => {
+                  if (!res?.error) {
+                     callback(2)
+                  } else {
+                     setError('oldPass', {
+                        type: 'manual',
+                        message: res.payload,
+                     })
+                  }
+               })
+               .finally(() => {
+                  setValue('oldPass', '')
+               })
+         }
+      },
+      [dispatch, callback, setValue]
+   )
 
    return (
       <form onSubmit={handleSubmit(onSubmit)}>

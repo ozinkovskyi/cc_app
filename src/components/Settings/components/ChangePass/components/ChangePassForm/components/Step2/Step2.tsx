@@ -1,9 +1,16 @@
+import {
+   changePassword,
+   selectIsMatched,
+} from '../../../../../../../../store/slices/passSlice'
 import InputPasswordAdornment from '../../../../../../../common/InputPasswordAdorment'
+import { toggleChangePass } from '../../../../../../../../store/slices/settingsSlice'
+import { useAppDispatch, useAppSelector } from '../../../../../../../../hooks'
 import { DoneIco, SubmitBtn, SubmitBtnWrapper } from '../Step1/styles'
 import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 import { FormInput } from '../../../../../../../common/FormInput'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { useTranslation } from 'react-i18next'
+import { shallowEqual } from 'react-redux'
 import React, { useState } from 'react'
 import * as Yup from 'yup'
 
@@ -13,10 +20,12 @@ interface IFormProps {
    hint?: string
 }
 
-const Step2 = () => {
+const Step2: React.FC = () => {
    const [showNewPassword, setShowNewPassword] = useState(false)
    const [showConfirmPassword, setShowConfirmPassword] = useState(false)
+   const isChecked: boolean = useAppSelector(selectIsMatched, shallowEqual)
    const { t } = useTranslation()
+   const dispatch = useAppDispatch()
 
    const validationSchema = Yup.object().shape({
       newPass: Yup.string()
@@ -39,6 +48,7 @@ const Step2 = () => {
 
    const {
       handleSubmit,
+      reset,
       formState: { errors, isValid, isDirty, isLoading },
       control,
    } = useForm({
@@ -49,10 +59,15 @@ const Step2 = () => {
    const disabledSubmitBtn = !isValid || !isDirty || isLoading
 
    const onSubmit: SubmitHandler<IFormProps> = async (data: IFormProps) => {
-      // ...submit logic
-      // AnalyticsService.track(UserEvents.RECOVERY_PASS_SUBMITTED, {})
-      // AnalyticsService.identify(user?.id)
-      console.log('test')
+      if (isChecked) {
+         dispatch(changePassword({ password: data.newPass, hint: data.hint }))
+            .then((res: any) => {
+               res.payload.success && dispatch(toggleChangePass(false))
+            })
+            .finally(() => {
+               reset()
+            })
+      }
    }
 
    return (
@@ -126,7 +141,7 @@ const Step2 = () => {
             )}
          />
          <SubmitBtnWrapper>
-            <SubmitBtn disabled={disabledSubmitBtn}>
+            <SubmitBtn disabled={disabledSubmitBtn} type="submit">
                <DoneIco />
             </SubmitBtn>
          </SubmitBtnWrapper>
