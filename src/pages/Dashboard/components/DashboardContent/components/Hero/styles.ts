@@ -8,6 +8,7 @@ export const HeroContainer = styled(Box)`
    justify-content: center;
    width: 100%;
    height: calc(100vh - 76px);
+   user-select: none;
 `
 export const HeroContentTitle = styled(Typography)`
    color: ${({ theme }) => theme.palette.white.primary};
