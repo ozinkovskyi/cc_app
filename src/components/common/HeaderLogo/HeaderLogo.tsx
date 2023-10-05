@@ -1,13 +1,16 @@
-import { Position } from '../../../pages/Dashboard/components/DashboardContent/DashboardContent'
 import AnalyticsService from '../../../services/analyticsService'
 import { InteractionEvents } from '../../../models/analitycs'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { ROUTES } from '../../../models/router/IRoute'
+import logo from '../../../assets/img/logo.svg'
 import { HeaderLogoContainer } from './styles'
-import React, { useState } from 'react'
+import React from 'react'
 
-const HeaderLogo = ({ pageName }: any) => {
-   const [position, setPosition] = useState<Position>({ x: 0, y: 0 })
+interface Props {
+   pageName: string
+}
+
+const HeaderLogo: React.FC<Props> = ({ pageName }) => {
    const navigate = useNavigate()
    const location = useLocation()
 
@@ -18,20 +21,10 @@ const HeaderLogo = ({ pageName }: any) => {
       })
       navigate(ROUTES.HOME)
    }
-   const handleMouseMove = (
-      e: React.MouseEvent<HTMLDivElement, MouseEvent>
-   ) => {
-      const x = (e.clientX / window.innerWidth) * 200
-      const y = (e.clientY / window.innerHeight) * 200
-      setPosition({ x, y })
-   }
+
    return (
-      <HeaderLogoContainer
-         bgPosition={position}
-         onMouseMove={handleMouseMove}
-         onClick={handleClick}
-      >
-         Be <span>{'>'}</span> Closer
+      <HeaderLogoContainer onClick={handleClick}>
+         <img src={logo} alt="header-logo-be-closer" />
       </HeaderLogoContainer>
    )
 }

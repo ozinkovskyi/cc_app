@@ -1,7 +1,8 @@
 import { Box, Button, Typography } from '@mui/material'
-import { styled, keyframes } from '@mui/system'
+import { styled } from '@mui/system'
 
 export const DashboardHeaderContainer = styled(Box)`
+   padding: 0 122px;
    width: inherit;
    display: flex;
    justify-content: space-between;
@@ -18,54 +19,25 @@ export const DashboardHeaderBtnGroup = styled(Box)`
 
 export const LoginBtn = styled(Typography)`
    cursor: pointer;
-`
-
-const shineAnimation = keyframes`
-  0% {
-    background-position: -200% -200%;
-  }
-  100% {
-    background-position: 200% 200%;
-  }
+   font-weight: 600;
 `
 
 export const SignUpBtn = styled(Button)`
-   width: 202px;
-   height: 51px;
-   border-radius: 16px;
-   color: ${({ theme }) => theme.palette.black.primary};
-   background-color: ${({ theme }) => theme.palette.white.primary};
-   padding: 0;
-   font-size: 16px;
-   font-style: normal;
-   font-weight: 700;
-   line-height: 120%;
    text-transform: none;
-   position: relative;
-   overflow: hidden;
+   border-radius: 24px;
+   width: 194px;
+   height: 45px;
+   color: ${({ theme }) => theme.palette.white.primary};
+   background-color: ${({ theme }) => theme.palette.purple.primary};
+   padding: 0;
 
-   &:before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 50%;
-      height: 100%;
-      background: linear-gradient(
-         90deg,
-         transparent,
-         rgba(255, 255, 255, 0.8),
-         transparent
-      );
-      transform: skewX(-25deg) translateX(-100%);
-      transition: 0.7s all ease-in-out;
-      animation: ${shineAnimation} 1.5s linear infinite;
+   p {
+      font-weight: 600;
    }
 
-   &:hover:before {
-      transform: skewX(-25deg) translateX(300%);
-   }
    &:hover {
+      border: 1px solid ${({ theme }) => theme.palette.gray.secondary};
+      background-color: transparent;
       color: ${({ theme }) => theme.palette.white.primary};
    }
 
@@ -73,9 +45,5 @@ export const SignUpBtn = styled(Button)`
       color: ${({ theme }) => theme.palette.grey[500]};
       background-color: ${({ theme }) => theme.palette.grey[200]};
       cursor: not-allowed;
-
-      &:before {
-         animation: none;
-      }
    }
 `

@@ -10,6 +10,7 @@ import AnalyticsService from '../../../../services/analyticsService'
 import HeaderLogo from '../../../../components/common/HeaderLogo'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { ROUTES } from '../../../../models/router/IRoute'
+import { Typography } from '@mui/material'
 import React from 'react'
 
 const DashboardHeader = () => {
@@ -38,7 +39,9 @@ const DashboardHeader = () => {
             <LoginBtn onClick={handleLoginClick} variant="body1">
                Log in
             </LoginBtn>
-            <SignUpBtn onClick={handleSignUpClick}>Create an account</SignUpBtn>
+            <SignUpBtn onClick={handleSignUpClick}>
+               <Typography variant={'body1'}>Create an account</Typography>
+            </SignUpBtn>
          </DashboardHeaderBtnGroup>
       </DashboardHeaderContainer>
    )

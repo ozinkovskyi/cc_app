@@ -1,16 +1,12 @@
-import {
-   DashboardBottomContent,
-   DashboardBottomWrapper,
-   DashboardIcoWrapper,
-} from './styles'
-import { ReactComponent as AndroidIco } from '../../../../assets/img/android.svg'
-import { ReactComponent as AppleIco } from '../../../../assets/img/apple.svg'
-import AnalyticsService from '../../../../services/analyticsService'
-import { InteractionEvents } from '../../../../models/analitycs'
+import { ReactComponent as AndroidIco } from '../../../../../../../../assets/img/android.svg'
+import { ReactComponent as AppleIco } from '../../../../../../../../assets/img/apple.svg'
+import AnalyticsService from '../../../../../../../../services/analyticsService'
+import { DashboardIcoWrapper, HeroLinkContent, HeroLinkWrapper } from './styles'
+import { InteractionEvents } from '../../../../../../../../models/analitycs'
 import { Typography } from '@mui/material'
 import React from 'react'
 
-const DashboardBottom = () => {
+const HeroLinkBlock = () => {
    const handleIOSClick = () => {
       AnalyticsService.track(InteractionEvents.IOS_BTN_CLICKED, {})
    }
@@ -19,9 +15,9 @@ const DashboardBottom = () => {
    }
 
    return (
-      <DashboardBottomWrapper>
+      <HeroLinkWrapper>
          <Typography variant="h4">Also available on</Typography>
-         <DashboardBottomContent>
+         <HeroLinkContent>
             <DashboardIcoWrapper>
                <AppleIco />
                <Typography variant="h3" onClick={handleIOSClick}>
@@ -34,9 +30,9 @@ const DashboardBottom = () => {
                   Android
                </Typography>
             </DashboardIcoWrapper>
-         </DashboardBottomContent>
-      </DashboardBottomWrapper>
+         </HeroLinkContent>
+      </HeroLinkWrapper>
    )
 }
 
-export default DashboardBottom
+export default HeroLinkBlock
