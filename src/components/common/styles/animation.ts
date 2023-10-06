@@ -1,0 +1,94 @@
+import { keyframes } from '@mui/system'
+
+export const drumScrollAnimation = keyframes`
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(25px);  
+    opacity: 0;
+  }
+
+  51% {
+    transform: translateY(-25px);
+  }
+
+  52% {
+    opacity: 0;
+  }
+
+  60%, 100% {
+    opacity: 1;
+  }
+`
+
+export const scrollAnimation = keyframes`
+  0%, 20%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(10px);
+  }
+`
+
+export const breatheAnimation = keyframes`
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05); 
+  }
+`
+
+export const drumDownScrollAnimation = keyframes`
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  70% {
+    transform: translateY(-50%);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+`
+
+export const drumRollAnimation = keyframes`
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  25% {
+    transform: translateY(-50%);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  51% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  75% {
+    transform: translateY(50%);
+    opacity: 0.5;
+  }
+`

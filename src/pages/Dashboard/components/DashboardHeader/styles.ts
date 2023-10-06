@@ -1,4 +1,5 @@
-import { Box, Button, Typography } from '@mui/material'
+import { SignUpBtn as Btn } from '../DashboardContent/components/Hero/styles'
+import { Box, Typography } from '@mui/material'
 import { styled } from '@mui/system'
 
 export const DashboardHeaderContainer = styled(Box)`
@@ -22,28 +23,8 @@ export const LoginBtn = styled(Typography)`
    font-weight: 600;
 `
 
-export const SignUpBtn = styled(Button)`
-   text-transform: none;
+export const SignUpBtn = styled(Btn)`
    border-radius: 24px;
    width: 194px;
    height: 45px;
-   color: ${({ theme }) => theme.palette.white.primary};
-   background-color: ${({ theme }) => theme.palette.purple.primary};
-   padding: 0;
-
-   p {
-      font-weight: 600;
-   }
-
-   &:hover {
-      border: 1px solid ${({ theme }) => theme.palette.gray.secondary};
-      background-color: transparent;
-      color: ${({ theme }) => theme.palette.white.primary};
-   }
-
-   &:disabled {
-      color: ${({ theme }) => theme.palette.grey[500]};
-      background-color: ${({ theme }) => theme.palette.grey[200]};
-      cursor: not-allowed;
-   }
 `

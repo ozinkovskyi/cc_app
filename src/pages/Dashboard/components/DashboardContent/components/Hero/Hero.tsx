@@ -3,6 +3,7 @@ import {
    HeroContentSubTitle,
    HeroContentTitle,
    SignUpBtn,
+   SignUpBtnWrapper,
 } from './styles'
 import {
    InteractionEvents,
