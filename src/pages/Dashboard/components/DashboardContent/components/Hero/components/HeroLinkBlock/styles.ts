@@ -2,7 +2,7 @@ import { styled } from '@mui/system'
 import { Box } from '@mui/material'
 
 export const HeroLinkWrapper = styled(Box)`
-   margin: 32px 0 0 0;
+   margin: 24px 0 0 0;
    cursor: default;
    display: flex;
    flex-direction: column;

@@ -12,6 +12,7 @@ import AnalyticsService from '../../../../../../services/analyticsService'
 import { ROUTES } from '../../../../../../models/router/IRoute'
 import { useLocation, useNavigate } from 'react-router-dom'
 import HeroLinkBlock from './components/HeroLinkBlock'
+import HeroBottom from './components/HeroBottom'
 import { Typography } from '@mui/material'
 import React from 'react'
 
@@ -41,6 +42,7 @@ const Hero = () => {
             <Typography variant={'body1'}>Create an account</Typography>
          </SignUpBtn>
          <HeroLinkBlock />
+         <HeroBottom />
       </HeroContainer>
    )
 }

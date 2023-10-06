@@ -15,15 +15,15 @@ export const HeroContentTitle = styled(Typography)`
    cursor: default;
    user-select: none;
    text-align: center;
-   font-size: 96px;
+   font-size: 80px;
    font-style: normal;
    font-weight: 800;
-   line-height: 90%; /* 86.4px */
-   letter-spacing: -0.96px;
+   line-height: 100%; /* 80px */
+   letter-spacing: -0.8px;
 `
 
 export const HeroContentSubTitle = styled(Typography)`
-   margin: 32px 0;
+   margin: 24px 0 40px 0;
    color: ${({ theme }) => theme.palette.white.primary};
    text-align: center;
    font-size: 24px;
