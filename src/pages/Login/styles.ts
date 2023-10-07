@@ -1,4 +1,4 @@
-import { SignUpBtn } from '../Dashboard/components/DashboardHeader/styles'
+import { SignUpBtn } from '../../components/common/Buttons'
 import { PrivacyPolicyContainer } from '../SignUp/styles'
 import { styled } from '@mui/system'
 import { Box } from '@mui/material'

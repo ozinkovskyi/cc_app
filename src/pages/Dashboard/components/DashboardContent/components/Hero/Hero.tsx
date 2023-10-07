@@ -1,15 +1,10 @@
 import {
-   HeroContainer,
-   HeroContentSubTitle,
-   HeroContentTitle,
-   SignUpBtn,
-   SignUpBtnWrapper,
-} from './styles'
-import {
    InteractionEvents,
    PageNames,
 } from '../../../../../../models/analitycs'
+import { HeroContainer, HeroContentSubTitle, HeroContentTitle } from './styles'
 import AnalyticsService from '../../../../../../services/analyticsService'
+import { SignUpBtn } from '../../../../../../components/common/Buttons'
 import { ROUTES } from '../../../../../../models/router/IRoute'
 import { useLocation, useNavigate } from 'react-router-dom'
 import HeroLinkBlock from './components/HeroLinkBlock'

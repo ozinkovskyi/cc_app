@@ -1,16 +1,18 @@
 import AnalyticsService from '../../../services/analyticsService'
 import { InteractionEvents } from '../../../models/analitycs'
+import mobLogo from '../../../assets/img/logo_small_Be.svg'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { ROUTES } from '../../../models/router/IRoute'
-import logo from '../../../assets/img/logo.svg'
+import desktopLogo from '../../../assets/img/logo.svg'
 import { HeaderLogoContainer } from './styles'
 import React from 'react'
 
 interface Props {
    pageName: string
+   isMob?: boolean
 }
 
-const HeaderLogo: React.FC<Props> = ({ pageName }) => {
+const HeaderLogo: React.FC<Props> = ({ pageName, isMob = false }) => {
    const navigate = useNavigate()
    const location = useLocation()
 
@@ -24,7 +26,7 @@ const HeaderLogo: React.FC<Props> = ({ pageName }) => {
 
    return (
       <HeaderLogoContainer onClick={handleClick}>
-         <img src={logo} alt="header-logo-be-closer" />
+         <img src={isMob ? mobLogo : desktopLogo} alt="header-logo-be-closer" />
       </HeaderLogoContainer>
    )
 }

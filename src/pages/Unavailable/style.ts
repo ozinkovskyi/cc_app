@@ -1,4 +1,4 @@
-import { SignUpBtn } from '../Dashboard/components/DashboardHeader/styles'
+import { SignUpBtn } from '../../components/common/Buttons'
 import { Box, Typography } from '@mui/material'
 import { styled } from '@mui/system'
 
