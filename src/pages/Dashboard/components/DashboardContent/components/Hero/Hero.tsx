@@ -20,7 +20,7 @@ import React from 'react'
 const Hero = () => {
    const navigate = useNavigate()
    const location = useLocation()
-   const isMobile = useMediaQuery(() => device.xs.max)
+   const isMobile = useMediaQuery(() => '(max-width: 600px)')
 
    const handleSignUpClick = () => {
       AnalyticsService.track(InteractionEvents.HEADER_SIGNUP_BTN_CLICKED, {

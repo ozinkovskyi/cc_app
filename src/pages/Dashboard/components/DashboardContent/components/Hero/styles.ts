@@ -27,6 +27,10 @@ export const HeroContentTitle = styled(Typography)`
       font-size: 58px;
       letter-spacing: -0.58px;
    }
+
+   @media ${device.xs.max} {
+      font-size: 42px;
+   }
 `
 
 export const HeroContentSubTitle = styled(Typography)`
@@ -50,10 +54,18 @@ export const HeroContentSubTitle = styled(Typography)`
    background-clip: text;
    -webkit-background-clip: text;
    -webkit-text-fill-color: transparent;
+
+   @media (max-width: 600px) {
+      font-size: 20px;
+   }
+
+   @media ${device.xs.max} {
+      font-size: 18px;
+   }
 `
 
 export const SignUpBtn = styled(Btn)`
-   @media ${device.xs.max} {
+   @media (max-width: 600px) {
       width: 106px;
       height: 45px;
    }
