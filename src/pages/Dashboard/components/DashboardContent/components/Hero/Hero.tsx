@@ -1,20 +1,27 @@
 import {
+   HeroContainer,
+   HeroContentSubTitle,
+   HeroContentTitle,
+   SignUpBtn,
+} from './styles'
+import {
    InteractionEvents,
    PageNames,
 } from '../../../../../../models/analitycs'
-import { HeroContainer, HeroContentSubTitle, HeroContentTitle } from './styles'
 import AnalyticsService from '../../../../../../services/analyticsService'
-import { SignUpBtn } from '../../../../../../components/common/Buttons'
 import { ROUTES } from '../../../../../../models/router/IRoute'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { Typography, useMediaQuery } from '@mui/material'
 import HeroLinkBlock from './components/HeroLinkBlock'
+import { device } from '../../../../../../theme'
 import HeroBottom from './components/HeroBottom'
-import { Typography } from '@mui/material'
 import React from 'react'
 
 const Hero = () => {
    const navigate = useNavigate()
    const location = useLocation()
+   const isMobile = useMediaQuery(() => device.xs.max)
+
    const handleSignUpClick = () => {
       AnalyticsService.track(InteractionEvents.HEADER_SIGNUP_BTN_CLICKED, {
          path_name: `${location.pathname}`,
@@ -35,7 +42,9 @@ const Hero = () => {
             your dearest virtual friends
          </HeroContentSubTitle>
          <SignUpBtn onClick={handleSignUpClick}>
-            <Typography variant={'body1'}>Create an account</Typography>
+            <Typography variant={'body1'}>
+               {isMobile ? 'Sign up' : 'Create an account'}
+            </Typography>
          </SignUpBtn>
          <HeroLinkBlock />
          <HeroBottom />

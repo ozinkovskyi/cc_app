@@ -1,43 +1,28 @@
-import { LightLine, ThemeOptionContainer, ThemeToggleContainer } from './styles'
-import { useState } from 'react'
+import { THEMES } from '../../../../../../../../../../constants'
+import DesktopThemeToggle from './components/DesktopThemeToggle'
+import { device } from '../../../../../../../../../../theme'
+import MobThemeToggle from './components/MobThemeToggle'
+import { useMediaQuery } from '@mui/material'
+import React, { useState } from 'react'
 
 const ThemeToggle = () => {
-   const THEMES = {
-      DARK: 'Dark',
-      LIGHT: 'Light',
-   }
    const [currentTheme, setCurrentTheme] = useState(THEMES.DARK)
-   const [hoveredTheme, setHoveredTheme] = useState<string | null>(null)
-
-   const handleMouseEnter = (theme: string) => {
-      setHoveredTheme(theme)
-   }
-
-   const handleMouseLeave = () => {
-      setHoveredTheme(null)
-   }
-
-   const handleThemeChange = (newTheme: string) => {
-      if (currentTheme !== newTheme) {
-         setCurrentTheme(newTheme)
-      }
-   }
+   const isMobile = useMediaQuery(() => device.md.max)
 
    return (
-      <ThemeToggleContainer>
-         {Object.values(THEMES).map((theme) => (
-            <ThemeOptionContainer
-               key={theme}
-               onClick={() => handleThemeChange(theme)}
-               onMouseEnter={() => handleMouseEnter(theme)}
-               onMouseLeave={handleMouseLeave}
-               active={currentTheme === theme}
-            >
-               {theme}
-            </ThemeOptionContainer>
-         ))}
-         <LightLine selected={hoveredTheme || currentTheme} />
-      </ThemeToggleContainer>
+      <>
+         {isMobile ? (
+            <MobThemeToggle
+               currentTheme={currentTheme}
+               setCurrentTheme={setCurrentTheme}
+            />
+         ) : (
+            <DesktopThemeToggle
+               currentTheme={currentTheme}
+               setCurrentTheme={setCurrentTheme}
+            />
+         )}
+      </>
    )
 }
 

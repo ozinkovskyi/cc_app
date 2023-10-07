@@ -1,3 +1,5 @@
+import { SignUpBtn as Btn } from '../../../../../../components/common/Buttons'
+import { device } from '../../../../../../theme'
 import { Box, Typography } from '@mui/material'
 import { styled } from '@mui/system'
 
@@ -50,7 +52,9 @@ export const HeroContentSubTitle = styled(Typography)`
    -webkit-text-fill-color: transparent;
 `
 
-export const SignUpBtnWrapper = styled(Box)`
-   display: flex;
-   position: relative;
+export const SignUpBtn = styled(Btn)`
+   @media ${device.xs.max} {
+      width: 106px;
+      height: 45px;
+   }
 `

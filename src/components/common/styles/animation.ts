@@ -92,3 +92,18 @@ export const drumRollAnimation = keyframes`
     opacity: 0.5;
   }
 `
+
+export const rotateAnimation = keyframes`
+   0% { transform: rotateY(0deg); }
+   100% { transform: rotateY(180deg); }
+`
+
+export const fadeInAnimation = keyframes`
+   0% { transform: rotateY(180deg); opacity: 0; }
+   100% { transform: rotateY(0deg); opacity: 1; }
+`
+
+export const fadeOutAnimation = keyframes`
+   0% { transform: rotateY(0deg); opacity: 1; }
+   100% { transform: rotateY(180deg); opacity: 0; }
+`

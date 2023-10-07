@@ -18,3 +18,10 @@ export const LANGUAGES = [
    { label: 'Turkish', code: 'tr', native: 'Türkçe', rtl: false },
    { label: 'Ukrainian', code: 'uk', native: 'Українська', rtl: false },
 ]
+
+export type ThemeType = 'Dark' | 'Light'
+
+export const THEMES = {
+   DARK: 'Dark' as ThemeType,
+   LIGHT: 'Light' as ThemeType,
+}

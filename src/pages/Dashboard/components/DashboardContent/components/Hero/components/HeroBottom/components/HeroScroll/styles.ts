@@ -3,6 +3,7 @@ import {
    drumScrollAnimation,
 } from '../../../../../../../../../../components/common/styles/animation'
 import { ReactComponent as ArrowDownIco } from '@material-design-icons/svg/outlined/keyboard_arrow_down.svg'
+import { device } from '../../../../../../../../../../theme'
 import { Box, IconButton, Typography } from '@mui/material'
 import { styled } from '@mui/system'
 
@@ -17,6 +18,10 @@ export const HeroScrollLabel = styled(Typography)`
    font-size: 14px;
    font-weight: 500;
    line-height: 18.2px; /* 130% */
+
+   @media (max-width: 600px) {
+      visibility: hidden;
+   }
 `
 
 export const ScrollBtn = styled(IconButton)`

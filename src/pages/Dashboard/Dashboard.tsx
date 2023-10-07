@@ -1,4 +1,3 @@
-import HeroLinkBlock from './components/DashboardContent/components/Hero/components/HeroLinkBlock'
 import useTrackTimeSpentOnPage from '../../hooks/Analitycs/useTrackTimeSpentOnPage'
 import useAnalyticsPageView from '../../hooks/Analitycs/useAnalyticsPageView'
 import { PageNames, SessionEvents } from '../../models/analitycs'
