@@ -13,7 +13,6 @@ import { ROUTES } from '../../../../../../models/router/IRoute'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Typography, useMediaQuery } from '@mui/material'
 import HeroLinkBlock from './components/HeroLinkBlock'
-import { device } from '../../../../../../theme'
 import HeroBottom from './components/HeroBottom'
 import React from 'react'
 
