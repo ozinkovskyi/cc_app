@@ -3,7 +3,7 @@ import { Button } from '@mui/material'
 import { styled } from '@mui/system'
 
 export const SignUpBtn = styled(Button)`
-   transition: all 0.6s ease-in-out;
+   transition: all 0.3s ease-in-out;
    overflow: hidden;
    text-transform: none;
    border-radius: 24px;
@@ -29,7 +29,8 @@ export const SignUpBtn = styled(Button)`
 
    &:disabled {
       color: ${({ theme }) => theme.palette.grey[500]};
-      background-color: ${({ theme }) => theme.palette.grey[200]};
+      background-color: transparent;
+      border: 1px solid ${({ theme }) => theme.palette.white.secondary};
       cursor: not-allowed;
    }
 `
