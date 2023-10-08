@@ -3,7 +3,7 @@ import { Box } from '@mui/material'
 
 export const DashboardContainer = styled(Box)`
    background-color: ${({ theme }) => theme.palette.black.secondary};
-   padding: 24px 0 0 0;
+   padding: 20px 0 0 0;
    box-sizing: border-box;
    display: flex;
    flex-direction: column;
