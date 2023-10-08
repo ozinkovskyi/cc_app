@@ -12,6 +12,7 @@ export const HeroContainer = styled(Box)`
    width: 100%;
    min-height: calc(100vh - 80px);
    user-select: none;
+   box-sizing: border-box;
 `
 export const HeroContentTitle = styled(Typography)`
    color: ${({ theme }) => theme.palette.white.primary};

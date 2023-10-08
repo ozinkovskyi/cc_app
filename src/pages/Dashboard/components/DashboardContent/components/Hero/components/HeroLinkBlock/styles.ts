@@ -1,5 +1,5 @@
+import { Box, Typography } from '@mui/material'
 import { styled } from '@mui/system'
-import { Box } from '@mui/material'
 
 export const HeroLinkWrapper = styled(Box)`
    margin: 24px 0 0 0;
@@ -9,6 +9,12 @@ export const HeroLinkWrapper = styled(Box)`
    align-items: center;
 `
 
+export const HeroLinkTitle = styled(Typography)`
+   color: ${({ theme }) => theme.palette.white.secondary};
+`
+export const HeroLinkLabel = styled(Typography)`
+   color: ${({ theme }) => theme.palette.white.secondary};
+`
 export const HeroLinkContent = styled(Box)`
    display: flex;
    align-items: center;

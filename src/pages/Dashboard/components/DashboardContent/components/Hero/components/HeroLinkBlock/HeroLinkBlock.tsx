@@ -1,9 +1,14 @@
+import {
+   DashboardIcoWrapper,
+   HeroLinkContent,
+   HeroLinkLabel,
+   HeroLinkTitle,
+   HeroLinkWrapper,
+} from './styles'
 import { ReactComponent as AndroidIco } from '../../../../../../../../assets/img/android.svg'
 import { ReactComponent as AppleIco } from '../../../../../../../../assets/img/apple.svg'
 import AnalyticsService from '../../../../../../../../services/analyticsService'
-import { DashboardIcoWrapper, HeroLinkContent, HeroLinkWrapper } from './styles'
 import { InteractionEvents } from '../../../../../../../../models/analitycs'
-import { Typography } from '@mui/material'
 import React from 'react'
 
 const HeroLinkBlock = () => {
@@ -16,19 +21,19 @@ const HeroLinkBlock = () => {
 
    return (
       <HeroLinkWrapper>
-         <Typography variant="h4">Also available on</Typography>
+         <HeroLinkTitle variant="h4">Also available on</HeroLinkTitle>
          <HeroLinkContent>
             <DashboardIcoWrapper>
                <AppleIco />
-               <Typography variant="h3" onClick={handleIOSClick}>
+               <HeroLinkLabel variant="h3" onClick={handleIOSClick}>
                   IOS
-               </Typography>
+               </HeroLinkLabel>
             </DashboardIcoWrapper>
             <DashboardIcoWrapper>
                <AndroidIco />
-               <Typography variant="h3" onClick={handleAndroidClick}>
+               <HeroLinkLabel variant="h3" onClick={handleAndroidClick}>
                   Android
-               </Typography>
+               </HeroLinkLabel>
             </DashboardIcoWrapper>
          </HeroLinkContent>
       </HeroLinkWrapper>
