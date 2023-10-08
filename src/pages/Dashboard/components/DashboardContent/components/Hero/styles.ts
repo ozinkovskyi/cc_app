@@ -4,12 +4,13 @@ import { Box, Typography } from '@mui/material'
 import { styled } from '@mui/system'
 
 export const HeroContainer = styled(Box)`
+   position: relative;
    display: flex;
    flex-direction: column;
    align-items: center;
    justify-content: center;
    width: 100%;
-   height: calc(100vh - 76px);
+   min-height: calc(100vh - 80px);
    user-select: none;
 `
 export const HeroContentTitle = styled(Typography)`

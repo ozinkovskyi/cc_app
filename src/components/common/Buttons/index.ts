@@ -3,6 +3,7 @@ import { Button } from '@mui/material'
 import { styled } from '@mui/system'
 
 export const SignUpBtn = styled(Button)`
+   transition: all 0.6s ease-in-out;
    overflow: hidden;
    text-transform: none;
    border-radius: 24px;
