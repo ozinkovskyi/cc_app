@@ -10,7 +10,8 @@ export const HeroContainer = styled(Box)`
    align-items: center;
    justify-content: center;
    width: 100%;
-   height: calc(100vh - 80px);
+   height: 100%;
+   max-height: calc(100vh - 80px);
    user-select: none;
    box-sizing: border-box;
    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
