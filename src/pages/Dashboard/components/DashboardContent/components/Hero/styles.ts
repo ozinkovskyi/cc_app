@@ -10,10 +10,13 @@ export const HeroContainer = styled(Box)`
    align-items: center;
    justify-content: center;
    width: 100%;
-   min-height: calc(100vh - 80px);
+   height: calc(100vh - 80px);
    user-select: none;
    box-sizing: border-box;
+   padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+      env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
 `
+
 export const HeroContentTitle = styled(Typography)`
    color: ${({ theme }) => theme.palette.white.primary};
    cursor: default;
