@@ -1,5 +1,6 @@
 import { SignUpBtn } from '../../components/common/Buttons'
 import { Box, Typography } from '@mui/material'
+import { device } from '../../theme'
 import { styled } from '@mui/system'
 
 export const RegistrationFormWrapper = styled(Box)`
@@ -9,8 +10,15 @@ export const RegistrationFormWrapper = styled(Box)`
    align-items: flex-end;
    gap: 16px;
    width: 100%;
-   margin: 0 122px;
-   padding: 24px 0 40px 0;
+   padding: 24px 122px 40px 122px;
+
+   @media ${device.md.max} {
+      padding: 20px 40px;
+      align-items: center;
+   }
+   @media (max-width: 600px) {
+      padding: 20px;
+   }
 `
 export const RegistrationFormHeader = styled(Box)`
    display: flex;
@@ -34,6 +42,10 @@ export const RegistrationFormContainer = styled(Box)`
       width: inherit;
       display: flex;
       flex-direction: column;
+   }
+
+   @media (max-width: 600px) {
+      width: 100%;
    }
 `
 

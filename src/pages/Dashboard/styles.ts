@@ -10,6 +10,6 @@ export const DashboardContainer = styled(Box)`
    align-items: center;
    height: 100%;
    width: 100%;
-   background: linear-gradient(180deg, #121212 17.19%, #2d1f2a 100%);
+   background: ${({ theme }) => theme.palette.main.background};
    box-shadow: 0 20px 40px 0 rgba(49, 34, 46, 0.2);
 `

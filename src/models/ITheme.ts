@@ -34,4 +34,5 @@ export interface IPalette {
    border: string
    line: string
    modal: object
+   main: object
 }

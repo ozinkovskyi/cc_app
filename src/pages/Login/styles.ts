@@ -1,5 +1,6 @@
 import { SignUpBtn } from '../../components/common/Buttons'
 import { PrivacyPolicyContainer } from '../SignUp/styles'
+import { device } from '../../theme'
 import { styled } from '@mui/system'
 import { Box } from '@mui/material'
 
@@ -10,8 +11,15 @@ export const LoginFormWrapper = styled(Box)`
    align-items: flex-end;
    gap: 16px;
    width: 100%;
-   margin: 0 122px;
-   padding: 24px 0 40px 0;
+   padding: 20px 122px 40px 122px;
+
+   @media ${device.md.max} {
+      padding: 20px 40px;
+      align-items: center;
+   }
+   @media (max-width: 600px) {
+      padding: 20px;
+   }
 `
 export const LoginFormHeader = styled(Box)`
    display: flex;
@@ -35,6 +43,10 @@ export const LoginFormContainer = styled(Box)`
       width: inherit;
       display: flex;
       flex-direction: column;
+   }
+
+   @media (max-width: 600px) {
+      width: 100%;
    }
 `
 

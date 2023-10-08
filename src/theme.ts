@@ -67,6 +67,9 @@ const palette: IPalette = {
       background: '#222222CC',
       hover: 'rgba(51, 37, 37, 0.8)',
    },
+   main: {
+      background: 'linear-gradient(180deg, #121212 17.19%, #2d1f2a 100%)',
+   },
 }
 
 const typography = {
