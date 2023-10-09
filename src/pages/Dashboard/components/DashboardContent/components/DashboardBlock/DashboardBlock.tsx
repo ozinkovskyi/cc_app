@@ -1,6 +1,7 @@
 import {
    DashboardBlockContainer,
    DashboardBlockSubTitle,
+   DashboardBlockSubTitleWrapper,
    DashboardBlockTitle,
 } from './styles'
 import React from 'react'
@@ -14,7 +15,9 @@ const DashboardBlock: React.FC<Props> = ({ title, subtitle, child }) => {
    return (
       <DashboardBlockContainer>
          <DashboardBlockTitle>{title}</DashboardBlockTitle>
-         <DashboardBlockSubTitle>{subtitle}</DashboardBlockSubTitle>
+         <DashboardBlockSubTitleWrapper>
+            <DashboardBlockSubTitle>{subtitle}</DashboardBlockSubTitle>
+         </DashboardBlockSubTitleWrapper>
          {child}
       </DashboardBlockContainer>
    )

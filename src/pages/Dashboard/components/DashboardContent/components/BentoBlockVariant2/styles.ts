@@ -12,15 +12,6 @@ export const BentoBlockContainer = styled(Box)`
    display: flex;
    height: inherit;
    border-radius: 24px;
-   border: 1px solid #7a6d78;
-   background: linear-gradient(
-      118deg,
-      rgba(137, 122, 134, 0.16) 0.56%,
-      rgba(119, 90, 114, 0.16) 42.08%,
-      rgba(99, 69, 93, 0.24) 74.09%,
-      rgba(99, 69, 93, 0.32) 108.28%
-   );
-
    box-shadow: 0 20px 40px 0 rgba(36, 23, 34, 0.14);
    backdrop-filter: blur(50px);
 `
@@ -32,10 +23,16 @@ export const BentoBlockFirstRow = styled(Box)`
 
    & > :first-child {
       flex: 6 1 0;
+      border: 1px solid
+         ${({ theme }) => theme.palette.dashboard.border.variant2};
+      background: ${({ theme }) => theme.palette.dashboard.background.variant2};
    }
 
    & > :nth-child(2) {
       flex: 4 1 0;
+      border: 1px solid
+         ${({ theme }) => theme.palette.dashboard.border.variant3};
+      background: ${({ theme }) => theme.palette.dashboard.background.variant3};
    }
 `
 
@@ -44,6 +41,32 @@ export const BentoSubBlockContainer = styled(Box)`
    flex-direction: column;
    gap: 30px;
    height: inherit;
+
+   & > :first-child {
+      border: 1px solid
+         ${({ theme }) => theme.palette.dashboard.border.variant4};
+      border-radius: 24px;
+      background: linear-gradient(
+         118deg,
+         rgba(178, 61, 155, 0.12) 0.56%,
+         rgba(154, 76, 138, 0.12) 28.61%,
+         rgba(142, 40, 122, 0.15) 74.09%,
+         rgba(151, 94, 140, 0.18) 108.28%
+      );
+   }
+
+   & > :nth-child(2) {
+      border: 1px solid
+         ${({ theme }) => theme.palette.dashboard.border.variant2};
+      border-radius: 24px;
+      background: linear-gradient(
+         118deg,
+         rgba(253, 200, 242, 0.12) 0.56%,
+         rgba(235, 138, 215, 0.12) 20.19%,
+         rgba(234, 135, 214, 0.15) 74.09%,
+         rgba(234, 136, 214, 0.18) 99.3%
+      );
+   }
 `
 
 export const BentoBlockSecondRow = styled(Box)`
@@ -55,6 +78,15 @@ export const BentoBlockSecondRow = styled(Box)`
 
    & > :first-child {
       flex: 4 1 0;
+      border: 1px solid
+         ${({ theme }) => theme.palette.dashboard.border.variant5};
+      background: linear-gradient(
+         118deg,
+         rgba(84, 71, 81, 0.12) 0.56%,
+         rgba(87, 65, 83, 0.12) 28.61%,
+         rgba(85, 35, 75, 0.15) 74.09%,
+         rgba(75, 21, 65, 0.18) 108.28%
+      );
    }
 
    & > :nth-child(2) {

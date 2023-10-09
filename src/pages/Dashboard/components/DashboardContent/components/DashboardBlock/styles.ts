@@ -1,3 +1,4 @@
+import { device } from '../../../../../../theme'
 import { Box, Typography } from '@mui/material'
 import { styled } from '@mui/system'
 
@@ -15,6 +16,28 @@ export const DashboardBlockTitle = styled(Typography)`
    font-weight: 800;
    line-height: 120%; /* 81.6px */
    letter-spacing: -1.36px;
+
+   @media ${device.md.max} {
+      font-size: 46px;
+   }
+`
+
+export const DashboardBlockSubTitleWrapper = styled(Box)`
+   display: flex;
+   width: 100%;
+   box-sizing: border-box;
+   justify-content: center;
+   align-items: center;
+   padding: 0 200px;
+   @media ${device.lg.max} {
+      padding: 0 100px;
+   }
+   @media ${device.md.max} {
+      padding: 0 70px;
+   }
+   @media (max-width: 600px) {
+      padding: 0;
+   }
 `
 
 export const DashboardBlockSubTitle = styled(Typography)`
@@ -23,4 +46,7 @@ export const DashboardBlockSubTitle = styled(Typography)`
    font-style: normal;
    font-weight: 700;
    line-height: 150%;
+   @media ${device.md.max} {
+      font-size: 16px;
+   }
 `

@@ -1,6 +1,7 @@
 import BentoBlockVariant2 from './components/BentoBlockVariant2'
 import BentoBlockVariant1 from './components/BentoBlockVariant1'
 import DashboardBlock from './components/DashboardBlock'
+import SignUpBtn from './components/SignUpBtn'
 import React from 'react'
 
 const DashboardContent: React.FC = () => {
@@ -22,6 +23,14 @@ const DashboardContent: React.FC = () => {
                'and build meaningful relationships'
             }
             child={<BentoBlockVariant2 />}
+         />
+         <DashboardBlock
+            title={
+               'Inspiring conversations, \n' +
+               'lifelong friendships.\n' +
+               'Be more, Be closer !'
+            }
+            child={<SignUpBtn />}
          />
       </>
    )

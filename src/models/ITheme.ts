@@ -31,8 +31,8 @@ export interface IPalette {
    coral: IColor
    lime: IColor
    red: IColor
-   border: string
    line: string
    modal: object
    main: object
+   dashboard: object
 }

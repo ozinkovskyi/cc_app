@@ -25,7 +25,7 @@ export const ArrowBtn = styled(IconButton)`
    box-sizing: border-box;
    margin: 0 2px;
    &:not([disabled]) {
-      border: 1px solid ${({ theme }) => theme.palette.border};
+      border: 1px solid ${({ theme }) => theme.palette.gray.secondary};
    }
 `
 

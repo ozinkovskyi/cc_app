@@ -61,7 +61,6 @@ const palette: IPalette = {
    red: {
       primary: '#e82e29',
    },
-   border: '#4d4d4f',
    line: 'linear-gradient(90deg, rgba(52, 52, 52, 0.22) 0%, rgba(69, 67, 67, 0.9) 30.73%, rgba(69, 67, 67, 0.9) 67.19%, rgba(52, 52, 52, 0.22) 95.83%)',
    modal: {
       background: '#222222CC',
@@ -69,6 +68,27 @@ const palette: IPalette = {
    },
    main: {
       background: 'linear-gradient(180deg, #121212 17.19%, #2d1f2a 100%)',
+   },
+   dashboard: {
+      border: {
+         variant1: '#7a6d78',
+         variant2: '#E293D2',
+         variant3: '#745C6F',
+         variant4: '#F5A8E6',
+         variant5: '#613157',
+      },
+      background: {
+         variant1:
+            'linear-gradient( 118deg, rgba(137, 122, 134, 0.16) 0.56%, rgba(119, 90, 114, 0.16) 42.08%, rgba(99, 69, 93, 0.24) 74.09%, rgba(99, 69, 93, 0.32) 108.28% );',
+         variant2:
+            'linear-gradient(118deg, rgba(253, 200, 242, 0.12) 0.56%, rgba(235, 138, 215, 0.12) 20.19%, rgba(234, 135, 214, 0.15) 74.09%, rgba(234, 136, 214, 0.18) 99.3%);',
+         variant3:
+            'linear-gradient(118deg, rgba(170, 150, 166, 0.12) 0.56%, rgba(105, 80, 100, 0.12) 28.61%, rgba(90, 68, 86, 0.15) 74.09%, rgba(57, 38, 54, 0.18) 108.28%);',
+      },
+      variant4:
+         'linear-gradient( 118deg, rgba(84, 71, 81, 0.12) 0.56%, rgba(87, 65, 83, 0.12) 28.61%, rgba(85, 35, 75, 0.15) 74.09%, rgba(75, 21, 65, 0.18) 108.28% );',
+      variant5:
+         'linear-gradient( 118deg, rgba(253, 200, 242, 0.12) 0.56%, rgba(235, 138, 215, 0.12) 20.19%, rgba(234, 135, 214, 0.15) 74.09%, rgba(234, 136, 214, 0.18) 99.3% );',
    },
 }
 
