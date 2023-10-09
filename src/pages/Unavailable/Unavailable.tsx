@@ -26,7 +26,7 @@ const Unavailable: React.FC = () => {
                {t('pages.unavailable.subtitle')}
             </UnavailableContentSubtitle>
             <HomeBtn onClick={() => navigate(ROUTES.HOME)}>
-               {t('pages.unavailable.btn')}
+               <Typography>{t('pages.unavailable.btn')}</Typography>
             </HomeBtn>
          </UnavailableContent>
       </UnavailableContainer>

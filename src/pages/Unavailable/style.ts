@@ -3,7 +3,6 @@ import { Box, Typography } from '@mui/material'
 import { styled } from '@mui/system'
 
 export const UnavailableContainer = styled(Box)`
-   background-color: ${({ theme }) => theme.palette.black.secondary};
    margin: 0 122px;
    padding: 24px 0 40px 0;
    box-sizing: border-box;
@@ -23,10 +22,11 @@ export const UnavailableContent = styled(Box)`
 `
 
 export const UnavailableContentSubtitle = styled(Typography)`
-   color: ${({ theme }) => theme.palette.white.secondary};
+   color: ${({ theme }) => theme.palette.white.primary};
    margin: 24px 0 32px 0;
 `
 
 export const HomeBtn = styled(SignUpBtn)`
    width: 100px;
+   color: ${({ theme }) => theme.palette.white.primary};
 `
