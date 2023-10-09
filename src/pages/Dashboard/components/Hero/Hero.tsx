@@ -4,13 +4,10 @@ import {
    HeroContentTitle,
    SignUpBtn,
 } from './styles'
-import {
-   InteractionEvents,
-   PageNames,
-} from '../../../../../../models/analitycs'
-import AnalyticsService from '../../../../../../services/analyticsService'
-import { ROUTES } from '../../../../../../models/router/IRoute'
+import { InteractionEvents, PageNames } from '../../../../models/analitycs'
+import AnalyticsService from '../../../../services/analyticsService'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { ROUTES } from '../../../../models/router/IRoute'
 import { Typography, useMediaQuery } from '@mui/material'
 import HeroLinkBlock from './components/HeroLinkBlock'
 import HeroBottom from './components/HeroBottom'

@@ -1,7 +1,7 @@
-import { THEMES } from '../../../../../../../../../../constants'
 import DesktopThemeToggle from './components/DesktopThemeToggle'
-import { device } from '../../../../../../../../../../theme'
+import { THEMES } from '../../../../../../../../constants'
 import MobThemeToggle from './components/MobThemeToggle'
+import { device } from '../../../../../../../../theme'
 import { useMediaQuery } from '@mui/material'
 import React, { useState } from 'react'
 

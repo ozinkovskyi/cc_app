@@ -1,10 +1,10 @@
 import {
    fadeInAnimation,
    fadeOutAnimation,
-} from '../../../../../../../../../../../../components/common/styles/animation'
+} from '../../../../../../../../../../components/common/styles/animation'
 import { ReactComponent as Light } from '@material-design-icons/svg/filled/light_mode.svg'
 import { ReactComponent as Dark } from '@material-design-icons/svg/filled/dark_mode.svg'
-import { ThemeType } from '../../../../../../../../../../../../constants'
+import { ThemeType } from '../../../../../../../../../../constants'
 import { IconButton } from '@mui/material'
 import { styled } from '@mui/system'
 

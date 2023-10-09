@@ -1,10 +1,10 @@
 import {
    breatheAnimation,
    drumScrollAnimation,
-} from '../../../../../../../../../../components/common/styles/animation'
+} from '../../../../../../../../components/common/styles/animation'
 import { ReactComponent as ArrowDownIco } from '@material-design-icons/svg/outlined/keyboard_arrow_down.svg'
-import { device } from '../../../../../../../../../../theme'
 import { Box, IconButton, Typography } from '@mui/material'
+import { device } from '../../../../../../../../theme'
 import { styled } from '@mui/system'
 
 export const HeroScrollContainer = styled(Box)`

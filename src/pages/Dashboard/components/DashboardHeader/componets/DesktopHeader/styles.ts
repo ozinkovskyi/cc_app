@@ -1,19 +1,13 @@
 import { SignUpBtn as Btn } from '../../../../../../components/common/Buttons'
-import { device } from '../../../../../../theme'
 import { Box, Typography } from '@mui/material'
 import { styled } from '@mui/system'
 
 export const DesktopHeaderContainer = styled(Box)`
-   padding: 0 122px;
    width: inherit;
    display: flex;
    justify-content: space-between;
    box-sizing: border-box;
    align-items: center;
-
-   @media ${device.md.max} {
-      padding: 0 40px;
-   }
 `
 
 export const DesktopHeaderBtnGroup = styled(Box)`

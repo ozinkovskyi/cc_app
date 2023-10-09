@@ -1,8 +1,5 @@
-import {
-   THEMES,
-   ThemeType,
-} from '../../../../../../../../../../../../constants'
 import { LightLine, ThemeOptionContainer, ThemeToggleContainer } from './styles'
+import { THEMES, ThemeType } from '../../../../../../../../../../constants'
 import React, { useState } from 'react'
 
 interface Props {

@@ -5,10 +5,10 @@ import {
    HeroLinkTitle,
    HeroLinkWrapper,
 } from './styles'
-import { ReactComponent as AndroidIco } from '../../../../../../../../assets/img/android.svg'
-import { ReactComponent as AppleIco } from '../../../../../../../../assets/img/apple.svg'
-import AnalyticsService from '../../../../../../../../services/analyticsService'
-import { InteractionEvents } from '../../../../../../../../models/analitycs'
+import { ReactComponent as AndroidIco } from '../../../../../../assets/img/android.svg'
+import { ReactComponent as AppleIco } from '../../../../../../assets/img/apple.svg'
+import AnalyticsService from '../../../../../../services/analyticsService'
+import { InteractionEvents } from '../../../../../../models/analitycs'
 import React from 'react'
 
 const HeroLinkBlock = () => {

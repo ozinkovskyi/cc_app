@@ -4,6 +4,7 @@ import { PageNames, SessionEvents } from '../../models/analitycs'
 import DashboardContent from './components/DashboardContent'
 import DashboardHeader from './components/DashboardHeader'
 import { DashboardContainer } from './styles'
+import Hero from './components/Hero'
 import React from 'react'
 
 const Dashboard: React.FC = () => {
@@ -13,6 +14,7 @@ const Dashboard: React.FC = () => {
    return (
       <DashboardContainer>
          <DashboardHeader />
+         <Hero />
          <DashboardContent />
       </DashboardContainer>
    )

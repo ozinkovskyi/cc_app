@@ -1,9 +1,10 @@
-import { SignUpBtn as Btn } from '../../../../../../components/common/Buttons'
-import { device } from '../../../../../../theme'
+import { SignUpBtn as Btn } from '../../../../components/common/Buttons'
 import { Box, Typography } from '@mui/material'
+import { device } from '../../../../theme'
 import { styled } from '@mui/system'
 
 export const HeroContainer = styled(Box)`
+   background-color: transparent;
    position: relative;
    display: flex;
    flex-direction: column;
@@ -11,7 +12,7 @@ export const HeroContainer = styled(Box)`
    justify-content: center;
    width: 100%;
    height: 100%;
-   max-height: calc(100vh - 80px);
+   max-height: calc(100vh - 72px);
    user-select: none;
    box-sizing: border-box;
    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)

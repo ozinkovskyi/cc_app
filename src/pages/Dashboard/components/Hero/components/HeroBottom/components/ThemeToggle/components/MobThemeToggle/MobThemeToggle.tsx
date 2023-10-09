@@ -1,7 +1,4 @@
-import {
-   THEMES,
-   ThemeType,
-} from '../../../../../../../../../../../../constants'
+import { THEMES, ThemeType } from '../../../../../../../../../../constants'
 import { DarkIco, LightIco, ThemeToggleBtn } from './styles'
 import React from 'react'
 
