@@ -4,7 +4,6 @@ import { device } from '../../../../theme'
 import { styled } from '@mui/system'
 
 export const HeroContainer = styled(Box)`
-   border: 1px solid yellowgreen;
    background-color: transparent;
    position: relative;
    display: flex;
