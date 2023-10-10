@@ -14,7 +14,6 @@ export const DashboardContainer = styled(Box)`
    background: ${({ theme }) => theme.palette.main.background};
    box-shadow: 0 20px 40px 0 rgba(49, 34, 46, 0.2);
    padding: 0 122px;
-   position: relative;
 
    @media ${device.md.max} {
       padding: 20px 40px;

@@ -20,6 +20,7 @@ const Dashboard: React.FC = () => {
             <DashboardContainer>
                <Hero />
                <DashboardContent />
+               <DashboardFooter />
             </DashboardContainer>
          </ScrollContainer>
       </DashboardWrapper>
