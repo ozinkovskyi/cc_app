@@ -1,9 +1,11 @@
 import useTrackTimeSpentOnPage from '../../hooks/Analitycs/useTrackTimeSpentOnPage'
 import useAnalyticsPageView from '../../hooks/Analitycs/useAnalyticsPageView'
 import { PageNames, SessionEvents } from '../../models/analitycs'
+import { ScrollContainer } from '../../components/common/styles'
+import { DashboardContainer, DashboardWrapper } from './styles'
 import DashboardContent from './components/DashboardContent'
+import DashboardFooter from './components/DashboardFooter'
 import DashboardHeader from './components/DashboardHeader'
-import { DashboardContainer } from './styles'
 import Hero from './components/Hero'
 import React from 'react'
 
@@ -12,11 +14,15 @@ const Dashboard: React.FC = () => {
    useTrackTimeSpentOnPage(SessionEvents.TIME_SPENT_ON_DASHBOARD_PAGE)
 
    return (
-      <DashboardContainer>
+      <DashboardWrapper>
          <DashboardHeader />
-         <Hero />
-         <DashboardContent />
-      </DashboardContainer>
+         <ScrollContainer>
+            <DashboardContainer>
+               <Hero />
+               <DashboardContent />
+            </DashboardContainer>
+         </ScrollContainer>
+      </DashboardWrapper>
    )
 }
 

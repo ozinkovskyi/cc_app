@@ -1,6 +1,7 @@
 import BentoBlockVariant2 from './components/BentoBlockVariant2'
 import BentoBlockVariant1 from './components/BentoBlockVariant1'
 import DashboardBlock from './components/DashboardBlock'
+import DashboardFooter from '../DashboardFooter'
 import SignUpBtn from './components/SignUpBtn'
 import React from 'react'
 
@@ -32,6 +33,7 @@ const DashboardContent: React.FC = () => {
             }
             child={<SignUpBtn />}
          />
+         <DashboardFooter />
       </>
    )
 }

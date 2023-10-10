@@ -4,7 +4,7 @@ import { styled } from '@mui/system'
 
 export const MobHeaderContainer = styled(Box)`
    width: 100%;
-   padding: 0 0 8px 0;
+   padding: 20px;
    display: flex;
    justify-content: space-between;
    box-sizing: border-box;

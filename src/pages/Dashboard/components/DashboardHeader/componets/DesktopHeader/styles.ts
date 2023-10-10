@@ -1,4 +1,5 @@
 import { SignUpBtn as Btn } from '../../../../../../components/common/Buttons'
+import { device } from '../../../../../../theme'
 import { Box, Typography } from '@mui/material'
 import { styled } from '@mui/system'
 
@@ -8,6 +9,14 @@ export const DesktopHeaderContainer = styled(Box)`
    justify-content: space-between;
    box-sizing: border-box;
    align-items: center;
+   padding: 20px 122px;
+
+   @media ${device.md.max} {
+      padding: 20px 40px;
+   }
+   @media (max-width: 600px) {
+      padding: 20px;
+   }
 `
 
 export const DesktopHeaderBtnGroup = styled(Box)`
