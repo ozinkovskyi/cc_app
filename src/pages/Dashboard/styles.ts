@@ -16,9 +16,9 @@ export const DashboardContainer = styled(Box)`
    padding: 0 122px;
 
    @media ${device.md.max} {
-      padding: 20px 40px;
+      padding: 0 40px;
    }
    @media (max-width: 600px) {
-      padding: 20px;
+      padding: 0 20px;
    }
 `
