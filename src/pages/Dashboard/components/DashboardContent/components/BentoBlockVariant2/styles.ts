@@ -34,6 +34,19 @@ export const BentoBlockFirstRow = styled(Box)`
          ${({ theme }) => theme.palette.dashboard.border.variant3};
       background: ${({ theme }) => theme.palette.dashboard.background.variant3};
    }
+
+   @media (max-width: 700px) {
+      height: 880px;
+
+      flex-direction: column;
+      & > :first-child {
+         flex: 5 1 0;
+      }
+
+      & > :nth-child(2) {
+         flex: 5 1 0;
+      }
+   }
 `
 
 export const BentoSubBlockContainer = styled(Box)`
@@ -67,6 +80,19 @@ export const BentoSubBlockContainer = styled(Box)`
          rgba(234, 136, 214, 0.18) 99.3%
       );
    }
+
+   @media (max-width: 700px) {
+      height: 880px;
+
+      flex-direction: column;
+      & > :first-child {
+         flex: 5 1 0;
+      }
+
+      & > :nth-child(2) {
+         flex: 5 1 0;
+      }
+   }
 `
 
 export const BentoBlockSecondRow = styled(Box)`
@@ -91,5 +117,18 @@ export const BentoBlockSecondRow = styled(Box)`
 
    & > :nth-child(2) {
       flex: 6 1 0;
+   }
+
+   @media (max-width: 700px) {
+      height: 1320px;
+
+      flex-direction: column;
+      & > :first-child {
+         flex: 3.3 1 0;
+      }
+
+      & > :nth-child(2) {
+         flex: 6.6 1 0;
+      }
    }
 `
