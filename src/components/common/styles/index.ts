@@ -4,6 +4,7 @@ export const ScrollContainer = styled(Box)`
    height: 100%;
    overflow: auto;
    position: relative;
+   box-sizing: content-box;
 
    ::-webkit-scrollbar {
       width: 6px;
