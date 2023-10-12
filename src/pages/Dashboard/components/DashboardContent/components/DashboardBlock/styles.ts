@@ -4,11 +4,12 @@ import { styled } from '@mui/system'
 
 export const DashboardBlockContainer = styled(Box)`
    box-sizing: border-box;
-   padding: 160px 0 0 0;
+   margin: 160px 0 0 0;
+   padding: 80px 0 0 0;
    display: flex;
    flex-direction: column;
    width: 100%;
-   border-radius: 0px 0px 60px 60px;
+   border-radius: 0 0 60px 60px;
 `
 
 export const DashboardBlockTitle = styled(Typography)`

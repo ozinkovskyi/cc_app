@@ -6,7 +6,7 @@ const DashboardFooter = () => {
    const schema = [
       { title: 'Be > Closer', list: ['About us', 'Features'] },
       { title: 'Updates', list: ['Instagram', 'TikTok'] },
-      { title: 'Download', list: ['IOS', 'Android'] },
+      { title: 'Downloads', list: ['IOS', 'Android'] },
       {
          title: 'Legal',
          list: ['Terms & Conditions', 'Privacy Policy'],
