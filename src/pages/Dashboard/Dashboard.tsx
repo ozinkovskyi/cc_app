@@ -19,13 +19,11 @@ const Dashboard: React.FC = React.memo(() => {
    return (
       <DashboardWrapper>
          <DashboardHeader />
-         <DashboardScrollContainer>
-            <DashboardContainer>
-               <Hero />
-               <DashboardContent />
-               <DashboardFooter />
-            </DashboardContainer>
-         </DashboardScrollContainer>
+         <DashboardContainer>
+            <Hero />
+            <DashboardContent />
+            <DashboardFooter />
+         </DashboardContainer>
       </DashboardWrapper>
    )
 })

@@ -9,7 +9,6 @@ export const DashboardBlockContainer = styled(Box)`
    display: flex;
    flex-direction: column;
    width: 100%;
-   border-radius: 0 0 60px 60px;
 `
 
 export const DashboardBlockTitle = styled(Typography)`

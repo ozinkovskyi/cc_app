@@ -5,6 +5,7 @@ import { Box } from '@mui/material'
 export const DashboardWrapper = styled(Box)`
    display: flex;
    flex-direction: column;
+   overflow: hidden;
 `
 export const DashboardContainer = styled(Box)`
    background-color: ${({ theme }) => theme.palette.black.secondary};
@@ -14,7 +15,8 @@ export const DashboardContainer = styled(Box)`
    background: ${({ theme }) => theme.palette.main.background};
    box-shadow: 0 20px 40px 0 rgba(49, 34, 46, 0.2);
    padding: 0 122px;
-   border-radius: 0 0 60px 60px;
+   overflow-y: auto;
+   overflow-x: hidden;
 
    @media ${device.md.max} {
       padding: 0 40px;
