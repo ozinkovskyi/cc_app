@@ -19,25 +19,9 @@ export const HeroContainer = styled(Box)`
       env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
 `
 
-export const HeroContentTitle = styled(Typography)`
-   color: ${({ theme }) => theme.palette.white.primary};
-   cursor: default;
-   user-select: none;
-   text-align: center;
-   font-size: 80px;
-   font-style: normal;
-   font-weight: 800;
-   line-height: 100%; /* 80px */
-   letter-spacing: -0.8px;
-
-   @media (max-width: 600px) {
-      font-size: 58px;
-      letter-spacing: -0.58px;
-   }
-
-   @media ${device.xs.max} {
-      font-size: 42px;
-   }
+export const HeroContentTitle = styled(Box)`
+   display: flex;
+   box-sizing: content-box;
 `
 
 export const HeroContentSubTitleWrapper = styled(Box)`
@@ -48,6 +32,11 @@ export const HeroContentSubTitleWrapper = styled(Box)`
    width: fit-content;
    max-width: 100%;
    transition: all 2.5s ease-in-out;
+
+   @media (max-width: 750px) {
+      flex-direction: column;
+      gap: 16px;
+   }
 `
 
 export const HeroContentSubTitle = styled(Typography)`

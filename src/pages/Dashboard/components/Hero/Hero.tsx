@@ -6,12 +6,15 @@ import {
    HeroSubtitleTypography,
    HeroSubtitleBtn,
 } from './styles'
+import mobLogo from '../../../../assets/img/logo/be-closer-title-small.svg'
 import logo from '../../../../assets/img/logo/be_closer_title.svg'
 import HeroLinkBlock from './components/HeroLinkBlock'
 import React, { useState, useEffect } from 'react'
 import HeroBottom from './components/HeroBottom'
+import { useMediaQuery } from '@mui/material'
 
 const Hero: React.FC = () => {
+   const isMobile = useMediaQuery(() => '(max-width: 750px)')
    const labels: string[] = ['Influencers', 'Artists', 'Actors']
    const [currIndex, setCurrIndex] = useState<number>(0)
 
@@ -26,7 +29,11 @@ const Hero: React.FC = () => {
    return (
       <HeroContainer>
          <HeroContentTitle>
-            <img src={logo} alt="be-closer-logo" />
+            {isMobile ? (
+               <img src={mobLogo} alt="be-closer-logo" />
+            ) : (
+               <img src={logo} alt="be-closer-logo" />
+            )}
          </HeroContentTitle>
          <HeroContentSubTitleWrapper>
             <HeroContentSubTitle>
