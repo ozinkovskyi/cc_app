@@ -22,7 +22,7 @@ export const HeaderLogoContainer = styled(Box)<{
    }
 
    img:last-of-type {
-      padding: 0 0 0 4px;
+      padding: ${({ hasRendered }) => (hasRendered ? '0' : '0 0 0 4px')};
    }
 
    img:nth-of-type(3) {
