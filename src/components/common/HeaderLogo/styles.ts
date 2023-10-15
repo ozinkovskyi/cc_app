@@ -1,13 +1,33 @@
-import { styled } from '@mui/system'
+import { drumHiddenAnimation } from '../styles/animation'
+import { css, styled } from '@mui/system'
 import { Box } from '@mui/material'
 
-export const HeaderLogoContainer = styled(Box)`
+export const HeaderLogoContainer = styled(Box)<{
+   isScrolled: boolean
+}>`
+   transition: all 0.3s ease-in-out;
    cursor: pointer;
-   height: 51px;
+   height: 22px;
    display: flex;
    align-items: center;
    user-select: none;
+   gap: 5px;
+   overflow: hidden;
    img {
       pointer-events: none;
+   }
+
+   img:last-of-type {
+      padding: 0 0 0 4px;
+   }
+
+   img:nth-of-type(3) {
+      animation: ${({ isScrolled }) =>
+         isScrolled
+            ? css`
+                 ${drumHiddenAnimation} 0.5s cubic-bezier(0.55, 0.085, 0.68, 0.53) 1 forwards
+              `
+            : 'none'};
+      overflow: hidden;
    }
 `

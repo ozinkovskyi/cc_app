@@ -1,11 +1,13 @@
 import AnalyticsService from '../../../services/analyticsService'
+import greaterLogo from '../../../assets/img/logo/greater.svg'
 import { InteractionEvents } from '../../../models/analitycs'
-import mobLogo from '../../../assets/img/logo_small_Be.svg'
-import { useLocation, useNavigate } from 'react-router-dom'
+import closerLogo from '../../../assets/img/logo/closer.svg'
+import { useNavigate, useLocation } from 'react-router-dom'
+import betaLogo from '../../../assets/img/logo/beta.svg'
 import { ROUTES } from '../../../models/router/IRoute'
-import desktopLogo from '../../../assets/img/logo.svg'
+import beLogo from '../../../assets/img/logo/be.svg'
+import React, { useEffect, useState } from 'react'
 import { HeaderLogoContainer } from './styles'
-import React from 'react'
 
 interface Props {
    pageName: string
@@ -13,6 +15,7 @@ interface Props {
 }
 
 const HeaderLogo: React.FC<Props> = ({ pageName, isMob = false }) => {
+   const [isScrolled, setIsScrolled] = useState(false)
    const navigate = useNavigate()
    const location = useLocation()
 
@@ -24,9 +27,33 @@ const HeaderLogo: React.FC<Props> = ({ pageName, isMob = false }) => {
       navigate(ROUTES.HOME)
    }
 
+   useEffect(() => {
+      const container = document.getElementById('dashboard_container')
+
+      if (!container) {
+         return console.error('container id not found.')
+      }
+
+      const handleScroll = () => {
+         if (container.scrollTop >= window.innerHeight) {
+            setIsScrolled(true)
+         } else {
+            setIsScrolled(false)
+         }
+      }
+
+      container.addEventListener('scroll', handleScroll)
+
+      return () => {
+         container.removeEventListener('scroll', handleScroll)
+      }
+   }, [])
    return (
-      <HeaderLogoContainer onClick={handleClick}>
-         <img src={isMob ? mobLogo : desktopLogo} alt="header-logo-be-closer" />
+      <HeaderLogoContainer onClick={handleClick} isScrolled={isScrolled}>
+         <img src={beLogo} alt="be-logo" />
+         <img src={greaterLogo} alt="greater-logo" />
+         <img src={closerLogo} alt="closer-logo" />
+         <img src={betaLogo} alt="beta-logo" />
       </HeaderLogoContainer>
    )
 }

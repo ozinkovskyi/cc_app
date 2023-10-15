@@ -19,7 +19,7 @@ const Dashboard: React.FC = React.memo(() => {
    return (
       <DashboardWrapper>
          <DashboardHeader />
-         <DashboardContainer>
+         <DashboardContainer id={'dashboard_container'}>
             <Hero />
             <DashboardContent />
             <DashboardFooter />

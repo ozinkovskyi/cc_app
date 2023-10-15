@@ -21,14 +21,14 @@ export const BentoBlockFirstRow = styled(Box)`
    height: 360px;
    gap: 30px;
 
-   & > :first-child {
+   & > :first-of-type {
       flex: 6 1 0;
       border: 1px solid
          ${({ theme }) => theme.palette.dashboard.border.variant2};
       background: ${({ theme }) => theme.palette.dashboard.background.variant2};
    }
 
-   & > :nth-child(2) {
+   & > :nth-of-type(2) {
       flex: 4 1 0;
       border: 1px solid
          ${({ theme }) => theme.palette.dashboard.border.variant3};
@@ -39,11 +39,11 @@ export const BentoBlockFirstRow = styled(Box)`
       height: 880px;
 
       flex-direction: column;
-      & > :first-child {
+      & > :first-of-type {
          flex: 5 1 0;
       }
 
-      & > :nth-child(2) {
+      & > :nth-of-type(2) {
          flex: 5 1 0;
       }
    }
@@ -55,7 +55,7 @@ export const BentoSubBlockContainer = styled(Box)`
    gap: 30px;
    height: inherit;
 
-   & > :first-child {
+   & > :first-of-type {
       border: 1px solid
          ${({ theme }) => theme.palette.dashboard.border.variant4};
       border-radius: 24px;
@@ -68,7 +68,7 @@ export const BentoSubBlockContainer = styled(Box)`
       );
    }
 
-   & > :nth-child(2) {
+   & > :nth-of-type(2) {
       border: 1px solid
          ${({ theme }) => theme.palette.dashboard.border.variant2};
       border-radius: 24px;
@@ -85,11 +85,11 @@ export const BentoSubBlockContainer = styled(Box)`
       height: 880px;
 
       flex-direction: column;
-      & > :first-child {
+      & > :first-of-type {
          flex: 5 1 0;
       }
 
-      & > :nth-child(2) {
+      & > :nth-of-type(2) {
          flex: 5 1 0;
       }
    }
@@ -102,7 +102,7 @@ export const BentoBlockSecondRow = styled(Box)`
    height: 750px;
    gap: 30px;
 
-   & > :first-child {
+   & > :first-of-type {
       flex: 4 1 0;
       border: 1px solid
          ${({ theme }) => theme.palette.dashboard.border.variant5};
@@ -115,7 +115,7 @@ export const BentoBlockSecondRow = styled(Box)`
       );
    }
 
-   & > :nth-child(2) {
+   & > :nth-of-type(2) {
       flex: 6 1 0;
    }
 
@@ -123,11 +123,11 @@ export const BentoBlockSecondRow = styled(Box)`
       height: 1320px;
 
       flex-direction: column;
-      & > :first-child {
+      & > :first-of-type {
          flex: 3.3 1 0;
       }
 
-      & > :nth-child(2) {
+      & > :nth-of-type(2) {
          flex: 6.6 1 0;
       }
    }

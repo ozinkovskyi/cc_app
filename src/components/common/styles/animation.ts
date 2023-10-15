@@ -93,6 +93,31 @@ export const drumRollAnimation = keyframes`
   }
 `
 
+export const drumHiddenAnimation = keyframes`
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+    max-height: 51px;
+    
+  }
+
+  60% {
+    transform: translateY(-60%);
+    opacity: 0.6;
+  }
+
+  70% {
+    transform: translateY(-100%);
+    opacity: 0.5;
+  }
+
+  100% {
+    max-height: 0;
+    transform: translateY(-200%);
+    opacity: 0;
+  }
+ 
+`
 export const rotateAnimation = keyframes`
    0% { transform: rotateY(0deg); }
    100% { transform: rotateY(180deg); }

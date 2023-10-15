@@ -23,11 +23,11 @@ export const BentoBlockFirstRow = styled(Box)`
    height: 440px;
    gap: 30px;
 
-   & > :first-child {
+   & > :first-of-type {
       flex: 6 1 0;
    }
 
-   & > :nth-child(2) {
+   & > :nth-of-type(2) {
       flex: 4 1 0;
    }
 
@@ -35,11 +35,11 @@ export const BentoBlockFirstRow = styled(Box)`
       height: 880px;
 
       flex-direction: column;
-      & > :first-child {
+      & > :first-of-type {
          flex: 5 1 0;
       }
 
-      & > :nth-child(2) {
+      & > :nth-of-type(2) {
          flex: 5 1 0;
       }
    }
@@ -52,11 +52,11 @@ export const BentoBlockSecondRow = styled(Box)`
    height: 440px;
    gap: 30px;
 
-   & > :first-child {
+   & > :first-of-type {
       flex: 4 1 0;
    }
 
-   & > :nth-child(2) {
+   & > :nth-of-type(2) {
       flex: 6 1 0;
    }
 
@@ -64,11 +64,11 @@ export const BentoBlockSecondRow = styled(Box)`
       height: 880px;
 
       flex-direction: column;
-      & > :first-child {
+      & > :first-of-type {
          flex: 5 1 0;
       }
 
-      & > :nth-child(2) {
+      & > :nth-of-type(2) {
          flex: 5 1 0;
       }
    }
