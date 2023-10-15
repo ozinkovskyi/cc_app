@@ -15,6 +15,7 @@ interface Props {
 }
 
 const HeaderLogo: React.FC<Props> = ({ pageName, isMob = false }) => {
+   const [hasRendered, setHasRendered] = useState(false)
    const [isScrolled, setIsScrolled] = useState(false)
    const navigate = useNavigate()
    const location = useLocation()
@@ -37,6 +38,7 @@ const HeaderLogo: React.FC<Props> = ({ pageName, isMob = false }) => {
       const handleScroll = () => {
          if (container.scrollTop >= window.innerHeight) {
             setIsScrolled(true)
+            setHasRendered(true)
          } else {
             setIsScrolled(false)
          }
@@ -49,7 +51,11 @@ const HeaderLogo: React.FC<Props> = ({ pageName, isMob = false }) => {
       }
    }, [])
    return (
-      <HeaderLogoContainer onClick={handleClick} isScrolled={isScrolled}>
+      <HeaderLogoContainer
+         onClick={handleClick}
+         isScrolled={isScrolled}
+         hasRendered={hasRendered}
+      >
          <img src={beLogo} alt="be-logo" />
          <img src={greaterLogo} alt="greater-logo" />
          <img src={closerLogo} alt="closer-logo" />
