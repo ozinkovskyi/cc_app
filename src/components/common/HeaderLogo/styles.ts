@@ -1,4 +1,7 @@
-import { drumHiddenAnimation } from '../styles/animation'
+import {
+   drumHiddenAnimation,
+   drumRevealHiddenAnimation,
+} from '../styles/animation'
 import { css, styled } from '@mui/system'
 import { Box } from '@mui/material'
 
@@ -27,7 +30,15 @@ export const HeaderLogoContainer = styled(Box)<{
             ? css`
                  ${drumHiddenAnimation} 0.5s cubic-bezier(0.55, 0.085, 0.68, 0.53) 1 forwards
               `
-            : 'none'};
+            : css`
+                 ${drumRevealHiddenAnimation} 0.5s cubic-bezier(0.55, 0.085, 0.68, 0.53) 1 forwards
+              `};
       overflow: hidden;
+   }
+
+   @media (max-width: 600px) {
+      img:nth-of-type(3) {
+         display: none;
+      }
    }
 `

@@ -116,7 +116,29 @@ export const drumHiddenAnimation = keyframes`
     transform: translateY(-200%);
     opacity: 0;
   }
- 
+`
+export const drumRevealHiddenAnimation = keyframes`
+  0% {
+    max-height: 0;
+    transform: translateY(-200%);
+    opacity: 0;
+  }
+
+  30% {
+    transform: translateY(-100%);
+    opacity: 0.5;
+  }
+
+  40% {
+    transform: translateY(-60%);
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+    max-height: 51px;
+  }
 `
 export const rotateAnimation = keyframes`
    0% { transform: rotateY(0deg); }
