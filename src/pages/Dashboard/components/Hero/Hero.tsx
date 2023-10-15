@@ -1,47 +1,49 @@
 import {
    HeroContainer,
    HeroContentSubTitle,
+   HeroContentSubTitleWrapper,
    HeroContentTitle,
-   SignUpBtn,
+   HeroSubtitleTypography,
+   HeroSubtitleBtn,
 } from './styles'
-import { InteractionEvents, PageNames } from '../../../../models/analitycs'
-import AnalyticsService from '../../../../services/analyticsService'
-import { useLocation, useNavigate } from 'react-router-dom'
-import { ROUTES } from '../../../../models/router/IRoute'
-import { Typography, useMediaQuery } from '@mui/material'
+import logo from '../../../../assets/img/logo/be_closer_title.svg'
 import HeroLinkBlock from './components/HeroLinkBlock'
+import React, { useState, useEffect } from 'react'
 import HeroBottom from './components/HeroBottom'
-import React from 'react'
 
-const Hero = () => {
-   const navigate = useNavigate()
-   const location = useLocation()
-   const isMobile = useMediaQuery(() => '(max-width: 600px)')
+const Hero: React.FC = () => {
+   const labels: string[] = ['Influencers', 'Artists', 'Actors']
+   const [currIndex, setCurrIndex] = useState<number>(0)
 
-   const handleSignUpClick = () => {
-      AnalyticsService.track(InteractionEvents.HEADER_SIGNUP_BTN_CLICKED, {
-         path_name: `${location.pathname}`,
-         page_name: PageNames.DASHBOARD,
-      })
-      navigate(ROUTES.SIGNUP)
-   }
+   useEffect(() => {
+      const interval = setInterval(() => {
+         setCurrIndex((prevIndex) => (prevIndex + 1) % labels.length)
+      }, 2500)
+
+      return () => clearInterval(interval)
+   }, [])
 
    return (
       <HeroContainer>
          <HeroContentTitle>
-            Your virtual <br />
-            connection <br />
-            to the icons <br />
+            <img src={logo} alt="be-closer-logo" />
          </HeroContentTitle>
-         <HeroContentSubTitle>
-            Where familiar faces become <br />
-            your dearest virtual friends
-         </HeroContentSubTitle>
-         <SignUpBtn onClick={handleSignUpClick}>
-            <Typography variant={'body1'}>
-               {isMobile ? 'Sign up' : 'Create an account'}
-            </Typography>
-         </SignUpBtn>
+         <HeroContentSubTitleWrapper>
+            <HeroContentSubTitle>
+               The AI chathub for engagement with
+            </HeroContentSubTitle>
+            <HeroSubtitleBtn disableRipple>
+               {labels.map((label, i) => (
+                  <HeroSubtitleTypography
+                     variant={'h2'}
+                     key={label}
+                     className={currIndex === i ? 'active' : 'inactive'}
+                  >
+                     {label}
+                  </HeroSubtitleTypography>
+               ))}
+            </HeroSubtitleBtn>
+         </HeroContentSubTitleWrapper>
          <HeroLinkBlock />
          <HeroBottom />
       </HeroContainer>

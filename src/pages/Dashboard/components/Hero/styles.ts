@@ -1,7 +1,7 @@
 import { SignUpBtn as Btn } from '../../../../components/common/Buttons'
-import { Box, Typography } from '@mui/material'
+import { Box, Button, Typography } from '@mui/material'
+import { keyframes, styled } from '@mui/system'
 import { device } from '../../../../theme'
-import { styled } from '@mui/system'
 
 export const HeroContainer = styled(Box)`
    background-color: transparent;
@@ -40,27 +40,23 @@ export const HeroContentTitle = styled(Typography)`
    }
 `
 
-export const HeroContentSubTitle = styled(Typography)`
+export const HeroContentSubTitleWrapper = styled(Box)`
+   display: flex;
+   align-items: center;
+   justify-content: center;
    margin: 24px 0 40px 0;
-   color: ${({ theme }) => theme.palette.white.primary};
+   width: fit-content;
+   max-width: 100%;
+   transition: all 2.5s ease-in-out;
+`
+
+export const HeroContentSubTitle = styled(Typography)`
+   color: ${({ theme }) => theme.palette.white.secondary};
    text-align: center;
-   font-size: 24px;
+   font-size: 20px;
    font-style: normal;
-   font-weight: 700;
-   line-height: 100%; /* 24px */
-   letter-spacing: -0.24px;
-   cursor: default;
-   user-select: none;
-   background: linear-gradient(
-      126deg,
-      #f3f0f3 11.05%,
-      rgba(238, 190, 228, 0.8) 55.17%,
-      rgba(233, 184, 223, 0.8) 71.82%,
-      #e1aed7 90.3%
-   );
-   background-clip: text;
-   -webkit-background-clip: text;
-   -webkit-text-fill-color: transparent;
+   font-weight: 500;
+   line-height: 150%; /* 30px */
 
    @media (max-width: 600px) {
       font-size: 20px;
@@ -68,6 +64,61 @@ export const HeroContentSubTitle = styled(Typography)`
 
    @media ${device.xs.max} {
       font-size: 18px;
+   }
+`
+
+export const HeroSubtitleBtn = styled(Button)`
+   display: flex;
+   box-sizing: border-box;
+   cursor: default;
+   border-radius: 24px;
+   border: 1px solid ${({ theme }) => theme.palette.dashboard.border.variant1};
+   margin: 0 0 0 16px;
+   padding: 8px 16px;
+   text-transform: none;
+   font-size: 20px;
+   position: relative;
+   width: max-content;
+
+   &:hover {
+      background: transparent;
+   }
+`
+const fadeInOut = keyframes`
+   0% {
+      opacity: 0;
+   }
+   50% {
+      opacity: 1;
+   }
+   100% {
+      opacity: 0;
+   }
+`
+
+const fadeIn = keyframes`
+   0% {
+      opacity: 0;
+   }
+   100% {
+      opacity: 1;
+   }
+`
+
+export const HeroSubtitleTypography = styled(Typography)`
+   overflow: hidden;
+   white-space: nowrap;
+   font-weight: 500;
+   opacity: 0;
+   max-width: 0;
+   transition: all 2.5s ease-in-out;
+   &.active {
+      opacity: 1;
+      max-width: max-content;
+   }
+
+   &.inactive {
+      max-height: 0;
    }
 `
 
