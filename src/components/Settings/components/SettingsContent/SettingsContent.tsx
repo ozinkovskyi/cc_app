@@ -9,10 +9,11 @@ import React from 'react'
 const SettingsContent = () => {
    return (
       <SettingsContentWrapper>
-         <SettingsAvatarContainer />
-         <SettingsNameContainer>
-            <Typography variant="h2">Name</Typography>
-         </SettingsNameContainer>
+         {/*TODO:: Temporary mock*/}
+         {/*<SettingsAvatarContainer />*/}
+         {/*<SettingsNameContainer>*/}
+         {/*   <Typography variant="h2">Name</Typography>*/}
+         {/*</SettingsNameContainer>*/}
       </SettingsContentWrapper>
    )
 }

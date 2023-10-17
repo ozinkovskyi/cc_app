@@ -20,11 +20,12 @@ const PrivacyList = () => {
          text: t('privacy.change_pass'),
          onClick: () => dispatch(toggleChangePass(true)),
       },
-      {
-         icon: <SecurityIco />,
-         text: t('privacy.MFA'),
-         onClick: () => dispatch(toggleIsMFA(true)),
-      },
+      //TODO:: Temporary mock
+      // {
+      //    icon: <SecurityIco />,
+      //    text: t('privacy.MFA'),
+      //    onClick: () => dispatch(toggleIsMFA(true)),
+      // },
    ]
    return (
       <PrivacyListContainer>

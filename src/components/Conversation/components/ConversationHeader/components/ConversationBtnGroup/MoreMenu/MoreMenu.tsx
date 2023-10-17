@@ -21,7 +21,7 @@ const MoreMenu = () => {
    const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
    const dispatch = useAppDispatch()
    const { t } = useTranslation()
-   const isShow = useMediaQuery(`${device.sm.max}`)
+   const isShow = useMediaQuery(`${device.md.max}`)
 
    const handleOpen = (event: React.MouseEvent<HTMLButtonElement>) => {
       AnalyticsService.track(

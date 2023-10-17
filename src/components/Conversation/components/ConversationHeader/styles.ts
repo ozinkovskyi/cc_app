@@ -25,7 +25,7 @@ export const BackArrow = styled(Arrow)`
 `
 
 export const ArrowWrapper = styled(IconButton)`
-   @media ${device.sm.min} {
+   @media ${device.md.min} {
       display: none;
    }
 `

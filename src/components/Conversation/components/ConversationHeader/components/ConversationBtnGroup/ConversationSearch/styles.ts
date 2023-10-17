@@ -7,7 +7,7 @@ export const SearchIco = styled(Search)`
    fill: ${({ theme }) => theme.palette.white.secondary};
 `
 export const SearchButton = styled(IconButton)`
-   @media ${device.sm.max} {
+   @media ${device.md.max} {
       display: none;
    }
 `
