@@ -11,7 +11,7 @@ export const LoginFormWrapper = styled(Box)`
    align-items: flex-end;
    gap: 16px;
    width: 100%;
-   padding: 20px 122px 40px 122px;
+   padding: 32px 122px 40px 122px;
 
    @media ${device.md.max} {
       padding: 20px 40px;

@@ -19,7 +19,7 @@ export const HeroLinkContent = styled(Box)`
    display: flex;
    align-items: center;
    justify-content: space-between;
-   gap: 40px;
+   gap: 24px;
    margin: 16px 0 0 0;
 `
 
