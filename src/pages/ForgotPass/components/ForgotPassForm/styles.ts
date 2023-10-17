@@ -13,13 +13,23 @@ export const ForgotPassFormContainer = styled(Box)`
    h1 {
       margin: 0 0 24px 0;
    }
+   p {
+      text-align: left;
+   }
    button {
       margin: 24px 0 0 0;
    }
    form {
-      margin: 80px 0 0 0;
+      margin: 32px 0 0 0;
       width: inherit;
       display: flex;
       flex-direction: column;
+   }
+
+   @media (max-width: 600px) {
+      width: 100%;
+      p {
+         text-align: center;
+      }
    }
 `

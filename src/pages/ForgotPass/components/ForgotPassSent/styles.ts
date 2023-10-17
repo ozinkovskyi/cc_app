@@ -20,4 +20,8 @@ export const ForgotPassSentContainer = styled(Box)`
    p {
       text-align: center;
    }
+
+   @media (max-width: 600px) {
+      width: 100%;
+   }
 `

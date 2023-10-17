@@ -5,6 +5,9 @@ import { styled } from '@mui/system'
 import { Box } from '@mui/material'
 
 export const LoginFormWrapper = styled(Box)`
+   user-select: none;
+   background: ${({ theme }) => theme.palette.main.background};
+   box-shadow: 0 20px 40px 0 rgba(49, 34, 46, 0.2);
    cursor: default;
    display: flex;
    flex-direction: column;
@@ -39,7 +42,7 @@ export const LoginFormContainer = styled(Box)`
    box-sizing: border-box;
 
    form {
-      margin: 80px 0 0 0;
+      margin: 48px 0 0 0;
       width: inherit;
       display: flex;
       flex-direction: column;
@@ -55,7 +58,7 @@ export const SubmitBtn = styled(SignUpBtn)`
 `
 export const ForgotPasswordContainer = styled(PrivacyPolicyContainer)`
    text-align: center;
-   margin: 32px 0;
+   margin: 24px 0;
    cursor: pointer;
 
    &:hover {

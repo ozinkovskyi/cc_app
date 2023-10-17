@@ -150,7 +150,7 @@ const SignUp = () => {
                </PrivacyPolicyContainer>
 
                <SubmitBtn type="submit" disabled={disabledSubmitBtn}>
-                  {t('pages.signup.btn')}
+                  <Typography> {t('pages.signup.btn')}</Typography>
                </SubmitBtn>
                <HaveAccountContainer variant="body2">
                   {t('pages.signup.haveAnAccount')}

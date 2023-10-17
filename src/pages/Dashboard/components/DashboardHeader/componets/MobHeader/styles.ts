@@ -9,6 +9,7 @@ export const MobHeaderContainer = styled(Box)`
    justify-content: space-between;
    box-sizing: border-box;
    align-items: center;
+   background: ${({ theme }) => theme.palette.black.primary};
 `
 
 export const SignUpBtn = styled(Btn)`

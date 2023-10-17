@@ -160,7 +160,7 @@ const Login = () => {
                </ForgotPasswordContainer>
 
                <SubmitBtn type="submit" disabled={disabledSubmitBtn}>
-                  {t('pages.login.btn')}
+                  <Typography>{t('pages.login.btn')}</Typography>
                </SubmitBtn>
                <HowToBeyondContainer variant="body2">
                   {t('pages.login.howTo')}

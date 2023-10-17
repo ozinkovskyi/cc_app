@@ -78,7 +78,7 @@ const ForgotPassForm = ({ callback }: ForgotPassFormParams) => {
                )}
             />
             <SubmitBtn type="submit" disabled={disabledSubmitBtn}>
-               {t('pages.forgot_pass.btn')}
+               <Typography>{t('pages.forgot_pass.btn')}</Typography>
             </SubmitBtn>
          </form>
       </ForgotPassFormContainer>

@@ -10,6 +10,7 @@ export const DesktopHeaderContainer = styled(Box)`
    box-sizing: border-box;
    align-items: center;
    padding: 20px 122px;
+   background: ${({ theme }) => theme.palette.black.primary};
 
    @media ${device.md.max} {
       padding: 20px 40px;

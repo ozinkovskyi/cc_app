@@ -8,7 +8,6 @@ export const DashboardWrapper = styled(Box)`
    overflow: hidden;
 `
 export const DashboardContainer = styled(Box)`
-   background-color: ${({ theme }) => theme.palette.black.secondary};
    box-sizing: border-box;
    height: 100%;
    width: 100%;

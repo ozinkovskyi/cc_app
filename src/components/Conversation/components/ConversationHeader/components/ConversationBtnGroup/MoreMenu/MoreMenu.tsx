@@ -59,7 +59,7 @@ const MoreMenu = () => {
          ? [
               {
                  icon: <SearchIco />,
-                 text: t('context_menu.search'),
+                 text: t('common.search'),
                  onClick: handleToggleSearch,
               },
            ]

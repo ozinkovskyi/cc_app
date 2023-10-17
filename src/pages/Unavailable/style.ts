@@ -3,7 +3,8 @@ import { Box, Typography } from '@mui/material'
 import { styled } from '@mui/system'
 
 export const UnavailableContainer = styled(Box)`
-   margin: 0 122px;
+   background: ${({ theme }) => theme.palette.main.background};
+   box-shadow: 0 20px 40px 0 rgba(49, 34, 46, 0.2);
    padding: 24px 0 40px 0;
    box-sizing: border-box;
    display: flex;

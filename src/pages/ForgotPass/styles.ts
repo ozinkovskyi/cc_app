@@ -1,15 +1,25 @@
+import { device } from '../../theme'
 import { styled } from '@mui/system'
 import { Box } from '@mui/material'
 
 export const ForgotPassWrapper = styled(Box)`
+   background: ${({ theme }) => theme.palette.main.background};
+   box-shadow: 0 20px 40px 0 rgba(49, 34, 46, 0.2);
    cursor: default;
    display: flex;
    flex-direction: column;
    align-items: flex-end;
    gap: 16px;
    width: 100%;
-   margin: 0 122px;
-   padding: 24px 0 40px 0;
+   padding: 24px 122px 40px 122px;
+
+   @media ${device.md.max} {
+      padding: 20px 40px;
+      align-items: center;
+   }
+   @media (max-width: 600px) {
+      padding: 20px;
+   }
 `
 
 export const ForgotPassHeader = styled(Box)`

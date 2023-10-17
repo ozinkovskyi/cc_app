@@ -7,7 +7,6 @@ export const RecoveryPassFormContainer = styled(Box)`
    align-items: center;
    justify-content: center;
    width: 378px;
-   margin: 0 50px;
    height: 100%;
    box-sizing: border-box;
    h1 {
@@ -17,9 +16,13 @@ export const RecoveryPassFormContainer = styled(Box)`
       margin: 24px 0 0 0;
    }
    form {
-      margin: 80px 0 0 0;
+      margin: 48px 0 0 0;
       width: inherit;
       display: flex;
       flex-direction: column;
+   }
+
+   @media (max-width: 600px) {
+      width: 100%;
    }
 `

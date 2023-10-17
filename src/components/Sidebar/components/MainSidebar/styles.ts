@@ -12,7 +12,10 @@ export const SidebarContainer = styled(animated(Box))<{ hidden: boolean }>`
    padding: 8px 8px 64px 8px;
    transform: translateX(${({ hidden }) => (hidden ? '100%' : '0%')});
    transition: all 50ms cubic-bezier(0.33, 0.63, 0.21, 0.74);
-   @media ${device.xs.max} {
+   @media (max-width: 900px) {
+      width: 340px;
+   }
+   @media ${device.sm.max} {
       width: 100%;
    }
 `

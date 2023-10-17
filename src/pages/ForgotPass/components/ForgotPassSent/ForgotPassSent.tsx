@@ -21,7 +21,7 @@ const ForgotPassSent = () => {
             {t('pages.forgot_pass.subtitle2')}
          </Typography>
          <SubmitBtn onClick={handleClick}>
-            {t('pages.forgot_pass.backBtn')}
+            <Typography>{t('pages.forgot_pass.backBtn')}</Typography>
          </SubmitBtn>
       </ForgotPassSentContainer>
    )

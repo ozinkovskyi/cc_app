@@ -13,7 +13,10 @@ export const MainSettingsContainer = styled(animated(Box))<{ hidden: boolean }>`
    transition: all 50ms cubic-bezier(0.33, 0.63, 0.21, 0.74);
    transform: translateX(${({ hidden }) => (hidden ? '100%' : '0%')});
    flex-shrink: 0;
-   @media ${device.xs.max} {
+   @media (max-width: 900px) {
+      width: 340px;
+   }
+   @media ${device.sm.max} {
       width: 100%;
    }
 `

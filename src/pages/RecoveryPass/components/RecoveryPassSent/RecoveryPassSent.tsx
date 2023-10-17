@@ -19,7 +19,9 @@ const RecoveryPassSent = () => {
             The new password has been successfully saved. You can log in with
             the new password
          </Typography>
-         <SubmitBtn onClick={handleClick}>Log in</SubmitBtn>
+         <SubmitBtn onClick={handleClick}>
+            <Typography>Log in</Typography>
+         </SubmitBtn>
       </RecoveryPassSentContainer>
    )
 }

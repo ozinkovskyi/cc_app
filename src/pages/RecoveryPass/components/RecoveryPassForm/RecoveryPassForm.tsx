@@ -1,3 +1,4 @@
+import InputPasswordAdornment from '../../../../components/common/InputPasswordAdorment'
 import AnalyticsService from '../../../../services/analyticsService'
 import { useForm, Controller, SubmitHandler } from 'react-hook-form'
 import { FormInput } from '../../../../components/common/FormInput'
@@ -11,8 +12,8 @@ import { useAppSelector } from '../../../../hooks'
 import { useTranslation } from 'react-i18next'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
+import React, { useState } from 'react'
 import * as Yup from 'yup'
-import React from 'react'
 
 interface IFormInput {
    newPass: string
@@ -24,6 +25,8 @@ interface RecoveryPassFormParams {
 }
 
 const RecoveryPassForm = ({ callback }: RecoveryPassFormParams) => {
+   const [showNewPassword, setShowNewPassword] = useState(false)
+   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
    const user = useAppSelector(selectUser, shallowEqual) as IUser
    const { t } = useTranslation()
 
@@ -59,6 +62,10 @@ const RecoveryPassForm = ({ callback }: RecoveryPassFormParams) => {
       callback(2)
    }
 
+   const handleShowPassword = () => setShowNewPassword((show) => !show)
+   const handleShowConfirmPassword = () =>
+      setShowConfirmPassword((show) => !show)
+
    return (
       <RecoveryPassFormContainer>
          <Typography variant="h1">{t('pages.recovery_pass.title')}</Typography>
@@ -74,12 +81,20 @@ const RecoveryPassForm = ({ callback }: RecoveryPassFormParams) => {
                   <FormInput
                      label={t('pages.recovery_pass.new_pass')}
                      variant="outlined"
-                     type="password"
+                     type={showNewPassword ? 'text' : 'password'}
                      {...field}
                      error={!!errors?.newPass}
                      helperText={
                         errors?.newPass ? errors?.newPass?.message : ''
                      }
+                     InputProps={{
+                        endAdornment: (
+                           <InputPasswordAdornment
+                              onClick={handleShowPassword}
+                              isOpen={showNewPassword}
+                           />
+                        ),
+                     }}
                   />
                )}
             />
@@ -91,7 +106,7 @@ const RecoveryPassForm = ({ callback }: RecoveryPassFormParams) => {
                   <FormInput
                      label={t('pages.recovery_pass.confirm_pass')}
                      variant="outlined"
-                     type="password"
+                     type={showConfirmPassword ? 'text' : 'password'}
                      {...field}
                      error={!!errors?.confirmNewPass}
                      helperText={
@@ -99,11 +114,19 @@ const RecoveryPassForm = ({ callback }: RecoveryPassFormParams) => {
                            ? errors?.confirmNewPass?.message
                            : ''
                      }
+                     InputProps={{
+                        endAdornment: (
+                           <InputPasswordAdornment
+                              onClick={handleShowConfirmPassword}
+                              isOpen={showConfirmPassword}
+                           />
+                        ),
+                     }}
                   />
                )}
             />
             <SubmitBtn type="submit" disabled={disabledSubmitBtn}>
-               {t('pages.recovery_pass.btn')}
+               <Typography>{t('pages.recovery_pass.btn')}</Typography>
             </SubmitBtn>
          </form>
       </RecoveryPassFormContainer>

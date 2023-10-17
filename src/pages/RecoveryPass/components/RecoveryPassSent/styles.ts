@@ -1,4 +1,3 @@
-import RecoveryPassSent from './RecoveryPassSent'
 import { styled } from '@mui/system'
 import { Box } from '@mui/material'
 
@@ -20,5 +19,15 @@ export const RecoveryPassSentContainer = styled(Box)`
 
    p {
       text-align: center;
+   }
+
+   @media (max-width: 600px) {
+      width: 100%;
+      p {
+         text-align: center;
+      }
+      h1 {
+         text-align: center;
+      }
    }
 `
