@@ -8,7 +8,6 @@ export const SidebarWrapper = styled(animated(Box))<{ hidden: boolean }>`
    overflow: hidden;
    flex-shrink: 0;
    display: ${({ hidden }) => (hidden ? 'none' : 'flex')};
-   border: 1px solid red;
 
    @media ${device.sm.max} {
       width: 100%;
