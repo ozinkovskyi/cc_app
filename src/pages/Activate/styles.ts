@@ -1,4 +1,5 @@
 import { SignUpBtn } from '../../components/common/Buttons'
+import { device } from '../../theme'
 import { styled } from '@mui/system'
 import { Box } from '@mui/material'
 
@@ -12,6 +13,14 @@ export const ActivateContainer = styled(Box)`
    flex-direction: column;
    align-items: center;
    position: relative;
+   padding: 0 122px;
+
+   @media ${device.md.max} {
+      padding: 0 40px;
+   }
+   @media (max-width: 600px) {
+      padding: 0 20px;
+   }
 `
 
 export const HomeBtn = styled(SignUpBtn)`
@@ -23,7 +32,7 @@ export const HomeBtn = styled(SignUpBtn)`
 export const ActivateHeaderContainer = styled(Box)`
    width: 100%;
    box-sizing: border-box;
-   padding: 36px 0 0 40px;
+   padding: 36px 0 0 0;
    user-select: none;
    img {
       cursor: pointer;
