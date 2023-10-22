@@ -65,3 +65,12 @@ export const sendReport = async (description: string, title: string) => {
       return Promise.reject(e)
    }
 }
+
+export const activateAccount = async (link: string): Promise<AxiosResponse> => {
+   try {
+      return await axios.get<AuthResponse>(`${API_URL}/user/activate/${link}`)
+   } catch (e) {
+      console.error(e)
+      return Promise.reject(e)
+   }
+}

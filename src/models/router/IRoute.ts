@@ -10,4 +10,5 @@ export const ROUTES = {
    SIGNUP: '/signup' as const,
    FORGOT_PASS: '/forgot-password' as const,
    RECOVERY_PASS: '/recovery-password' as const,
+   ACTIVATE: '/activate/:link' as const,
 }
