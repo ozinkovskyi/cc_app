@@ -3,7 +3,9 @@ import ForgotPass from '../../pages/ForgotPass'
 import SignUp from '../../pages/SignUp/SignUp'
 import Login from '../../pages/Login/Login'
 import Activate from '../../pages/Activate'
+import Privacy from '../../pages/Privacy'
 import { IRoute, ROUTES } from './IRoute'
+import Terms from '../../pages/Terms'
 import Home from '../../pages/Home'
 
 const routes: IRoute[] = [
@@ -30,6 +32,14 @@ const routes: IRoute[] = [
    {
       path: ROUTES.ACTIVATE,
       component: Activate,
+   },
+   {
+      path: ROUTES.TERMS,
+      component: Terms,
+   },
+   {
+      path: ROUTES.PRIVACY,
+      component: Privacy,
    },
 ]
 

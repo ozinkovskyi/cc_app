@@ -29,7 +29,6 @@ const Activate = () => {
                setMessage(res?.data?.message)
             })
             .catch((e) => {
-               console.log(e, 'e<<<')
                setMessage(e?.response?.data?.message || 'An error occurred')
             })
       }, 300),
