@@ -3,6 +3,7 @@ import { styled } from '@mui/system'
 import { Box } from '@mui/material'
 
 export const ErrorContainer = styled(Box)`
+   user-select: none;
    display: flex;
    width: 100%;
    height: 100vh;
@@ -14,6 +15,7 @@ export const ErrorContainer = styled(Box)`
 `
 
 export const ErrorContent = styled(Box)`
+   user-select: none;
    display: flex;
    height: inherit;
    justify-content: center;
