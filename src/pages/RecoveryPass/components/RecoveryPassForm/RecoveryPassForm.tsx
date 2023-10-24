@@ -1,15 +1,17 @@
 import InputPasswordAdornment from '../../../../components/common/InputPasswordAdorment'
 import AnalyticsService from '../../../../services/analyticsService'
-import { useForm, Controller, SubmitHandler } from 'react-hook-form'
+import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 import { FormInput } from '../../../../components/common/FormInput'
 import { selectUser } from '../../../../store/slices/userSlice'
 import { IUser } from '../../../../models/storeModels/IUser'
+import { resetPass } from '../../../../services/api/userApi'
 import { UserEvents } from '../../../../models/analitycs'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { RecoveryPassFormContainer } from './styles'
 import { SubmitBtn } from '../../../SignUp/styles'
 import { useAppSelector } from '../../../../hooks'
 import { useTranslation } from 'react-i18next'
+import { useParams } from 'react-router-dom'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
 import React, { useState } from 'react'
@@ -28,6 +30,7 @@ const RecoveryPassForm = ({ callback }: RecoveryPassFormParams) => {
    const [showNewPassword, setShowNewPassword] = useState(false)
    const [showConfirmPassword, setShowConfirmPassword] = useState(false)
    const user = useAppSelector(selectUser, shallowEqual) as IUser
+   const { token } = useParams()
    const { t } = useTranslation()
 
    const validationSchema = Yup.object().shape({
@@ -48,6 +51,7 @@ const RecoveryPassForm = ({ callback }: RecoveryPassFormParams) => {
       handleSubmit,
       formState: { errors, isValid, isDirty, isLoading },
       control,
+      setError,
    } = useForm({
       resolver: yupResolver(validationSchema),
       mode: 'onChange',
@@ -55,11 +59,26 @@ const RecoveryPassForm = ({ callback }: RecoveryPassFormParams) => {
 
    const disabledSubmitBtn = !isValid || !isDirty || isLoading
 
-   const onSubmit: SubmitHandler<IFormInput> = async (data: IFormInput) => {
-      // ...submit logic
-      AnalyticsService.track(UserEvents.RECOVERY_PASS_SUBMITTED, {})
-      AnalyticsService.identify(user?.id)
-      callback(2)
+   const onSubmit: SubmitHandler<IFormInput> = async ({
+      newPass,
+   }: IFormInput) => {
+      if (newPass && token) {
+         resetPass(token, newPass)
+            .then((res) => {
+               AnalyticsService.track(UserEvents.RECOVERY_PASS_SUBMITTED, {})
+               AnalyticsService.identify(user?.id)
+               callback(2)
+            })
+            .catch((e) => {
+               setError('newPass', {
+                  type: 'manual',
+               })
+               setError('confirmNewPass', {
+                  type: 'manual',
+                  message: e?.data?.message,
+               })
+            })
+      }
    }
 
    const handleShowPassword = () => setShowNewPassword((show) => !show)

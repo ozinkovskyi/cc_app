@@ -90,7 +90,6 @@ const SignUp = () => {
          AnalyticsService.identify(user?.id)
          navigate(ROUTES.HOME)
       } catch (e) {
-         console.log(e)
          setError('email', {
             type: 'manual',
             message: t('validation_messages.emailAlreadyRegistered'),

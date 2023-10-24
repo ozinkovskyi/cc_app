@@ -56,7 +56,7 @@ const translation = {
       recovery_pass: {
          title: 'Réinitialiser le mot de passe',
          subtitle:
-            'Entrez votre email et nous vous enverrons un lien pour réinitialiser votre mot de passe',
+            "Presque là! Créez un nouveau mot de passe solide et replongez-vous dans l'action!",
          new_pass: 'Nouveau mot de passe',
          confirm_pass: 'Confirmer le mot de passe',
          btn: 'Sauvegarder le nouveau mot de passe',

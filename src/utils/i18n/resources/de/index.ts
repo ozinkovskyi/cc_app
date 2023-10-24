@@ -56,7 +56,7 @@ const translation = {
       recovery_pass: {
          title: 'Passwort zurücksetzen',
          subtitle:
-            'Geben Sie Ihre E-Mail ein und wir senden Ihnen einen Link zum Zurücksetzen des Passworts',
+            'Fast geschafft! Erstellen Sie ein starkes neues Passwort und legen Sie wieder los!',
          new_pass: 'Neues Passwort',
          confirm_pass: 'Passwort bestätigen',
          btn: 'Neues Passwort speichern',

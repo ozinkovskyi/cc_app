@@ -53,7 +53,7 @@ const translation = {
       },
       recovery_pass: {
          title: '重置密码',
-         subtitle: '输入您的电子邮件，我们将发送密码重置链接',
+         subtitle: '快完成了！创建一个强大的新密码，然后重新开始行动！',
          new_pass: '新密码',
          confirm_pass: '确认密码',
          btn: '保存新密码',

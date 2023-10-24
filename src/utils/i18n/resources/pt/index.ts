@@ -55,8 +55,7 @@ const translation = {
       },
       recovery_pass: {
          title: 'Redefinir senha',
-         subtitle:
-            'Insira seu email e nós enviaremos um link para redefinir a senha',
+         subtitle: 'Quase lá! Crie uma nova senha forte e volte à ação!',
          new_pass: 'Nova senha',
          confirm_pass: 'Confirmar senha',
          btn: 'Salvar nova senha',

@@ -3,6 +3,7 @@ import { useForm, Controller, SubmitHandler } from 'react-hook-form'
 import { FormInput } from '../../../../components/common/FormInput'
 import { selectUser } from '../../../../store/slices/userSlice'
 import { IUser } from '../../../../models/storeModels/IUser'
+import { checkMail } from '../../../../services/api/userApi'
 import { UserEvents } from '../../../../models/analitycs'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { SubmitBtn } from '../../../SignUp/styles'
@@ -36,6 +37,7 @@ const ForgotPassForm = ({ callback }: ForgotPassFormParams) => {
       handleSubmit,
       control,
       formState: { errors, isValid, isDirty, isLoading },
+      setError,
    } = useForm<IFormInput>({
       resolver: yupResolver(validationSchema),
       mode: 'onChange',
@@ -46,11 +48,18 @@ const ForgotPassForm = ({ callback }: ForgotPassFormParams) => {
    const onSubmit: SubmitHandler<IFormInput> = async (data: IFormInput) => {
       try {
          const { email } = data
-         // Logic for handling password reset
-         // await dispatch(...)
-         AnalyticsService.track(UserEvents.FORGOT_PASS_SUBMITTED, {})
-         AnalyticsService.identify(user?.id)
-         callback(2)
+         if (email) {
+            await checkMail(email)
+               .then((res) => res.data?.isExist && callback(2))
+               .catch((e) => {
+                  setError('email', {
+                     type: 'manual',
+                     message: e.response?.data?.message,
+                  })
+               })
+            AnalyticsService.track(UserEvents.FORGOT_PASS_SUBMITTED, {})
+            AnalyticsService.identify(user?.id)
+         }
       } catch (e) {
          console.log(e)
       }

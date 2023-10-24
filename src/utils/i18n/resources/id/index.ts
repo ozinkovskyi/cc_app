@@ -56,7 +56,7 @@ const translation = {
       recovery_pass: {
          title: 'Atur ulang kata sandi',
          subtitle:
-            'Masukkan email Anda, dan kami akan mengirimkan tautan untuk mengatur ulang kata sandi',
+            'Hampir selesai! Buat kata sandi baru yang kuat dan kembali beraksi!',
          new_pass: 'Kata sandi baru',
          confirm_pass: 'Konfirmasi kata sandi',
          btn: 'Simpan Kata Sandi Baru',

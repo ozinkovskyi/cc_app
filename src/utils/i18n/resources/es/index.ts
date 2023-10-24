@@ -56,7 +56,7 @@ const translation = {
       recovery_pass: {
          title: 'Restablecer contraseña',
          subtitle:
-            'Introduce tu correo electrónico y te enviaremos un enlace para restablecer la contraseña',
+            '¡Casi listo! Crea una nueva contraseña fuerte y vuelve a la acción!',
          new_pass: 'Nueva contraseña',
          confirm_pass: 'Confirmar contraseña',
          btn: 'Guardar nueva contraseña',

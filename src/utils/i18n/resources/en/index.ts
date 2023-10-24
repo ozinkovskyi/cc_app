@@ -54,7 +54,8 @@ const translation = {
       },
       recovery_pass: {
          title: 'Reset password',
-         subtitle: "Enter your email, and we'll send a link for password reset",
+         subtitle:
+            'Almost there! Create a strong new password and jump back into action!',
          new_pass: 'New password',
          confirm_pass: 'Confirm password',
          btn: 'Save New Password',

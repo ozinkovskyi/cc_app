@@ -74,3 +74,28 @@ export const activateAccount = async (link: string): Promise<AxiosResponse> => {
       return Promise.reject(e)
    }
 }
+
+export const resetPass = async (token: string, newPassword: string) => {
+   try {
+      return api.post('/user/reset', {
+         token,
+         newPassword,
+      })
+   } catch (e) {
+      console.error(e)
+      return Promise.reject(e)
+   }
+}
+
+export const checkMail = async (email: string): Promise<AxiosResponse> => {
+   try {
+      return await axios.get<AuthResponse>(`${API_URL}/user/recovery`, {
+         params: {
+            email,
+         },
+      })
+   } catch (e) {
+      console.error(e)
+      return Promise.reject(e)
+   }
+}

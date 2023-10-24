@@ -56,7 +56,7 @@ const translation = {
       recovery_pass: {
          title: 'Zresetuj hasło',
          subtitle:
-            'Wprowadź swój adres e-mail, a my wyślemy link do resetowania hasła',
+            'Prawie gotowe! Utwórz mocne nowe hasło i wróć do działania!',
          new_pass: 'Nowe hasło',
          confirm_pass: 'Potwierdź hasło',
          btn: 'Zapisz nowe hasło',

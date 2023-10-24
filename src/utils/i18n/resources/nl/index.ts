@@ -56,7 +56,7 @@ const translation = {
       recovery_pass: {
          title: 'Wachtwoord resetten',
          subtitle:
-            'Voer je e-mail in en we sturen een link om je wachtwoord te resetten',
+            'Bijna klaar! Maak een sterk nieuw wachtwoord aan en spring terug in actie!',
          new_pass: 'Nieuw wachtwoord',
          confirm_pass: 'Bevestig wachtwoord',
          btn: 'Nieuw wachtwoord opslaan',

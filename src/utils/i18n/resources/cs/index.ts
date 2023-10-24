@@ -56,7 +56,7 @@ const translation = {
       recovery_pass: {
          title: 'Obnovit heslo',
          subtitle:
-            'Zadejte svůj email a my vám pošleme odkaz pro obnovení hesla',
+            'Už to skoro máte! Vytvořte silné nové heslo a vrátíte se zpět do akce!',
          new_pass: 'Nové heslo',
          confirm_pass: 'Potvrdit heslo',
          btn: 'Uložit nové heslo',

@@ -56,7 +56,7 @@ const translation = {
       recovery_pass: {
          title: 'Şifreyi sıfırla',
          subtitle:
-            'E-postanızı girin ve şifre sıfırlama bağlantısını gönderelim',
+            'Neredeyse oradasınız! Güçlü bir yeni şifre oluşturun ve harekete geçin!',
          new_pass: 'Yeni şifre',
          confirm_pass: 'Şifreyi onayla',
          btn: 'Yeni Şifreyi Kaydet',

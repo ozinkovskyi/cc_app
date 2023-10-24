@@ -54,7 +54,8 @@ const translation = {
       },
       recovery_pass: {
          title: '비밀번호 재설정',
-         subtitle: '이메일을 입력하면 비밀번호 재설정 링크를 보내드립니다',
+         subtitle:
+            '거의 다 됐어요! 강력한 새 비밀번호를 만들고 다시 활동을 시작하세요!',
          new_pass: '새 비밀번호',
          confirm_pass: '비밀번호 확인',
          btn: '새 비밀번호 저장',
