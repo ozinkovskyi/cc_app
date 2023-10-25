@@ -39,7 +39,7 @@ export const logout = async (): Promise<void> => {
       return await api.post('/user/logout')
    } catch (e) {
       console.error(e)
-      throw e
+      return Promise.reject(e)
    }
 }
 
@@ -94,6 +94,15 @@ export const checkMail = async (email: string): Promise<AxiosResponse> => {
             email,
          },
       })
+   } catch (e) {
+      console.error(e)
+      return Promise.reject(e)
+   }
+}
+
+export const deleteUser = async (): Promise<AxiosResponse> => {
+   try {
+      return await api.delete(`${API_URL}/user`)
    } catch (e) {
       console.error(e)
       return Promise.reject(e)

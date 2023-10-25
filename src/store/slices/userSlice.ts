@@ -1,5 +1,6 @@
 import {
    checkAuth,
+   deleteUser,
    login,
    logout,
    registration,
@@ -47,6 +48,11 @@ export const loginUser = createAsyncThunk<
 
 export const logoutUser = createAsyncThunk('user/logout', async () => {
    await logout()
+   clearTokens()
+})
+
+export const deleteAccount = createAsyncThunk('user/delete', async () => {
+   await deleteUser()
    clearTokens()
 })
 

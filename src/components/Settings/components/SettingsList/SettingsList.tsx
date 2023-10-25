@@ -10,6 +10,7 @@ import {
    togglePrivacy,
 } from '../../../../store/slices/settingsSlice'
 import { ModalTypes } from '../../../../models/storeModels/IModal'
+import SettingsDeleteItem from './components/SettingsDeleteItem'
 import { openModal } from '../../../../store/slices/modalSlice'
 import SettingsListItem from './components/SettingsListItem'
 import { useAppDispatch } from '../../../../hooks'
@@ -70,6 +71,7 @@ const SettingsList = () => {
                key={i}
             />
          ))}
+         <SettingsDeleteItem />
       </SettingsListContainer>
    )
 }
