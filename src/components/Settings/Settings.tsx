@@ -1,3 +1,6 @@
+import { getIsSettings } from '../../store/slices/settingsSlice'
+import { useAppSelector } from '../../hooks'
+import { shallowEqual } from 'react-redux'
 import { SettingsWrapper } from './styles'
 import React, { lazy } from 'react'
 
@@ -9,8 +12,10 @@ const Language = lazy(() => import('./components/Language'))
 const MainSettings = lazy(() => import('./components/MainSettings'))
 
 const Settings: React.FC = () => {
+   const isSettings: boolean = useAppSelector(getIsSettings, shallowEqual)
+
    return (
-      <SettingsWrapper>
+      <SettingsWrapper hidden={!isSettings}>
          <MainSettings />
          <Profile />
          <Language />

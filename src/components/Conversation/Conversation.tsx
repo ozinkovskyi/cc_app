@@ -15,7 +15,7 @@ const Conversation: React.FC = React.memo(() => {
       shallowEqual
    )
    const isSmallScreen = useMediaQuery((theme: Theme) =>
-      theme.breakpoints.down('md')
+      theme.breakpoints.down('sm')
    )
    const hidden = backToList && isSmallScreen
 
