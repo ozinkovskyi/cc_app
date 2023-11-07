@@ -10,9 +10,9 @@ const DashboardFooterColumn: React.FC<Props> = ({ title, list }) => {
    return (
       <DashboardFooterColumnContainer>
          <Typography variant={'h3'}>{title}</Typography>
-         {list.map((l) => (
-            <DashboardFooterLink disableRipple>
-               <Typography variant={'body2'}>{l}</Typography>
+         {list.map(({ label, onClick }) => (
+            <DashboardFooterLink disableRipple onClick={onClick}>
+               <Typography variant={'body2'}>{label}</Typography>
             </DashboardFooterLink>
          ))}
       </DashboardFooterColumnContainer>

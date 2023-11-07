@@ -1,11 +1,7 @@
-import {
-   DashboardContainer,
-   DashboardScrollContainer,
-   DashboardWrapper,
-} from './styles'
 import useTrackTimeSpentOnPage from '../../hooks/Analitycs/useTrackTimeSpentOnPage'
 import useAnalyticsPageView from '../../hooks/Analitycs/useAnalyticsPageView'
 import { PageNames, SessionEvents } from '../../models/analitycs'
+import { DashboardContainer, DashboardWrapper } from './styles'
 import DashboardContent from './components/DashboardContent'
 import DashboardHeader from './components/DashboardHeader'
 import Hero from './components/Hero'

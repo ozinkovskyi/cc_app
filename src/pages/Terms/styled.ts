@@ -1,3 +1,4 @@
+import { ScrollContainer } from '../../components/common/styles'
 import { styled } from '@mui/system'
 import { device } from '../../theme'
 import { Box } from '@mui/material'
@@ -5,7 +6,7 @@ import { Box } from '@mui/material'
 export const TermsHeaderContainer = styled(Box)`
    width: 100%;
    box-sizing: border-box;
-   padding: 36px 0 0 0;
+   padding: 36px 0 24px 0;
    user-select: none;
    img {
       cursor: pointer;
@@ -29,5 +30,20 @@ export const TermsContainer = styled(Box)`
    }
    @media (max-width: 600px) {
       padding: 0 20px;
+   }
+`
+
+export const TermsScrollContainer = styled(ScrollContainer)`
+   box-sizing: border-box;
+   padding: 0 0 48px 0;
+   h1,
+   p,
+   li,
+   ul {
+      font-family: 'Manrope, sans-serif';
+      color: ${({ theme }) => theme.palette.white.secondary};
+   }
+   a {
+      color: ${({ theme }) => theme.palette.white.primary};
    }
 `

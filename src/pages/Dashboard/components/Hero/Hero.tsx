@@ -9,63 +9,19 @@ import {
 import mobLogo from '../../../../assets/img/logo/be-closer-title-small.svg'
 import logo from '../../../../assets/img/logo/be_closer_title.svg'
 import HeroLinkBlock from './components/HeroLinkBlock'
+import { HERO_LABELS } from '../../../../constants'
 import React, { useState, useEffect } from 'react'
 import HeroBottom from './components/HeroBottom'
 import { useMediaQuery } from '@mui/material'
 
 const Hero: React.FC = () => {
    const isMobile = useMediaQuery(() => '(max-width: 750px)')
-   const labels: string[] = [
-      'Influencers',
-      'Artists',
-      'Actors',
-      'Musicians',
-      'YouTubers',
-      'Bloggers',
-      'Entrepreneurs',
-      'Athletes',
-      'Authors',
-      'Fashion Icons',
-      'Models',
-      'Chefs',
-      'Politicians',
-      'Activists',
-      'Scientists',
-      'Tech Innovators',
-      'Business Leaders',
-      'Professional Gamers',
-      'Podcasters',
-      'Dancers',
-      'Photographers',
-      'Film Directors',
-      'Visual Artists',
-      'Comedians',
-      'Social Media Stars',
-      'Journalists',
-      'Radio Personalities',
-      'Motivational Speakers',
-      'Illustrators',
-      'Graphic Designers',
-      'DJs',
-      'Vloggers',
-      'Stage Performers',
-      'Screenwriters',
-      'Cinematographers',
-      'Fashion Designers',
-      'Makeup Artists',
-      'Public Speakers',
-      'Environmentalists',
-      'Historical Figures',
-      'Fictional Characters',
-      'Philanthropists',
-      'Anyone from your idols',
-   ]
 
    const [currIndex, setCurrIndex] = useState<number>(0)
 
    useEffect(() => {
       const interval = setInterval(() => {
-         setCurrIndex((prevIndex) => (prevIndex + 1) % labels.length)
+         setCurrIndex((prevIndex) => (prevIndex + 1) % HERO_LABELS.length)
       }, 2500)
 
       return () => clearInterval(interval)
@@ -85,7 +41,7 @@ const Hero: React.FC = () => {
                The AI chathub for engagement with
             </HeroContentSubTitle>
             <HeroSubtitleBtn disableRipple>
-               {labels.map((label, i) => (
+               {HERO_LABELS.map((label, i) => (
                   <HeroSubtitleTypography
                      variant={'h2'}
                      key={label}
