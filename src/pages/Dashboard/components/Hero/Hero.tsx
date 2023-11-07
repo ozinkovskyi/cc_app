@@ -25,7 +25,6 @@ const Hero: React.FC = () => {
       'Entrepreneurs',
       'Athletes',
       'Authors',
-      'TV Personalities',
       'Fashion Icons',
       'Models',
       'Chefs',
@@ -58,10 +57,7 @@ const Hero: React.FC = () => {
       'Environmentalists',
       'Historical Figures',
       'Fictional Characters',
-      'Reality TV Stars',
-      'Talk Show Hosts',
       'Philanthropists',
-      'AI Personalities',
       'Anyone from your idols',
    ]
 
