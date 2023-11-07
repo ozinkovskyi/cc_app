@@ -21,7 +21,7 @@ const HeroLinkBlock = () => {
 
    return (
       <HeroLinkWrapper>
-         <HeroLinkTitle variant="body1">Also available on</HeroLinkTitle>
+         <HeroLinkTitle variant="body1">Available soon on</HeroLinkTitle>
          <HeroLinkContent>
             <DashboardIcoWrapper>
                <AppleIco />

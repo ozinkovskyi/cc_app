@@ -29,7 +29,7 @@ const DashboardContent: React.FC = () => {
             title={
                'Inspiring conversations, \n' +
                'lifelong friendships.\n' +
-               'Be more, Be closer !'
+               'Be greater, Be closer !'
             }
             child={<SignUpBtn />}
          />

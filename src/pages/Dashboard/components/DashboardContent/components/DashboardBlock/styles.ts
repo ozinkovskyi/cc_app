@@ -17,6 +17,7 @@ export const DashboardBlockTitle = styled(Typography)`
    font-weight: 800;
    line-height: 120%; /* 81.6px */
    letter-spacing: -1.36px;
+   margin: 0 0 24px 0;
 
    @media ${device.md.max} {
       font-size: 46px;

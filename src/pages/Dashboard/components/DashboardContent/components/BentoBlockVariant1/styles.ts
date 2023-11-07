@@ -1,3 +1,4 @@
+import { device } from '../../../../../../theme'
 import { styled } from '@mui/system'
 import { Box } from '@mui/material'
 
@@ -9,13 +10,42 @@ export const BentoBlockWrapper = styled(Box)`
 `
 
 export const BentoBlockContainer = styled(Box)`
+   box-sizing: border-box;
+   padding: 24px;
    display: flex;
+   flex-direction: column;
+   justify-content: flex-end;
    height: inherit;
    border-radius: 24px;
    border: 1px solid ${({ theme }) => theme.palette.dashboard.border.variant1};
    box-shadow: 0 20px 40px 0 rgba(36, 23, 34, 0.14);
    backdrop-filter: blur(50px);
    background: ${({ theme }) => theme.palette.dashboard.background.variant1};
+
+   h1 {
+      font-size: 40px;
+      font-weight: 800;
+      margin: 0 0 32px 0;
+   }
+
+   h3 {
+      width: 85%;
+   }
+
+   @media ${device.md.max} {
+      h1 {
+         font-size: 34px;
+         margin: 0 0 16px 0;
+      }
+      h3 {
+         width: 100%;
+      }
+   }
+   @media ${device.sm.max} {
+      h1 {
+         font-size: 28px;
+      }
+   }
 `
 
 export const BentoBlockFirstRow = styled(Box)`
@@ -29,6 +59,9 @@ export const BentoBlockFirstRow = styled(Box)`
 
    & > :nth-of-type(2) {
       flex: 4 1 0;
+      h3 {
+         width: 100%;
+      }
    }
 
    @media (max-width: 700px) {
@@ -54,6 +87,9 @@ export const BentoBlockSecondRow = styled(Box)`
 
    & > :first-of-type {
       flex: 4 1 0;
+      h3 {
+         width: 100%;
+      }
    }
 
    & > :nth-of-type(2) {

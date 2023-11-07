@@ -15,7 +15,56 @@ import { useMediaQuery } from '@mui/material'
 
 const Hero: React.FC = () => {
    const isMobile = useMediaQuery(() => '(max-width: 750px)')
-   const labels: string[] = ['Influencers', 'Artists', 'Actors']
+   const labels: string[] = [
+      'Influencers',
+      'Artists',
+      'Actors',
+      'Musicians',
+      'YouTubers',
+      'Bloggers',
+      'Entrepreneurs',
+      'Athletes',
+      'Authors',
+      'TV Personalities',
+      'Fashion Icons',
+      'Models',
+      'Chefs',
+      'Politicians',
+      'Activists',
+      'Scientists',
+      'Tech Innovators',
+      'Business Leaders',
+      'Professional Gamers',
+      'Podcasters',
+      'Dancers',
+      'Photographers',
+      'Film Directors',
+      'Visual Artists',
+      'Comedians',
+      'Social Media Stars',
+      'Journalists',
+      'Radio Personalities',
+      'Motivational Speakers',
+      'Illustrators',
+      'Graphic Designers',
+      'DJs',
+      'Vloggers',
+      'Stage Performers',
+      'Screenwriters',
+      'Cinematographers',
+      'Fashion Designers',
+      'Makeup Artists',
+      'Public Speakers',
+      'Environmentalists',
+      'Historical Figures',
+      'Fictional Characters',
+      'Reality TV Stars',
+      'Talk Show Hosts',
+      'Philanthropists',
+      'AI Personalities',
+      'Anyone from your idols',
+   ]
+
    const [currIndex, setCurrIndex] = useState<number>(0)
 
    useEffect(() => {

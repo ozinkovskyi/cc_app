@@ -22,6 +22,15 @@ export const HeroContainer = styled(Box)`
 export const HeroContentTitle = styled(Box)`
    display: flex;
    box-sizing: content-box;
+
+   img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      -moz-user-select: none;
+      -webkit-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+   }
 `
 
 export const HeroContentSubTitleWrapper = styled(Box)`
