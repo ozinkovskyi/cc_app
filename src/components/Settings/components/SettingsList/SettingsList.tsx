@@ -13,7 +13,9 @@ import { ModalTypes } from '../../../../models/storeModels/IModal'
 import SettingsDeleteItem from './components/SettingsDeleteItem'
 import { openModal } from '../../../../store/slices/modalSlice'
 import SettingsListItem from './components/SettingsListItem'
+import { ROUTES } from '../../../../models/router/IRoute'
 import { useAppDispatch } from '../../../../hooks'
+import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import React, { ReactElement } from 'react'
 
@@ -25,6 +27,7 @@ export interface IMenuItem {
 const SettingsList = () => {
    const { t } = useTranslation()
    const dispatch = useAppDispatch()
+   const navigate = useNavigate()
    const handleBugReportModal = () => {
       dispatch(
          openModal({
@@ -57,7 +60,7 @@ const SettingsList = () => {
       {
          icon: <FileIco />,
          text: t('settings.terms_of_use'),
-         onClick: () => null,
+         onClick: () => navigate(ROUTES.TERMS),
       },
    ]
 
