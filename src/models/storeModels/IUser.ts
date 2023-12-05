@@ -5,6 +5,7 @@ export interface IUser {
 }
 
 export interface IUserState {
+   isDemo: boolean
    isAuth: boolean
    user: IUser | null
    loading: boolean

@@ -9,6 +9,7 @@ import { ReactComponent as AndroidIco } from '../../../../../../assets/img/andro
 import { ReactComponent as AppleIco } from '../../../../../../assets/img/apple.svg'
 import AnalyticsService from '../../../../../../services/analyticsService'
 import { InteractionEvents } from '../../../../../../models/analitycs'
+import DemoBtn from '../DemoBtn'
 import React from 'react'
 
 const HeroLinkBlock = () => {
@@ -21,6 +22,7 @@ const HeroLinkBlock = () => {
 
    return (
       <HeroLinkWrapper>
+         <DemoBtn />
          <HeroLinkTitle variant="body1">Available soon on</HeroLinkTitle>
          <HeroLinkContent>
             <DashboardIcoWrapper>

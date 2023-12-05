@@ -5,13 +5,14 @@ import {
    logout,
    registration,
 } from '../../services/api/userApi'
+import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { clearTokens, setAccessToken } from '../../services/authService'
 import { AuthResponse } from '../../models/response/authResponse'
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { IUserState } from '../../models/storeModels/IUser'
 import { IGlobalState } from '../../models/storeModels'
 
 const initialState: IUserState = {
+   isDemo: false,
    isAuth: false,
    user: null,
    loading: false,
@@ -72,7 +73,11 @@ export const checkAuthUser = createAsyncThunk(
 const userSlice = createSlice({
    name: 'user',
    initialState,
-   reducers: {},
+   reducers: {
+      toggleIsDemo: (state, action: PayloadAction<boolean>) => {
+         state.isDemo = action.payload
+      },
+   },
    extraReducers: (builder) => {
       builder
          .addCase(checkAuthUser.pending, (state) => {
@@ -132,6 +137,9 @@ const userSlice = createSlice({
    },
 })
 
+export const { toggleIsDemo } = userSlice.actions
+
+export const selectIsDemo = (state: IGlobalState) => state.user.isDemo
 export const selectIsAuth = (state: IGlobalState) => state.user.isAuth
 export const selectUser = (state: IGlobalState) => state.user.user
 export const selectUserId = (state: IGlobalState) => state.user.user?.id

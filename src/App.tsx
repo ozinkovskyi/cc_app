@@ -14,6 +14,7 @@ import store from './store'
 import theme from './theme'
 import React from 'react'
 import 'normalize.css'
+
 const AppContainer = styled(Box)`
    background: ${({ theme }) => theme.palette.black.secondary};
    box-sizing: border-box;
