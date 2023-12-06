@@ -1,6 +1,10 @@
+import { Box, Typography } from '@mui/material'
 import { device } from '../../../../../theme'
 import { styled } from '@mui/system'
-import { Box } from '@mui/material'
+
+export const ConversationOptionsTitle = styled(Typography)`
+   margin: 0 0 24px 0;
+`
 
 export const ConversationOptionsWrapper = styled(Box)`
    max-height: 180px;

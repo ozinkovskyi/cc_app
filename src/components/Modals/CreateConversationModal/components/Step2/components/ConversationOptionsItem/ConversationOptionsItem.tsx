@@ -1,13 +1,14 @@
 import {
    getSelectedInterlocutorId,
    selectInterlocutor,
+   selectInterlocutorsOptions,
 } from '../../../../../../../store/slices/conversationSlice'
 import { IInterlocutorOption } from '../../../../../../../models/storeModels/IConveration'
 import { useAppDispatch, useAppSelector } from '../../../../../../../hooks'
 import { ConversationOptionsItemContainer } from './styles'
+import React, { useCallback, useEffect } from 'react'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
-import React, { useCallback } from 'react'
 
 interface ConversationOptionsItemProps {
    interlocutor: IInterlocutorOption
@@ -17,6 +18,7 @@ const ConversationOptionsItem: React.FC<ConversationOptionsItemProps> = ({
    interlocutor,
 }) => {
    const { name, description, id } = interlocutor
+   const options = useAppSelector(selectInterlocutorsOptions, shallowEqual)
    const dispatch = useAppDispatch()
    const currInterlocutorId = useAppSelector(
       getSelectedInterlocutorId,
@@ -36,6 +38,10 @@ const ConversationOptionsItem: React.FC<ConversationOptionsItemProps> = ({
       },
       [dispatch]
    )
+
+   useEffect(() => {
+      dispatch(selectInterlocutor(options[0]))
+   }, [])
 
    return (
       <ConversationOptionsItemContainer

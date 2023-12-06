@@ -3,6 +3,7 @@ import {
    ConversationErrorWrapper,
    ConversationFooterContainer,
    ConversationLinkContainer,
+   ConversationOptionsTitle,
    ConversationOptionsWrapper,
 } from './styles'
 import {
@@ -17,6 +18,7 @@ import { useAppDispatch, useAppSelector } from '../../../../../hooks'
 import { closeModal } from '../../../../../store/slices/modalSlice'
 import { InteractionEvents } from '../../../../../models/analitycs'
 import { ConversationCreateBtn } from '../Step1/styles'
+import { truncateStr } from '../../../../../utils'
 import { useTranslation } from 'react-i18next'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
@@ -32,6 +34,10 @@ interface Props {
 
 const Step2: React.FC<Props> = ({ callback, error, setError }: Props) => {
    const options = useAppSelector(selectInterlocutorsOptions, shallowEqual)
+   const truncatedOptions = options.map(({ description, ...rest }) => ({
+      description: truncateStr(description, 120),
+      ...rest,
+   }))
    const selectedInterlocutorName = useAppSelector(
       getSelectedInterlocutorName,
       shallowEqual
@@ -66,8 +72,11 @@ const Step2: React.FC<Props> = ({ callback, error, setError }: Props) => {
 
    return (
       <form onSubmit={handleSubmit(onSubmit)}>
+         <ConversationOptionsTitle variant={'body1'}>
+            {options.length} matches found
+         </ConversationOptionsTitle>
          <ConversationOptionsWrapper>
-            {options.map((item, i) => (
+            {truncatedOptions.map((item, i) => (
                <ConversationOptionsItem key={i} interlocutor={item} />
             ))}
          </ConversationOptionsWrapper>
