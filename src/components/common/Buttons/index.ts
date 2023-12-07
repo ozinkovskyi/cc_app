@@ -36,5 +36,5 @@ export const SignUpBtn = styled(Button)`
 `
 
 export const CircularProgress = styled(Circular)`
-   color: ${({ theme }) => theme.palette.dashboard.background.variant2};
+   color: #e293d2;
 `

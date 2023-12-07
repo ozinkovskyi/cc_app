@@ -1,5 +1,6 @@
 import { StyledEngineProvider, ThemeProvider } from '@mui/material/styles'
 import useSessionTimer from './hooks/Analitycs/useSessionTimer'
+import CookiesBlock from './components/CookiesBlock'
 import { ErrorBoundary } from 'react-error-boundary'
 import { I18nextProvider } from 'react-i18next'
 import GlobalModal from './components/Modals'
@@ -34,6 +35,7 @@ const Main: React.FC = () => {
          <Analytics />
          <AppRouter />
          <GlobalModal />
+         <CookiesBlock />
       </AppContainer>
    )
 }

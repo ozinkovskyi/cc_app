@@ -24,6 +24,8 @@ export const HeroContentTitle = styled(Box)`
    box-sizing: content-box;
 
    img {
+      max-width: 100%;
+      height: auto;
       -webkit-user-drag: none;
       user-drag: none;
       -moz-user-select: none;
