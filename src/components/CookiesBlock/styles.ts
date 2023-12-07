@@ -25,7 +25,7 @@ export const CookiesBlockContainer = styled(Box)<{ hidden: boolean }>`
    }
 
    @media ${device.xs.max} {
-      top: calc(100vh - 156px);
+      top: calc(100vh - 160px);
       width: calc(100% - 40px);
       justify-content: space-between;
    }
