@@ -1,13 +1,20 @@
-import { registerUser } from '../../../../../../store/slices/userSlice'
-import { useAppDispatch } from '../../../../../../hooks'
-import { DemoBtnContainer } from './styles'
+import {
+   registerUser,
+   selectLoading,
+} from '../../../../../../store/slices/userSlice'
+import { CircularProgress } from '../../../../../../components/common/Buttons'
+import { useAppDispatch, useAppSelector } from '../../../../../../hooks'
+import { DemoBtnContainer, DemoBtnWrapper } from './styles'
 import { Typography } from '@mui/material'
+
+import { shallowEqual } from 'react-redux'
 import { v4 as uuidv4 } from 'uuid'
 import { debounce } from 'lodash'
 import React from 'react'
 
 const DemoBtn = () => {
    const dispatch = useAppDispatch()
+   const loading = useAppSelector(selectLoading, shallowEqual)
 
    const handleClick = debounce(async () => {
       const id = uuidv4().replace(/-/g, '')
@@ -22,9 +29,15 @@ const DemoBtn = () => {
    }, 3000)
 
    return (
-      <DemoBtnContainer onClick={handleClick}>
-         <Typography variant="body1">Try Demo</Typography>
-      </DemoBtnContainer>
+      <DemoBtnWrapper>
+         <DemoBtnContainer onClick={handleClick}>
+            {loading ? (
+               <CircularProgress size={24} />
+            ) : (
+               <Typography variant="body1">Join Free Trial</Typography>
+            )}
+         </DemoBtnContainer>
+      </DemoBtnWrapper>
    )
 }
 

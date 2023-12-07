@@ -1,5 +1,5 @@
+import { Button, CircularProgress as Circular } from '@mui/material'
 import { drumRollAnimation } from '../styles/animation'
-import { Button } from '@mui/material'
 import { styled } from '@mui/system'
 
 export const SignUpBtn = styled(Button)`
@@ -33,4 +33,8 @@ export const SignUpBtn = styled(Button)`
       border: 1px solid ${({ theme }) => theme.palette.white.secondary};
       cursor: not-allowed;
    }
+`
+
+export const CircularProgress = styled(Circular)`
+   color: ${({ theme }) => theme.palette.dashboard.background.variant2};
 `
