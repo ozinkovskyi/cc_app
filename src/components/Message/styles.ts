@@ -8,6 +8,7 @@ import { styled } from '@mui/system'
 import { device } from '../../theme'
 import { Box } from '@mui/material'
 export const MsgContainer = styled(Box)<{ role: Role; shiftDate: boolean }>`
+   box-sizing: border-box;
    display: flex;
    max-width: 440px;
    flex-direction: ${({ shiftDate }) => (shiftDate ? 'column' : 'row')};
