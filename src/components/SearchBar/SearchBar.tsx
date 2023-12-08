@@ -74,7 +74,11 @@ const SearchBar: React.FC = () => {
          <SearchBarContentContainer>
             <CountContainer variant={'body2'}>
                {filteredMessageList.length && searchText
-                  ? `${filteredMessageList.length} ${t('search.found')}`
+                  ? `${filteredMessageList.length} ${
+                       filteredMessageList.length === 1
+                          ? t('search.found')
+                          : t('search.found_plural')
+                    } `
                   : t('search.empty')}
             </CountContainer>
             {searchText &&

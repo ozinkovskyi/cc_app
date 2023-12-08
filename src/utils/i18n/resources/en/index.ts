@@ -17,7 +17,8 @@ const translation = {
    },
    search: {
       empty: 'No messages found',
-      found: 'messages found',
+      found: 'message found',
+      found_plural: 'messages found',
    },
    context_menu: {
       settings: 'Settings',

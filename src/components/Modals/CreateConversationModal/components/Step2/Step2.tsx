@@ -73,7 +73,8 @@ const Step2: React.FC<Props> = ({ callback, error, setError }: Props) => {
    return (
       <form onSubmit={handleSubmit(onSubmit)}>
          <ConversationOptionsTitle variant={'body1'}>
-            {options.length} matches found
+            {options.length}{' '}
+            {options.length === 1 ? 'match found' : 'matches found'}
          </ConversationOptionsTitle>
          <ConversationOptionsWrapper>
             {truncatedOptions.map((item, i) => (
