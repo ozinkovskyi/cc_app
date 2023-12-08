@@ -1,4 +1,12 @@
 import {
+   addConversation,
+   getSelectedInterlocutor,
+   getSelectedInterlocutorName,
+   moveBackToList,
+   selectConversation,
+   selectInterlocutorsOptions,
+} from '../../../../../store/slices/conversationSlice'
+import {
    ConversationCreateBtnWrapper,
    ConversationErrorWrapper,
    ConversationFooterContainer,
@@ -6,13 +14,8 @@ import {
    ConversationOptionsTitle,
    ConversationOptionsWrapper,
 } from './styles'
-import {
-   addConversation,
-   getSelectedInterlocutor,
-   getSelectedInterlocutorName,
-   selectInterlocutorsOptions,
-} from '../../../../../store/slices/conversationSlice'
 import ConversationOptionsItem from './components/ConversationOptionsItem/ConversationOptionsItem'
+import { IConversation } from '../../../../../models/storeModels/IConveration'
 import AnalyticsService from '../../../../../services/analyticsService'
 import { useAppDispatch, useAppSelector } from '../../../../../hooks'
 import { closeModal } from '../../../../../store/slices/modalSlice'
@@ -58,9 +61,18 @@ const Step2: React.FC<Props> = ({ callback, error, setError }: Props) => {
    const onSubmit = () => {
       if (selectedInterlocutorName) {
          dispatch(addConversation(selectedInterlocutor))
-            .then((res: any) =>
-               res?.error ? setError(res.payload) : dispatch(closeModal())
-            )
+            .then((res: any) => {
+               if (res?.error) {
+                  setError(res.payload)
+               } else {
+                  dispatch(closeModal())
+                  return res.payload
+               }
+            })
+            .then((conversation: IConversation) => {
+               dispatch(selectConversation(conversation))
+               dispatch(moveBackToList(false))
+            })
             .finally(() => {
                AnalyticsService.track(
                   InteractionEvents.CTA_CONVERSATION_CREATED,
