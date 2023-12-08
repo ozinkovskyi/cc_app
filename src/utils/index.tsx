@@ -10,7 +10,7 @@ export const formattedDate = (date: string) =>
       hour: '2-digit',
       minute: '2-digit',
    })
-export const getShiftDate = (length: number) => length > 30
+export const getShiftDate = (length: number) => length > 20
 
 export const highlightSearchText = (text: string, highlight: string) => {
    if (!highlight || !text) return text
