@@ -1,4 +1,5 @@
 import { AuthResponse } from '../../models/response/authResponse'
+import { CodeResponse } from '@react-oauth/google'
 import axios, { AxiosResponse } from 'axios'
 import api from '../apiService'
 
@@ -27,6 +28,19 @@ export const login = async (
       return await api.post<AuthResponse>('/user/login', {
          email,
          password,
+      })
+   } catch (e) {
+      console.error(e)
+      return Promise.reject(e)
+   }
+}
+
+export const loginGoogle = async (
+   payload: Omit<CodeResponse, 'error' | 'error_description' | 'error_uri'>
+): Promise<AxiosResponse<AuthResponse>> => {
+   try {
+      return await api.post<AuthResponse>('/user/login/google', {
+         payload,
       })
    } catch (e) {
       console.error(e)

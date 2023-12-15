@@ -71,3 +71,9 @@ export const HERO_LABELS: string[] = [
    'Philanthropists',
    'Anyone from your idols',
 ]
+
+export const LOGIN_TYPES = {
+   GOOGLE: 'GOOGLE' as string,
+   APPLE_ID: 'APPLE_ID' as string,
+   BY_MAIL: 'BY_MAIL' as string,
+}

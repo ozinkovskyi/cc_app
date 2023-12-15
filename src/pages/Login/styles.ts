@@ -1,3 +1,4 @@
+import { ReactComponent as Google } from '../../assets/img/google.svg'
 import { SignUpBtn } from '../../components/common/Buttons'
 import { PrivacyPolicyContainer } from '../SignUp/styles'
 import { device } from '../../theme'
@@ -74,4 +75,22 @@ export const HowToBeyondContainer = styled(PrivacyPolicyContainer)`
       cursor: pointer;
       color: ${({ theme }) => theme.palette.white.primary};
    }
+`
+
+export const GoogleBtn = styled(SignUpBtn)`
+   width: 100%;
+   p {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+   }
+`
+
+export const GoogleIco = styled(Google)``
+
+export const TextContainer = styled(Box)`
+   margin: 18px 0 12px 0;
+   display: flex;
+   justify-content: center;
+   align-items: center;
 `

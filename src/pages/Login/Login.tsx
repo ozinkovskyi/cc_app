@@ -1,11 +1,20 @@
 import {
    ForgotPasswordContainer,
+   GoogleBtn,
+   GoogleIco,
    HowToBeyondContainer,
    LoginFormContainer,
    LoginFormHeader,
    LoginFormWrapper,
    SubmitBtn,
+   TextContainer,
 } from './styles'
+import {
+   loginGoogleUser,
+   loginUser,
+   selectLoading,
+   selectUser,
+} from '../../store/slices/userSlice'
 import {
    InteractionEvents,
    PageNames,
@@ -13,8 +22,8 @@ import {
 } from '../../models/analitycs'
 import InputPasswordAdornment from '../../components/common/InputPasswordAdorment'
 import useAnalyticsPageView from '../../hooks/Analitycs/useAnalyticsPageView'
-import { loginUser, selectUser } from '../../store/slices/userSlice'
 import { Controller, SubmitHandler, useForm } from 'react-hook-form'
+import { CircularProgress } from '../../components/common/Buttons'
 import AnalyticsService from '../../services/analyticsService'
 import { fetchProfile } from '../../store/slices/profileSlice'
 import { FormInput } from '../../components/common/FormInput'
@@ -22,9 +31,11 @@ import { useAppDispatch, useAppSelector } from '../../hooks'
 import HeaderLogo from '../../components/common/HeaderLogo'
 import { IUser } from '../../models/storeModels/IUser'
 import { yupResolver } from '@hookform/resolvers/yup'
+import { useGoogleLogin } from '@react-oauth/google'
 import { ROUTES } from '../../models/router/IRoute'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { LOGIN_TYPES } from '../../constants'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
 import React, { useState } from 'react'
@@ -36,8 +47,11 @@ interface IFormInput {
 }
 
 const Login = () => {
-   const [showPassword, setShowPassword] = useState(false)
+   const [loginType, setLoginType] = useState<string | null>(null)
+   const [showPassword, setShowPassword] = useState<boolean>(false)
    const user = useAppSelector(selectUser, shallowEqual) as IUser
+   const loading = useAppSelector(selectLoading, shallowEqual)
+
    const dispatch = useAppDispatch()
    const navigate = useNavigate()
    const { t } = useTranslation()
@@ -74,6 +88,7 @@ const Login = () => {
    const onSubmit: SubmitHandler<IFormInput> = async (data: IFormInput) => {
       try {
          const { email, password } = data
+         setLoginType(LOGIN_TYPES.BY_MAIL)
          await dispatch(loginUser({ email, password })).unwrap()
          reset()
          await dispatch(fetchProfile())
@@ -94,6 +109,8 @@ const Login = () => {
             type: 'manual',
             message: '',
          })
+      } finally {
+         setLoginType(null)
       }
    }
 
@@ -105,6 +122,30 @@ const Login = () => {
       navigate(ROUTES.SIGNUP)
    }
 
+   const handleGoogleLogin = useGoogleLogin({
+      onSuccess: async (codeResponse) => {
+         try {
+            setLoginType(LOGIN_TYPES.GOOGLE)
+            await dispatch(loginGoogleUser(codeResponse)).unwrap()
+            reset()
+            await dispatch(fetchProfile())
+            AnalyticsService.track(UserEvents.LOGIN, {
+               user_id: user?.id,
+               user_email: user?.email,
+               user_is_activated: user?.isActivated,
+            })
+            AnalyticsService.identify(user?.id)
+
+            navigate(ROUTES.HOME)
+         } catch (e) {
+            console.error(e)
+         } finally {
+            setLoginType(null)
+         }
+      },
+      flow: 'auth-code',
+   })
+
    return (
       <LoginFormWrapper>
          <LoginFormHeader>
@@ -113,6 +154,19 @@ const Login = () => {
          <LoginFormContainer>
             <Typography variant="h1">{t('pages.login.title')}</Typography>
             <form onSubmit={handleSubmit(onSubmit)}>
+               <GoogleBtn onClick={handleGoogleLogin}>
+                  {loginType === LOGIN_TYPES.GOOGLE && loading ? (
+                     <CircularProgress size={24} />
+                  ) : (
+                     <Typography variant="body1">
+                        <GoogleIco />
+                        Continue with Google
+                     </Typography>
+                  )}
+               </GoogleBtn>
+               <TextContainer>
+                  <Typography variant="body1">or</Typography>
+               </TextContainer>
                <Controller
                   name="email"
                   control={control}
@@ -158,9 +212,12 @@ const Login = () => {
                >
                   {t('pages.login.forgotPass')}
                </ForgotPasswordContainer>
-
                <SubmitBtn type="submit" disabled={disabledSubmitBtn}>
-                  <Typography>{t('pages.login.btn')}</Typography>
+                  {loginType === LOGIN_TYPES.BY_MAIL && loading ? (
+                     <CircularProgress size={24} />
+                  ) : (
+                     <Typography>{t('pages.login.btn')}</Typography>
+                  )}
                </SubmitBtn>
                <HowToBeyondContainer variant="body2">
                   {t('pages.login.howTo')}

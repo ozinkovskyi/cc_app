@@ -2,6 +2,7 @@ import {
    checkAuth,
    deleteUser,
    login,
+   loginGoogle,
    logout,
    registration,
 } from '../../services/api/userApi'
@@ -10,6 +11,7 @@ import { clearTokens, setAccessToken } from '../../services/authService'
 import { AuthResponse } from '../../models/response/authResponse'
 import { IUserState } from '../../models/storeModels/IUser'
 import { IGlobalState } from '../../models/storeModels'
+import { CodeResponse } from '@react-oauth/google'
 
 const initialState: IUserState = {
    isDemo: false,
@@ -40,6 +42,19 @@ export const loginUser = createAsyncThunk<
 >('user/login', async (payload, { rejectWithValue }) => {
    try {
       const response = await login(payload.email, payload.password)
+      setAccessToken(response.data.accessToken)
+      return response.data
+   } catch (error: any) {
+      return rejectWithValue(error.response?.data)
+   }
+})
+export const loginGoogleUser = createAsyncThunk<
+   AuthResponse,
+   Omit<CodeResponse, 'error' | 'error_description' | 'error_uri'>,
+   { rejectValue: string }
+>('user/login-google', async (codeResponse, { rejectWithValue }) => {
+   try {
+      const response = await loginGoogle(codeResponse)
       setAccessToken(response.data.accessToken)
       return response.data
    } catch (error: any) {
@@ -121,6 +136,20 @@ const userSlice = createSlice({
             state.error = null
          })
          .addCase(loginUser.rejected, (state, action: any) => {
+            state.loading = false
+            state.error = action.payload
+         })
+         .addCase(loginGoogleUser.pending, (state) => {
+            state.loading = true
+            state.error = null
+         })
+         .addCase(loginGoogleUser.fulfilled, (state, action) => {
+            state.isAuth = true
+            state.user = action.payload.user
+            state.loading = false
+            state.error = null
+         })
+         .addCase(loginGoogleUser.rejected, (state, action: any) => {
             state.loading = false
             state.error = action.payload
          })

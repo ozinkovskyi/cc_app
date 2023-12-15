@@ -1,5 +1,6 @@
 import { StyledEngineProvider, ThemeProvider } from '@mui/material/styles'
 import useSessionTimer from './hooks/Analitycs/useSessionTimer'
+import { GoogleOAuthProvider } from '@react-oauth/google'
 import CookiesBlock from './components/CookiesBlock'
 import { ErrorBoundary } from 'react-error-boundary'
 import { I18nextProvider } from 'react-i18next'
@@ -43,17 +44,21 @@ const Main: React.FC = () => {
 const App: React.FC = () => {
    return (
       <React.StrictMode>
-         <Provider store={store}>
-            <StyledEngineProvider injectFirst>
-               <ThemeProvider theme={theme}>
-                  <I18nextProvider i18n={i18n} defaultNS={'translation'}>
-                     <ErrorBoundary fallback={<Error />}>
-                        <Main />
-                     </ErrorBoundary>
-                  </I18nextProvider>
-               </ThemeProvider>
-            </StyledEngineProvider>
-         </Provider>
+         <GoogleOAuthProvider
+            clientId={`${process.env.REACT_APP_GOOGLE_CLOUD_CLIENT_ID}`}
+         >
+            <Provider store={store}>
+               <StyledEngineProvider injectFirst>
+                  <ThemeProvider theme={theme}>
+                     <I18nextProvider i18n={i18n} defaultNS={'translation'}>
+                        <ErrorBoundary fallback={<Error />}>
+                           <Main />
+                        </ErrorBoundary>
+                     </I18nextProvider>
+                  </ThemeProvider>
+               </StyledEngineProvider>
+            </Provider>
+         </GoogleOAuthProvider>
       </React.StrictMode>
    )
 }
