@@ -46,8 +46,10 @@ const DashboardFooter = () => {
 
    return (
       <DashboardFooterContainer>
-         {schema.map(({ title, list }) => (
-            <DashboardFooterColumn title={title} list={list} />
+         {schema.map(({ title, list }, i) => (
+            <React.Fragment key={title}>
+               <DashboardFooterColumn title={title} list={list} />
+            </React.Fragment>
          ))}
       </DashboardFooterContainer>
    )
