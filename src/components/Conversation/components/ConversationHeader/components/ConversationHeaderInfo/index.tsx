@@ -18,7 +18,7 @@ const ConversationHeaderInfo = () => {
       shallowEqual
    )
    const {
-      interlocutor: { name, img },
+      interlocutor: { name = '', img },
    } = currConversation || {}
 
    const handleBack = () => {
