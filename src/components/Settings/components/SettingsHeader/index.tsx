@@ -17,8 +17,7 @@ const SidebarHeader = () => {
             <Typography variant={'h3'}>{t('settings.title')}</Typography>
          </SettingsHeaderContentWrapper>
          <SettingsHeaderContentWrapper>
-            {/*TODO:: Temporary mock*/}
-            {/*<SettingsEditBtn />*/}
+            <SettingsEditBtn />
             <SettingsMoreMenu />
          </SettingsHeaderContentWrapper>
       </SettingsHeaderContainer>

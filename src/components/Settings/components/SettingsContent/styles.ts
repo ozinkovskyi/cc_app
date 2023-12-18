@@ -1,5 +1,5 @@
+import { Avatar, Box } from '@mui/material'
 import { styled } from '@mui/system'
-import { Box } from '@mui/material'
 
 export const SettingsContentWrapper = styled(Box)`
    display: flex;
@@ -12,10 +12,24 @@ export const SettingsContentWrapper = styled(Box)`
 export const SettingsAvatarContainer = styled(Box)`
    background: grey;
    flex-direction: column;
-   min-height: 400px;
    border-radius: 16px;
    width: inherit;
    box-sizing: border-box;
+`
+
+export const UserAvatarWrapper = styled(Box)`
+   display: flex;
+   align-items: center;
+   justify-content: center;
+`
+export const UserAvatar = styled(Avatar)`
+   object-fit: cover;
+   width: 240px;
+   height: 240px;
+   background-color: ${({ theme }) => theme.palette.white.secondary};
+   svg {
+      fill: ${({ theme }) => theme.palette.black.secondary};
+   }
 `
 
 export const SettingsNameContainer = styled(Box)`
