@@ -51,10 +51,27 @@ const stringToColor = (string: string): string => {
 
 export const stringAvatar = (
    name: string
-): { sx: { bgcolor: string; color: string }; children: string } => ({
-   sx: {
-      bgcolor: stringToColor(name),
-      color: '#fff',
-   },
-   children: `${name.split(' ')[0][0]}${name.split(' ')[1][0]}`,
-})
+): { sx: { bgcolor: string; color: string }; children: string } => {
+   if (!name) {
+      return {
+         sx: {
+            bgcolor: 'transparent',
+            color: '#fff',
+         },
+         children: '',
+      }
+   }
+
+   const nameParts = name.split(' ')
+
+   const firstInitial = nameParts[0] ? nameParts[0][0] : ''
+   const secondInitial = nameParts[1] ? nameParts[1][0] : ''
+
+   return {
+      sx: {
+         bgcolor: stringToColor(name),
+         color: '#fff',
+      },
+      children: `${firstInitial}${secondInitial}`,
+   }
+}
