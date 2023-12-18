@@ -26,9 +26,9 @@ export const UserAvatar = styled(Avatar)`
    object-fit: cover;
    width: 240px;
    height: 240px;
-   background-color: ${({ theme }) => theme.palette.white.secondary};
+   background-color: ${({ theme }) => theme.palette.gray.secondary};
    svg {
-      fill: ${({ theme }) => theme.palette.black.secondary};
+      fill: ${({ theme }) => theme.palette.white.primary};
    }
 `
 
