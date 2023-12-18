@@ -1,3 +1,4 @@
+import theme from '../theme'
 import React from 'react'
 
 export const truncateStr = (str: string, limit: number): string =>
@@ -30,3 +31,30 @@ export const highlightSearchText = (text: string, highlight: string) => {
       </span>
    )
 }
+
+const stringToColor = (string: string): string => {
+   let hash = 0
+
+   for (let i = 0; i < string.length; i += 1) {
+      hash = string.charCodeAt(i) + ((hash << 5) - hash)
+   }
+
+   let color = '#'
+
+   for (let i = 0; i < 3; i += 1) {
+      const value = (hash >> (i * 8)) & 0xff
+      color += `00${value.toString(16)}`.slice(-2)
+   }
+
+   return color
+}
+
+export const stringAvatar = (
+   name: string
+): { sx: { bgcolor: string; color: string }; children: string } => ({
+   sx: {
+      bgcolor: stringToColor(name),
+      color: '#fff',
+   },
+   children: `${name.split(' ')[0][0]}${name.split(' ')[1][0]}`,
+})

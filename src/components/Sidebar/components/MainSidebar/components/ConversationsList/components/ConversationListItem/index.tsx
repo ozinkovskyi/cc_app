@@ -1,16 +1,17 @@
 import {
-   moveBackToList,
-   selectConversation,
-   setPrevConversationId,
-   selectedConversation,
-} from '../../../../../../../../store/slices/conversationSlice'
-import {
+   AvatarImg,
    ConversationListItemContainer,
    ConversationListItemContent,
    ConversationMenuContainer,
    FirstRowContent,
    SecondRowContent,
 } from './styles'
+import {
+   moveBackToList,
+   selectConversation,
+   setPrevConversationId,
+   selectedConversation,
+} from '../../../../../../../../store/slices/conversationSlice'
 import MoreMenuItem from '../../../../../../../Conversation/components/ConversationHeader/components/ConversationBtnGroup/MoreMenu/MoreMenuItem'
 import { DeleteIco } from '../../../../../../../Conversation/components/ConversationHeader/components/ConversationBtnGroup/MoreMenu/styles'
 import { selectInterlocutorLoading } from '../../../../../../../../store/slices/messageSlice'
@@ -20,9 +21,9 @@ import { ModalTypes } from '../../../../../../../../models/storeModels/IModal'
 import { useAppDispatch, useAppSelector } from '../../../../../../../../hooks'
 import { InteractionEvents } from '../../../../../../../../models/analitycs'
 import { openModal } from '../../../../../../../../store/slices/modalSlice'
+import { formattedDate, stringAvatar } from '../../../../../../../../utils'
 import TypingIndicator from '../../../../../../../common/TypingIndicator'
 import React, { ReactElement, useCallback, useState } from 'react'
-import { formattedDate } from '../../../../../../../../utils'
 import { useTranslation } from 'react-i18next'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
@@ -112,8 +113,7 @@ const ConversationsListItem: React.FC<IConversation> = (conversation) => {
          onContextMenu={handleContextMenu}
          selected={selected}
       >
-         {/*TEMPORARY MOCK*/}
-         {/*<AvatarImg src={''} />*/}
+         <AvatarImg src={''} {...stringAvatar(name)} />
          <ConversationListItemContent>
             <FirstRowContent>
                <Typography variant="h3">{name}</Typography>

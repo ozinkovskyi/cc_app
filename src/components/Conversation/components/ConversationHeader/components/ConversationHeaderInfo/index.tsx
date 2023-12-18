@@ -5,6 +5,7 @@ import {
 import { IConversation } from '../../../../../../models/storeModels/IConveration'
 import { useAppDispatch, useAppSelector } from '../../../../../../hooks'
 import { ConversationAvatar, HeaderInfoWrapper } from './styles'
+import { stringAvatar } from '../../../../../../utils'
 import { ArrowWrapper, BackArrow } from '../../styles'
 import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
@@ -29,8 +30,7 @@ const ConversationHeaderInfo = () => {
          <ArrowWrapper onClick={handleBack}>
             <BackArrow />
          </ArrowWrapper>
-         {/*TEMPORARY MOCK*/}
-         {/*<ConversationAvatar src={''} />*/}
+         <ConversationAvatar src={''} {...stringAvatar(name)} />
          <Typography variant="h3">{name}</Typography>
       </HeaderInfoWrapper>
    )

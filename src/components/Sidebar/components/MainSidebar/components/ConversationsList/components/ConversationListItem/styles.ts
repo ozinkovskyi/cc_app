@@ -58,6 +58,7 @@ export const SecondRowContent = styled(Typography)`
 export const AvatarImg = styled(Avatar)`
    width: 56px;
    height: 56px;
+   margin: 0 8px 0 0;
 `
 
 export const ConversationMenuContainer = styled(MoreMenuContainer)``
