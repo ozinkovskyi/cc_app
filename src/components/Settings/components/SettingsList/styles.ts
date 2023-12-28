@@ -10,19 +10,19 @@ import { Box } from '@mui/material'
 export const SettingsListContainer = styled(Box)``
 
 export const SecurityIco = styled(Security)`
-   fill: ${({ theme }) => theme.palette.coral.primary};
+   fill: ${({ theme }) => theme.palette.red.primary};
 `
 export const LanguageIco = styled(Language)`
-   fill: ${({ theme }) => theme.palette.coral.primary};
+   fill: ${({ theme }) => theme.palette.red.primary};
 `
 export const BugReportIco = styled(BugReport)`
-   fill: ${({ theme }) => theme.palette.coral.primary};
+   fill: ${({ theme }) => theme.palette.red.primary};
 `
 
 export const FileIco = styled(File)`
-   fill: ${({ theme }) => theme.palette.coral.primary};
+   fill: ${({ theme }) => theme.palette.red.primary};
 `
 
 export const DeleteIco = styled(Delete)`
-   fill: ${({ theme }) => theme.palette.coral.primary};
+   fill: ${({ theme }) => theme.palette.red.primary};
 `

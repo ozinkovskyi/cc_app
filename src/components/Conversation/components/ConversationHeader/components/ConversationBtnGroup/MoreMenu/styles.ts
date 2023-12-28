@@ -9,7 +9,7 @@ export const MoreIco = styled(More)`
 `
 
 export const DeleteIco = styled(Delete)`
-   fill: ${({ theme }) => theme.palette.coral.primary};
+   fill: ${({ theme }) => theme.palette.red.primary};
 `
 export const MoreMenuContainer = styled(SidebarMenuContainer)`
    .MuiMenu-paper {

@@ -7,10 +7,10 @@ import { Box } from '@mui/material'
 export const PrivacyListContainer = styled(Box)``
 
 export const KeyIco = styled(Key)`
-   fill: ${({ theme }) => theme.palette.coral.primary};
+   fill: ${({ theme }) => theme.palette.red.primary};
    margin: 0 2px 0 0;
 `
 export const SecurityIco = styled(Security)`
-   fill: ${({ theme }) => theme.palette.coral.primary};
+   fill: ${({ theme }) => theme.palette.red.primary};
    margin: 0 2px 0 0;
 `

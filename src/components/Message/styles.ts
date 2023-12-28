@@ -43,10 +43,10 @@ export const MsgWrapper = styled(Box)<{ role: Role }>`
 `
 
 export const DeleteIco = styled(Delete)`
-   fill: ${({ theme }) => theme.palette.coral.primary};
+   fill: ${({ theme }) => theme.palette.red.primary};
 `
 export const CopyIco = styled(Copy)`
-   fill: ${({ theme }) => theme.palette.coral.primary};
+   fill: ${({ theme }) => theme.palette.red.primary};
 `
 export const MessageMenuContainer = styled(SidebarMenuContainer)`
    .MuiMenu-paper {

@@ -55,11 +55,8 @@ const palette: IPalette = {
       primary: '#FFFF00',
       secondary: '#fae69e',
    },
-   coral: {
-      primary: '#E65447',
-   },
    red: {
-      primary: '#e82e29',
+      primary: '#DF2B26',
    },
    line: 'linear-gradient(90deg, rgba(52, 52, 52, 0.22) 0%, rgba(69, 67, 67, 0.9) 30.73%, rgba(69, 67, 67, 0.9) 67.19%, rgba(52, 52, 52, 0.22) 95.83%)',
    modal: {
