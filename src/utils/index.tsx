@@ -1,4 +1,3 @@
-import theme from '../theme'
 import React from 'react'
 
 export const truncateStr = (str: string, limit: number): string =>
