@@ -8,6 +8,7 @@ export const PrivacyHeaderContainer = styled(Box)`
    box-sizing: border-box;
    padding: 36px 0 24px 0;
    user-select: none;
+
    img {
       cursor: pointer;
    }
@@ -36,13 +37,17 @@ export const PrivacyContainer = styled(Box)`
 export const PrivacyScrollContainer = styled(ScrollContainer)`
    box-sizing: border-box;
    padding: 0 0 48px 0;
+
    h1,
+   h2,
+   h3,
    p,
    li,
    ul {
       font-family: 'Manrope, sans-serif';
       color: ${({ theme }) => theme.palette.white.secondary};
    }
+
    a {
       color: ${({ theme }) => theme.palette.white.primary};
    }

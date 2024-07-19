@@ -37,6 +37,7 @@ export const TermsScrollContainer = styled(ScrollContainer)`
    box-sizing: border-box;
    padding: 0 0 48px 0;
    h1,
+   h2,
    p,
    li,
    ul {
