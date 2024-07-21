@@ -27,7 +27,7 @@ const DashboardFooter = () => {
          list: [{ label: 'IOS', onClick: () => null }],
       },
       {
-         title: 'Copyright © 2023 by Be closer \n' + 'All rights reserved.',
+         title: 'Copyright © 2024 by Be Closer \n' + 'All rights reserved.',
          list: [
             {
                label: 'Terms & Conditions',
