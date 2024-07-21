@@ -4,6 +4,7 @@ import { styled } from '@mui/system'
 
 export const DashboardFooterColumnContainer = styled(Box)`
    user-select: none;
+   white-space: pre-line;
    h3 {
       margin: 0 0 24px 0;
    }

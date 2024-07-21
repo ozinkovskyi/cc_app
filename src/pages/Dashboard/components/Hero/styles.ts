@@ -67,22 +67,41 @@ export const HeroContentSubTitle = styled(Typography)`
    }
 `
 
-export const HeroSubtitleBtn = styled(Button)`
+export const HeroSubtitleBtn = styled(Box)`
    display: flex;
    box-sizing: border-box;
    cursor: default;
    border-radius: 24px;
-   border: 1px solid ${({ theme }) => theme.palette.dashboard.border.variant1};
    margin: 0 0 0 16px;
-   padding: 8px 16px;
    text-transform: none;
    font-size: 20px;
    position: relative;
    width: max-content;
+   height: 50px;
+   border: 1px solid #c5c0ef;
+   align-items: center;
+   justify-content: center;
+   overflow: hidden;
+   background-color: transparent;
+   box-shadow: 2px 4px 5px #4c5678;
 
    &:hover {
       background: transparent;
    }
+`
+
+export const GlowEffect = styled(Box)`
+   padding: 8px 16px;
+   width: inherit;
+   height: inherit;
+   border-radius: 24px;
+   border-width: 1px;
+   border-color: rgba(76, 86, 120, 0.8);
+   box-shadow: 0 0 10px rgba(76, 86, 120, 0.8);
+   background-color: transparent;
+   display: flex;
+   align-items: center;
+   justify-content: center;
 `
 const fadeInOut = keyframes`
    0% {

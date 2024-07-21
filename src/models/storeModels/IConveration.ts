@@ -37,6 +37,7 @@ export interface ConversationLoadingStatus {
 export interface IInterlocutorOptionResponse {
    name: string
    description?: string
+   userLanguage?: string
 }
 export interface IInterlocutorOption {
    name: string

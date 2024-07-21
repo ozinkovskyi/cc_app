@@ -30,7 +30,7 @@ export const ProfileBtn = styled(Button)`
    width: 150px;
    height: 44px;
    border-radius: 16px;
-   background-color: ${({ theme }) => theme.palette.purple.primary};
+   background-color: ${({ theme }) => theme.palette.blue.primary};
    color: ${({ theme }) => theme.palette.white.primary};
 
    &:disabled {

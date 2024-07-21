@@ -27,9 +27,9 @@ const LanguageListItem: React.FC<LanguageListItemProps> = ({
             control={
                <Radio
                   sx={{
-                     color: theme.palette?.purple.primary,
+                     color: theme.palette?.blue.primary,
                      '&.Mui-checked': {
-                        color: theme.palette?.purple.primary,
+                        color: theme.palette?.blue.primary,
                      },
                   }}
                   disableRipple

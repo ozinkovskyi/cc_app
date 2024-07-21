@@ -10,7 +10,7 @@ export const SubmitBtnWrapper = styled(Box)`
    justify-content: flex-end;
 `
 export const SubmitBtn = styled(IconButton)`
-   background: ${({ theme }) => theme.palette.purple.primary};
+   background: ${({ theme }) => theme.palette.blue.primary};
    width: 56px;
    height: 56px;
    display: flex;

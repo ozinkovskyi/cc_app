@@ -28,9 +28,8 @@ export const ErrorContent = styled(Box)`
       font-weight: 700;
       line-height: 100%;
       color: transparent;
-      -webkit-text-stroke: 2px
-         ${({ theme }) => theme.palette.dashboard.border.variant3};
-      text-stroke: 2px ${({ theme }) => theme.palette.dashboard.border.variant3};
+      -webkit-text-stroke: 2px ${({ theme }) => theme.palette.blue.primary};
+      text-stroke: 2px ${({ theme }) => theme.palette.blue.primary};
    }
 
    @media (max-width: 600px) {

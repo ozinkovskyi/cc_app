@@ -50,12 +50,16 @@ const stringToColor = (string: string): string => {
 
 export const stringAvatar = (
    name: string
-): { sx: { bgcolor: string; color: string }; children: string } => {
+): {
+   sx: { bgcolor: string; color: string; fontWeight: string }
+   children: string
+} => {
    if (!name) {
       return {
          sx: {
-            bgcolor: 'transparent',
-            color: '#fff',
+            bgcolor: '#363636',
+            color: '#8B91CD',
+            fontWeight: '600',
          },
          children: '',
       }
@@ -68,8 +72,9 @@ export const stringAvatar = (
 
    return {
       sx: {
-         bgcolor: stringToColor(name),
-         color: '#fff',
+         bgcolor: '#363636',
+         color: '#8B91CD',
+         fontWeight: '600',
       },
       children: `${firstInitial}${secondInitial}`,
    }

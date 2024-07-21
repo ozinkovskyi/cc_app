@@ -1,13 +1,13 @@
 import { device } from '../../theme'
 import { styled } from '@mui/system'
 import { Box } from '@mui/material'
-
 export const DashboardWrapper = styled(Box)`
    display: flex;
    flex-direction: column;
    overflow: hidden;
 `
 export const DashboardContainer = styled(Box)`
+   position: relative;
    box-sizing: border-box;
    height: 100%;
    width: 100%;

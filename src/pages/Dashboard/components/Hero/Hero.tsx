@@ -5,6 +5,7 @@ import {
    HeroContentTitle,
    HeroSubtitleTypography,
    HeroSubtitleBtn,
+   GlowEffect,
 } from './styles'
 import mobLogo from '../../../../assets/img/logo/be-closer-title-small.svg'
 import logo from '../../../../assets/img/logo/be_closer_title.svg'
@@ -40,16 +41,18 @@ const Hero: React.FC = () => {
             <HeroContentSubTitle>
                The AI chathub for engagement with
             </HeroContentSubTitle>
-            <HeroSubtitleBtn disableRipple>
-               {HERO_LABELS.map((label, i) => (
-                  <HeroSubtitleTypography
-                     variant={'h2'}
-                     key={label}
-                     className={currIndex === i ? 'active' : 'inactive'}
-                  >
-                     {label}
-                  </HeroSubtitleTypography>
-               ))}
+            <HeroSubtitleBtn>
+               <GlowEffect>
+                  {HERO_LABELS.map((label, i) => (
+                     <HeroSubtitleTypography
+                        variant={'h2'}
+                        key={label}
+                        className={currIndex === i ? 'active' : 'inactive'}
+                     >
+                        {label}
+                     </HeroSubtitleTypography>
+                  ))}
+               </GlowEffect>
             </HeroSubtitleBtn>
          </HeroContentSubTitleWrapper>
          <HeroLinkBlock />

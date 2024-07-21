@@ -10,17 +10,19 @@ export const HeroLinkWrapper = styled(Box)`
 `
 
 export const HeroLinkTitle = styled(Typography)`
-   color: ${({ theme }) => theme.palette.white.secondary};
+   color: ${({ theme }) => theme.palette.white.primary};
 `
 export const HeroLinkLabel = styled(Typography)`
-   color: ${({ theme }) => theme.palette.white.secondary};
+   color: ${({ theme }) => theme.palette.white.primary};
+   font-size: 24px;
+   font-weight: 600;
 `
 export const HeroLinkContent = styled(Box)`
    display: flex;
    align-items: center;
    justify-content: space-between;
-   gap: 24px;
-   margin: 16px 0 0 0;
+   margin: 8px 0 0 0;
+   cursor: pointer;
 `
 
 export const DashboardIcoWrapper = styled(Box)`
@@ -28,5 +30,5 @@ export const DashboardIcoWrapper = styled(Box)`
    display: flex;
    align-items: center;
    justify-content: center;
-   gap: 8px;
+   gap: 4px;
 `

@@ -49,7 +49,7 @@ const palette: IPalette = {
       primary: '#63455D',
    },
    blue: {
-      primary: '#2E2D88',
+      primary: '#4C5578',
    },
    lime: {
       primary: '#FFFF00',
@@ -64,7 +64,7 @@ const palette: IPalette = {
       hover: 'rgba(51, 37, 37, 0.8)',
    },
    main: {
-      background: 'linear-gradient(180deg, #121212 17.19%, #2d1f2a 100%)',
+      background: '#121212',
    },
    dashboard: {
       border: {

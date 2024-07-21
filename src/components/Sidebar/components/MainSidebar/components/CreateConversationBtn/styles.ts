@@ -6,7 +6,7 @@ import { styled } from '@mui/system'
 export const CreateConversationBtnContainer = styled(animated(IconButton))<{
    hidden: boolean
 }>`
-   background: ${({ theme }) => theme.palette.purple.primary};
+   background: ${({ theme }) => theme.palette.blue.primary};
    width: 60px;
    height: 60px;
    display: flex;

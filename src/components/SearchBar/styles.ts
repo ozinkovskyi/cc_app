@@ -40,9 +40,9 @@ export const SearchInput = styled(Input)`
       box-shadow: 0 0 0 1px ${({ theme }) => theme.palette.white.secondary};
    }
    &:focus-within {
-      box-shadow: 0 0 0 2px ${({ theme }) => theme.palette.purple.primary};
+      box-shadow: 0 0 0 2px ${({ theme }) => theme.palette.blue.primary};
       svg {
-         fill: ${({ theme }) => theme.palette.purple.primary};
+         fill: ${({ theme }) => theme.palette.blue.primary};
       }
    }
 `

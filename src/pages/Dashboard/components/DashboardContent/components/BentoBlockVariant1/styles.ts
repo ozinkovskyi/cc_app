@@ -17,10 +17,35 @@ export const BentoBlockContainer = styled(Box)`
    justify-content: flex-end;
    height: inherit;
    border-radius: 24px;
-   border: 1px solid ${({ theme }) => theme.palette.dashboard.border.variant1};
+   background: linear-gradient(
+      118deg,
+      rgba(43, 47, 61, 0.16) 0.56%,
+      rgba(54, 58, 74, 0.16) 26.95%,
+      rgba(71, 78, 104, 0.2) 59.27%,
+      rgba(76, 85, 120, 0.24) 97.51%
+   );
    box-shadow: 0 20px 40px 0 rgba(36, 23, 34, 0.14);
-   backdrop-filter: blur(50px);
-   background: ${({ theme }) => theme.palette.dashboard.background.variant1};
+   backdrop-filter: blur(30px);
+   -webkit-backdrop-filter: blur(30px);
+
+   z-index: 1;
+
+   &:before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      z-index: -1;
+      border-radius: 24px;
+      background: linear-gradient(90deg, #2e303a, #4c5578, #6f7aa5);
+      padding: 1px; /* Adjust padding to fit the border width */
+      -webkit-mask: linear-gradient(#fff 0 0) content-box,
+         linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+   }
 
    h1 {
       font-size: 40px;
@@ -37,6 +62,7 @@ export const BentoBlockContainer = styled(Box)`
          font-size: 34px;
          margin: 0 0 16px 0;
       }
+
       h3 {
          width: 100%;
       }
@@ -59,6 +85,7 @@ export const BentoBlockFirstRow = styled(Box)`
 
    & > :nth-of-type(2) {
       flex: 4 1 0;
+
       h3 {
          width: 100%;
       }
@@ -87,6 +114,7 @@ export const BentoBlockSecondRow = styled(Box)`
 
    & > :first-of-type {
       flex: 4 1 0;
+
       h3 {
          width: 100%;
       }

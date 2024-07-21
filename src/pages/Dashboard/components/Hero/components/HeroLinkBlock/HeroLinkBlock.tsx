@@ -23,18 +23,12 @@ const HeroLinkBlock = () => {
    return (
       <HeroLinkWrapper>
          <DemoBtn />
-         <HeroLinkTitle variant="body1">Available soon on</HeroLinkTitle>
+         <HeroLinkTitle variant="body1">Also available on</HeroLinkTitle>
          <HeroLinkContent>
             <DashboardIcoWrapper>
                <AppleIco />
                <HeroLinkLabel variant="body1" onClick={handleIOSClick}>
                   IOS
-               </HeroLinkLabel>
-            </DashboardIcoWrapper>
-            <DashboardIcoWrapper>
-               <AndroidIco />
-               <HeroLinkLabel variant="body1" onClick={handleAndroidClick}>
-                  Android
                </HeroLinkLabel>
             </DashboardIcoWrapper>
          </HeroLinkContent>

@@ -35,15 +35,15 @@ export const FormInput = styled(TextField)`
    }
 
    &:hover .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline {
-      border: 1px solid ${({ theme }) => theme.palette.purple.primary};
+      border: 1px solid ${({ theme }) => theme.palette.blue.primary};
    }
 
    & .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
-      border: 2px solid ${({ theme }) => theme.palette.purple.primary};
+      border: 2px solid ${({ theme }) => theme.palette.blue.primary};
    }
 
    & .MuiInputLabel-root.Mui-focused {
-      color: ${({ theme }) => theme.palette.purple.primary};
+      color: ${({ theme }) => theme.palette.blue.primary};
    }
 
    & .MuiInputBase-input:-webkit-autofill,

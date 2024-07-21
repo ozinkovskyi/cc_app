@@ -10,7 +10,7 @@ export const SignUpBtn = styled(Button)`
    width: 248px;
    height: 55px;
    color: ${({ theme }) => theme.palette.white.secondary};
-   background-color: ${({ theme }) => theme.palette.purple.primary};
+   background-color: ${({ theme }) => theme.palette.blue.primary};
    padding: 0;
    border: none;
 

@@ -27,6 +27,7 @@ import { Typography } from '@mui/material'
 import { shallowEqual } from 'react-redux'
 import { useForm } from 'react-hook-form'
 import React from 'react'
+import { getInterlocutorResponse } from '../../../../../store/slices/messageSlice'
 
 interface Props {
    callback: React.Dispatch<React.SetStateAction<number>>
@@ -36,6 +37,7 @@ interface Props {
 }
 
 const Step2: React.FC<Props> = ({ callback, error, setError }: Props) => {
+   const userLanguage = localStorage.getItem('i18nextLng');
    const options = useAppSelector(selectInterlocutorsOptions, shallowEqual)
    const truncatedOptions = options.map(({ description, ...rest }) => ({
       description: truncateStr(description, 120),
@@ -72,6 +74,13 @@ const Step2: React.FC<Props> = ({ callback, error, setError }: Props) => {
             .then((conversation: IConversation) => {
                dispatch(selectConversation(conversation))
                dispatch(moveBackToList(false))
+               const initMessage = `Use ${userLanguage} language for answer. Introduce yourself in an interesting and personalized way, just as this renowned individual would. Capture their unique style and character. Please put in your best effort to provide the most engaging and authentic opening possible.`
+               return dispatch(
+                  getInterlocutorResponse({
+                     conversationId: conversation.id,
+                     text: initMessage,
+                  })
+               )
             })
             .finally(() => {
                AnalyticsService.track(

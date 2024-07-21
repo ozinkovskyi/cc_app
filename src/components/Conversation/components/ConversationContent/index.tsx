@@ -28,7 +28,7 @@ const ConversationContent = () => {
 
    useEffect(() => {
       scrollToBottom()
-   }, [scrollToBottom, loading])
+   }, [scrollToBottom, loading, list])
 
    return (
       <BgWrapper>

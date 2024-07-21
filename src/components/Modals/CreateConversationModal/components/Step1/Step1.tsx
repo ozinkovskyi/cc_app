@@ -14,6 +14,7 @@ import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Typography } from '@mui/material'
 import * as Yup from 'yup'
+
 interface Props {
    callback: React.Dispatch<React.SetStateAction<number>>
    setError: React.Dispatch<React.SetStateAction<string | null>>
@@ -32,6 +33,7 @@ const validationSchema = Yup.object().shape({
 })
 
 const Step1: React.FC<Props> = ({ callback, setError }: Props) => {
+   const userLanguage = localStorage.getItem('i18nextLng')
    const inputRef = useRef<HTMLInputElement>(null)
    const { t } = useTranslation()
    const {
@@ -49,14 +51,14 @@ const Step1: React.FC<Props> = ({ callback, setError }: Props) => {
    })
    const dispatch = useAppDispatch()
    const subtitle = useAppSelector(
-      (state: IGlobalState) => state.modal.modalBody.children
+      (state: IGlobalState) => state.modal.modalBody.children,
    )
    const disabled = !isValid || !isDirty || isLoading
 
    const onCheck = useCallback(
       (data: any) => {
          if (data.name) {
-            dispatch(getConversationsOptions(data))
+            dispatch(getConversationsOptions({ ...data, userLanguage }))
                .then((res: any) => {
                   res?.error && setError(res.payload)
                   callback(2)
@@ -67,7 +69,7 @@ const Step1: React.FC<Props> = ({ callback, setError }: Props) => {
                })
          }
       },
-      [dispatch, callback, setValue]
+      [dispatch, callback, setValue],
    )
 
    useEffect(() => {
@@ -78,10 +80,10 @@ const Step1: React.FC<Props> = ({ callback, setError }: Props) => {
 
    return (
       <form onSubmit={handleSubmit(onCheck)}>
-         <Typography variant="body1">{subtitle}</Typography>
+         <Typography variant='body1'>{subtitle}</Typography>
          <ConversationInputWrapper>
             <Controller
-               name="name"
+               name='name'
                control={control}
                render={({ field }) => (
                   <FormInput
@@ -97,7 +99,7 @@ const Step1: React.FC<Props> = ({ callback, setError }: Props) => {
                )}
             />
             <Controller
-               name="description"
+               name='description'
                control={control}
                render={({ field }) => (
                   <FormInput
@@ -116,13 +118,13 @@ const Step1: React.FC<Props> = ({ callback, setError }: Props) => {
                )}
             />
             <DescriptionHintContainer>
-               <Typography variant="body2" sx={{ fontSize: '12px' }}>
+               <Typography variant='body2' sx={{ fontSize: '12px' }}>
                   {t('modals.create_interlocutor.description_hint')}
                </Typography>
             </DescriptionHintContainer>
             <ConversationCreateBtnWrapper>
-               <ConversationCreateBtn type="submit" disabled={disabled}>
-                  <Typography variant="button">{t('common.check')}</Typography>
+               <ConversationCreateBtn type='submit' disabled={disabled}>
+                  <Typography variant='button'>{t('common.check')}</Typography>
                </ConversationCreateBtn>
             </ConversationCreateBtnWrapper>
          </ConversationInputWrapper>

@@ -8,9 +8,13 @@ export const getInterlocutorsOptions = async (
    interlocutor: IInterlocutorOptionResponse
 ) => {
    try {
-      const { name, description } = interlocutor
+      const { name, description, userLanguage } = interlocutor
       return api.get('/conversation/options', {
-         params: { name, ...(description && { description }) },
+         params: {
+            name,
+            ...(description && { description }),
+            ...(userLanguage && { userLanguage }),
+         },
       })
    } catch (e) {
       throw e

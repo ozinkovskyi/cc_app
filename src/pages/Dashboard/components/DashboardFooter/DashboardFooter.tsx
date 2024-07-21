@@ -24,13 +24,10 @@ const DashboardFooter = () => {
       },
       {
          title: 'Downloads',
-         list: [
-            { label: 'IOS', onClick: () => null },
-            { label: 'Android', onClick: () => null },
-         ],
+         list: [{ label: 'IOS', onClick: () => null }],
       },
       {
-         title: 'Legal',
+         title: 'Copyright © 2023 by Be closer \n' + 'All rights reserved.',
          list: [
             {
                label: 'Terms & Conditions',

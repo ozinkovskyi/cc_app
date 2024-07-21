@@ -9,7 +9,7 @@ export const ConversationListItemContainer = styled(Box)<{
    box-sizing: border-box;
    display: flex;
    background-color: ${({ theme, selected }) =>
-      selected ? theme.palette.purple.primary : theme.palette.black.secondary};
+      selected ? theme.palette.blue.primary : theme.palette.black.secondary};
    border-radius: 16px;
    padding: 12px 16px;
    width: 100%;
@@ -17,7 +17,7 @@ export const ConversationListItemContainer = styled(Box)<{
    cursor: pointer;
    &:hover {
       background-color: ${({ theme, selected }) =>
-         selected ? theme.palette.purple.primary : theme.palette.gray.primary};
+         selected ? theme.palette.blue.primary : theme.palette.gray.primary};
    }
    p {
       color: ${({ theme, selected }) =>
