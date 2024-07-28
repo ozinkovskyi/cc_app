@@ -789,6 +789,36 @@ const Terms = () => {
                uncorrupted, timely, or error-free.
             </p>
             <p>
+               This application exclusively utilizes data that is publicly
+               accessible. The application is designed and intended solely for
+               entertainment purposes and should be used only as such. Any
+               resemblance to actual persons, living or deceased, is purely
+               coincidental and unintended.
+            </p>
+            <p>
+               The AI within this application does not impersonate or claim to
+               be any real individual. It operates solely on publicly available
+               information to provide engaging and interactive experiences for
+               users.
+            </p>
+            <p>By using this application, you agree and acknowledge that:</p>
+
+            <ul>
+               <li>
+                  The interactions provided by the AI are for entertainment
+                  purposes only.
+               </li>
+               <li>
+                  The AI does not claim any real-life accuracy or authenticity
+                  in relation to any individual.
+               </li>
+               <li>
+                  All data used by the AI is sourced from publicly accessible
+                  information.
+               </li>
+            </ul>
+
+            <p>
                See full{' '}
                <a
                   href="https://termify.io/disclaimer/tiNLe2ufgm"
