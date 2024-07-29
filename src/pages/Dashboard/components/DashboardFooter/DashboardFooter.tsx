@@ -11,7 +11,7 @@ const DashboardFooter = () => {
       {
          title: 'Be > Closer',
          list: [
-            { label: 'About us', onClick: () => navigate(ROUTES.HOME) },
+            { label: 'Contact us', onClick: () => navigate(ROUTES.CONTACT_US) },
             { label: 'Features', onClick: () => navigate(ROUTES.HOME) },
          ],
       },

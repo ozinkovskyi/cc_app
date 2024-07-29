@@ -825,7 +825,9 @@ const Terms = () => {
                </li>
                <li>
                   Via this Link:{' '}
-                  <a href="https://becloser.me">https://becloser.me</a>
+                  <a href="https://becloser.me/contact-us">
+                     https://becloser.me/contact-us
+                  </a>
                </li>
             </ul>
          </PrivacyScrollContainer>

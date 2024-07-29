@@ -13,4 +13,5 @@ export const ROUTES = {
    ACTIVATE: '/activate/:link' as const,
    TERMS: '/terms-and-conditions' as const,
    PRIVACY: '/privacy-policy' as const,
+   CONTACT_US: '/contact-us' as const,
 }

@@ -1,6 +1,7 @@
 import RecoveryPass from '../../pages/RecoveryPass'
 import ForgotPass from '../../pages/ForgotPass'
 import SignUp from '../../pages/SignUp/SignUp'
+import ContactUs from '../../pages/ContactUs'
 import Login from '../../pages/Login/Login'
 import Activate from '../../pages/Activate'
 import Privacy from '../../pages/Privacy'
@@ -40,6 +41,10 @@ const routes: IRoute[] = [
    {
       path: ROUTES.PRIVACY,
       component: Privacy,
+   },
+   {
+      path: ROUTES.CONTACT_US,
+      component: ContactUs,
    },
 ]
 
