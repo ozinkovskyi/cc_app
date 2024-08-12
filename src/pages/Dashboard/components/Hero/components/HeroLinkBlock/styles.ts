@@ -13,8 +13,9 @@ export const HeroLinkTitle = styled(Typography)`
    color: ${({ theme }) => theme.palette.white.primary};
 `
 export const HeroLinkLabel = styled(Typography)`
+   margin: 4px 0 0 0;
    color: ${({ theme }) => theme.palette.white.primary};
-   font-size: 24px;
+   font-size: 18px;
    font-weight: 600;
 `
 export const HeroLinkContent = styled(Box)`
