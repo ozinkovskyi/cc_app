@@ -15,6 +15,7 @@ import React from 'react'
 const HeroLinkBlock = () => {
    const handleIOSClick = () => {
       AnalyticsService.track(InteractionEvents.IOS_BTN_CLICKED, {})
+      window.open('https://testflight.apple.com/join/59zsAWTf', '_blank')
    }
    const handleAndroidClick = () => {
       AnalyticsService.track(InteractionEvents.ANDROID_BTN_CLICKED, {})
@@ -23,7 +24,9 @@ const HeroLinkBlock = () => {
    return (
       <HeroLinkWrapper>
          <DemoBtn />
-         <HeroLinkTitle variant="body1">Also available on</HeroLinkTitle>
+         <HeroLinkTitle variant="body1">
+            Also available in beta testing
+         </HeroLinkTitle>
          <HeroLinkContent>
             <DashboardIcoWrapper>
                <AppleIco />
