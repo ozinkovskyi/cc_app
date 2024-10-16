@@ -59,7 +59,7 @@ const HeaderLogo: React.FC<Props> = ({ pageName, isMob = false }) => {
          <img src={beLogo} alt="be-logo" />
          <img src={greaterLogo} alt="greater-logo" />
          <img src={closerLogo} alt="closer-logo" />
-         <img src={betaLogo} alt="beta-logo" />
+         {/*<img src={betaLogo} alt="beta-logo" />*/}
       </HeaderLogoContainer>
    )
 }
