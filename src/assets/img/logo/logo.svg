@@ -23,34 +23,4 @@
     <path d="M146.269 8.7C146.829 7.84133 147.529 7.16933 148.369 6.684C149.209 6.18 150.143 5.928 151.169 5.928V10.996H149.853C148.659 10.996 147.763 11.2573 147.165 11.78C146.568 12.284 146.269 13.18 146.269 14.468V21.72H141.481V6.096H146.269V8.7Z"
           fill="white"/>
     <path d="M38.162 1.454H48.052L57.39 11.62L48.052 21.786H38.162L47.546 11.62L38.162 1.454Z" fill="white"/>
-    <defs>
-        <linearGradient id="paint0_linear_2324_3387" x1="14.5513" y1="-4.91896" x2="28.3295" y2="77.7649"
-                        gradientUnits="userSpaceOnUse">
-            <stop offset="0.115" stop-color="#E5EAFF"/>
-            <stop offset="0.33" stop-color="#BBC5ED"/>
-            <stop offset="0.59" stop-color="#8590BD"/>
-            <stop offset="0.83" stop-color="#525B84"/>
-        </linearGradient>
-        <linearGradient id="paint1_linear_2324_3387" x1="14.5513" y1="-4.91896" x2="28.3295" y2="77.7649"
-                        gradientUnits="userSpaceOnUse">
-            <stop offset="0.115" stop-color="#E5EAFF"/>
-            <stop offset="0.33" stop-color="#BBC5ED"/>
-            <stop offset="0.59" stop-color="#8590BD"/>
-            <stop offset="0.83" stop-color="#525B84"/>
-        </linearGradient>
-        <linearGradient id="paint2_linear_2324_3387" x1="14.5513" y1="-4.91896" x2="28.3295" y2="77.7649"
-                        gradientUnits="userSpaceOnUse">
-            <stop offset="0.115" stop-color="#E5EAFF"/>
-            <stop offset="0.33" stop-color="#BBC5ED"/>
-            <stop offset="0.59" stop-color="#8590BD"/>
-            <stop offset="0.83" stop-color="#525B84"/>
-        </linearGradient>
-        <linearGradient id="paint3_linear_2324_3387" x1="14.5513" y1="-4.91896" x2="28.3295" y2="77.7649"
-                        gradientUnits="userSpaceOnUse">
-            <stop offset="0.115" stop-color="#E5EAFF"/>
-            <stop offset="0.33" stop-color="#BBC5ED"/>
-            <stop offset="0.59" stop-color="#8590BD"/>
-            <stop offset="0.83" stop-color="#525B84"/>
-        </linearGradient>
-    </defs>
 </svg>
