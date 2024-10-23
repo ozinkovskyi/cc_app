@@ -39,7 +39,7 @@ const Hero: React.FC = () => {
          </HeroContentTitle>
          <HeroContentSubTitleWrapper>
             <HeroContentSubTitle>
-               The AI chathub for engagement with
+               The AI Chatbot to know more about
             </HeroContentSubTitle>
             <HeroSubtitleBtn>
                <GlowEffect>
