@@ -3,7 +3,6 @@ import greaterLogo from '../../../assets/img/logo/greater.svg'
 import { InteractionEvents } from '../../../models/analitycs'
 import closerLogo from '../../../assets/img/logo/closer.svg'
 import { useNavigate, useLocation } from 'react-router-dom'
-import betaLogo from '../../../assets/img/logo/beta.svg'
 import { ROUTES } from '../../../models/router/IRoute'
 import beLogo from '../../../assets/img/logo/be.svg'
 import React, { useEffect, useState } from 'react'
@@ -59,7 +58,6 @@ const HeaderLogo: React.FC<Props> = ({ pageName, isMob = false }) => {
          <img src={beLogo} alt="be-logo" />
          <img src={greaterLogo} alt="greater-logo" />
          <img src={closerLogo} alt="closer-logo" />
-         {/*<img src={betaLogo} alt="beta-logo" />*/}
       </HeaderLogoContainer>
    )
 }
