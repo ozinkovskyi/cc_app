@@ -7,13 +7,14 @@ import {
 import { getConversationsOptions } from '../../../../../store/slices/conversationSlice'
 import { useAppDispatch, useAppSelector } from '../../../../../hooks'
 import { IGlobalState } from '../../../../../models/storeModels'
-import React, { useCallback, useEffect, useRef } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { FormInput } from '../../../../common/FormInput'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Typography } from '@mui/material'
 import * as Yup from 'yup'
+import { ERR_MESSAGES } from '../../../../../constants'
 
 interface Props {
    callback: React.Dispatch<React.SetStateAction<number>>
@@ -35,6 +36,7 @@ const validationSchema = Yup.object().shape({
 const Step1: React.FC<Props> = ({ callback, setError }: Props) => {
    const userLanguage = localStorage.getItem('i18nextLng')
    const inputRef = useRef<HTMLInputElement>(null)
+   const [isViolatedErr, setIsViolatedErr] = useState<boolean>(false)
    const { t } = useTranslation()
    const {
       control,
@@ -60,7 +62,11 @@ const Step1: React.FC<Props> = ({ callback, setError }: Props) => {
          if (data.name) {
             dispatch(getConversationsOptions({ ...data, userLanguage }))
                .then((res: any) => {
-                  res?.error && setError(res.payload)
+                  if (res.payload === ERR_MESSAGES.VIOLATED_ERROR){
+                     setError('This content may violate our terms of use or usage policies. Please, try again with different content.')
+                  } else {
+                     res?.error && setError(res.payload)
+                  }
                   callback(2)
                })
                .finally(() => {

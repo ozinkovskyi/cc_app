@@ -77,3 +77,7 @@ export const LOGIN_TYPES = {
    APPLE_ID: 'APPLE_ID' as string,
    BY_MAIL: 'BY_MAIL' as string,
 }
+
+export const ERR_MESSAGES = {
+   VIOLATED_ERROR: 'Violated error',
+}

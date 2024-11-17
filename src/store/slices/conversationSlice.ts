@@ -22,6 +22,7 @@ import {
    PayloadAction,
 } from '@reduxjs/toolkit'
 import { IGlobalState } from '../../models/storeModels'
+import { ERR_MESSAGES } from '../../constants'
 
 const initInterlocutor = {
    name: '',
@@ -70,6 +71,9 @@ export const getConversationsOptions = createAsyncThunk(
          const response = await getInterlocutorsOptions(interlocutor)
          return response.data
       } catch (e: any) {
+         if (e.response?.data?.message === ERR_MESSAGES.VIOLATED_ERROR) {
+            return rejectWithValue(ERR_MESSAGES.VIOLATED_ERROR)
+         }
          if (e.status === 400) {
             return rejectWithValue(e.data.message)
          }
