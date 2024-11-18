@@ -582,6 +582,104 @@ const Terms = () => {
                Closer will provide to you at the time of such use or purchase.
             </p>
 
+            <h2>Objectionable Content Policy</h2>
+
+            <h3>Compliance with Safety Standards</h3>
+            <p>
+               Our application is committed to maintaining a safe, respectful,
+               and inclusive environment for all users. To ensure compliance
+               with Apple&apos;s{' '}
+               <a
+                  href="https://developer.apple.com/app-store/review/guidelines/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+               >
+                  App Store Review Guidelines
+               </a>
+               , particularly Section 1.1.0 - Safety: Objectionable Content, we
+               strictly prohibit any content or behavior that is harmful,
+               offensive, or inappropriate.
+            </p>
+
+            <h3>Prohibited Content</h3>
+            <p>
+               Users must not create, upload, share, or engage with any content
+               that includes, but is not limited to:
+            </p>
+            <ul>
+               <li>
+                  <strong>Hate Speech or Discrimination:</strong> Content
+                  promoting violence or hatred against individuals or groups
+                  based on race, ethnicity, religion, gender, sexual
+                  orientation, disability, or other characteristics.
+               </li>
+               <li>
+                  <strong>Harassment or Bullying:</strong> Threatening, abusive,
+                  or malicious behavior intended to intimidate or harm others.
+               </li>
+               <li>
+                  <strong>Explicit or Sexual Content:</strong> Pornography or
+                  sexually explicit material, including nudity and depictions of
+                  sexual acts.
+               </li>
+               <li>
+                  <strong>Illegal Activities:</strong> Content promoting or
+                  facilitating illegal activities, including drug use, human
+                  trafficking, or terrorism.
+               </li>
+               <li>
+                  <strong>Graphic Violence:</strong> Depictions of gratuitous
+                  violence, abuse, or self-harm.
+               </li>
+               <li>
+                  <strong>Misinformation:</strong> False or misleading content
+                  intended to deceive or cause harm.
+               </li>
+               <li>
+                  <strong>Malware or Spam:</strong> Content designed to harm
+                  devices, steal data, or disrupt functionality.
+               </li>
+            </ul>
+
+            <h3>User Responsibility</h3>
+            <p>
+               Users are responsible for ensuring that any content they upload
+               or share complies with these guidelines. Content that violates
+               this policy will be removed, and accounts associated with such
+               content may be suspended or terminated without notice.
+            </p>
+
+            <h3>Reporting Mechanism</h3>
+            <p>
+               We encourage users to report any content or behavior they believe
+               violates these guidelines. Reports can be made through the in-app
+               reporting system or by contacting us at{' '}
+               <a href="mailto:support@becloser.me">support@becloser.me</a>. Our
+               team will review and address reported issues promptly.
+            </p>
+
+            <h3>Enforcement Actions</h3>
+            <p>Violation of this policy may result in:</p>
+            <ul>
+               <li>Content removal</li>
+               <li>Temporary or permanent account suspension</li>
+               <li>Notification to relevant authorities if required by law</li>
+            </ul>
+
+            <h3>Updates to the Policy</h3>
+            <p>
+               We reserve the right to update this Objectionable Content Policy
+               at any time to ensure compliance with legal requirements and
+               industry standards. Users will be notified of significant changes
+               through the app or via email.
+            </p>
+
+            <p>
+               By using our application, you agree to adhere to this policy.
+               Violations may lead to loss of access to the platform and other
+               appropriate measures as deemed necessary.
+            </p>
+
             <h2>Updates to Our Terms</h2>
 
             <p>
