@@ -7,6 +7,7 @@ export const BentoBlockWrapper = styled(Box)`
    box-sizing: border-box;
    display: flex;
    flex-direction: column;
+   z-index: 2;
 `
 
 export const BentoBlockContainer = styled(Box)`

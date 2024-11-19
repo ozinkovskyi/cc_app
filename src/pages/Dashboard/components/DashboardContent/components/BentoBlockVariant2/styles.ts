@@ -1,3 +1,4 @@
+import bg_line from '../../../../../../assets/img/bg_line.png'
 import { device } from '../../../../../../theme'
 import { styled } from '@mui/system'
 import { Box } from '@mui/material'
@@ -7,9 +8,12 @@ export const BentoBlockWrapper = styled(Box)`
    box-sizing: border-box;
    display: flex;
    flex-direction: column;
+   z-index: 2;
 `
 
 export const BentoBlockContainer = styled(Box)`
+   position: relative;
+
    box-sizing: border-box;
    padding: 24px;
    display: flex;
@@ -79,9 +83,28 @@ export const BentoBlockFirstRow = styled(Box)`
    height: 360px;
    gap: 30px;
 
+   & > :nth-of-type(1) {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+   }
+   & > :nth-of-type(2) {
+      flex: 0 0 25%;
+   }
+   & > :nth-of-type(2) {
+      flex: 0 0 25%;
+   }
    @media (max-width: 700px) {
       height: 880px;
       flex-direction: column;
+   }
+   @media (max-width: 1260px) {
+      & > :nth-of-type(1) {
+         h1 {
+            font-size: 24px;
+            margin: 0 0 16px 0;
+         }
+      }
    }
 `
 
@@ -134,5 +157,70 @@ export const BentoBlockSecondRow = styled(Box)`
       & > :nth-of-type(2) {
          flex: 6.6 1 0;
       }
+   }
+`
+
+export const SpecialBentoBlockContainer = styled(Box)`
+   font-feature-settings: 'liga' off, 'clig' off;
+   font-family: Manrope, sans-serif;
+   font-size: clamp(24px, 5vw, 60px); /* Адаптивный шрифт */
+   font-style: normal;
+   font-weight: 700;
+   line-height: 120%;
+   letter-spacing: -1.2px;
+   background: linear-gradient(
+      98deg,
+      #fff 1.27%,
+      #d5daee 42.68%,
+      #9fa7c7 69.79%,
+      #7b86ae 133.05%
+   );
+   background-clip: text;
+   -webkit-background-clip: text;
+   -webkit-text-fill-color: transparent;
+`
+
+export const BentoTagContainer = styled(Box)`
+   display: flex;
+   flex-direction: column;
+   overflow: hidden;
+   box-sizing: border-box;
+   width: calc(100% + 26px);
+   position: absolute;
+   top: 26px;
+   left: -26px;
+`
+
+export const BentoTag = styled(Box)<{ hasOpacity: boolean }>`
+   display: inline-flex;
+   contain: ${({ theme }) => theme.palette.white.secondary};
+   width: 100%;
+   padding: 0 16px;
+   justify-content: center;
+   align-items: center;
+   gap: 16px;
+   border-radius: 16px;
+   border: 1px solid #6f7aa5;
+   opacity: ${(props) => (props.hasOpacity ? 0.5 : 1)};
+   height: 37px;
+   white-space: nowrap;
+   text-overflow: ellipsis;
+`
+
+export const BentoImgContainer = styled(Box)`
+   width: 100%;
+
+   &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url(${bg_line});
+      background-size: 100%;
+      background-repeat: no-repeat;
+      width: 100%;
+      z-index: -1;
    }
 `

@@ -68,6 +68,7 @@ export const HeroContentSubTitle = styled(Typography)`
 `
 
 export const HeroSubtitleBtn = styled(Box)`
+   z-index: 10;
    display: flex;
    box-sizing: border-box;
    cursor: default;

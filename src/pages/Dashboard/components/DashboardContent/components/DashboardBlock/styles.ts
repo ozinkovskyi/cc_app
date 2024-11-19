@@ -18,6 +18,7 @@ export const DashboardBlockTitle = styled(Typography)`
    line-height: 120%; /* 81.6px */
    letter-spacing: -1.36px;
    margin: 0 0 24px 0;
+   z-index: 2;
 
    @media ${device.md.max} {
       font-size: 46px;
@@ -31,6 +32,8 @@ export const DashboardBlockSubTitleWrapper = styled(Box)`
    justify-content: center;
    align-items: center;
    padding: 0 200px;
+   z-index: 2;
+
    @media ${device.lg.max} {
       padding: 0 100px;
    }

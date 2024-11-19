@@ -7,6 +7,7 @@ export const HeroLinkWrapper = styled(Box)`
    display: flex;
    flex-direction: column;
    align-items: center;
+   z-index: 10;
 `
 
 export const HeroLinkTitle = styled(Typography)`

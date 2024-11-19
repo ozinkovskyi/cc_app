@@ -11,6 +11,7 @@ export const HeroScrollContainer = styled(Box)`
    display: flex;
    align-items: center;
    gap: 16px;
+   z-index: 10;
 `
 
 export const HeroScrollLabel = styled(Typography)`

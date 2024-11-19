@@ -33,6 +33,7 @@ export const ButtonWrapper = styled(Box)`
    align-items: center;
    justify-content: center;
    margin: 40px 0 100px 0;
+   z-index: 10;
 
    @media ${device.md.max} {
       margin: 40px 0 80px 0;

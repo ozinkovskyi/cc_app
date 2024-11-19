@@ -34,7 +34,7 @@ const DemoBtn = () => {
             {loading ? (
                <CircularProgress size={24} />
             ) : (
-               <Typography variant="body1">Start Free Trial</Typography>
+               <Typography variant="body1">Start Free Demo</Typography>
             )}
          </DemoBtnContainer>
       </DemoBtnWrapper>
