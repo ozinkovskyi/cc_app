@@ -1,3 +1,4 @@
+import bg_3 from '../../assets/img/bg_3.png'
 import { device } from '../../theme'
 import { styled } from '@mui/system'
 import { Box } from '@mui/material'
@@ -12,6 +13,12 @@ export const ForgotPassWrapper = styled(Box)`
    gap: 16px;
    width: 100%;
    padding: 24px 122px 40px 122px;
+   background-image: url(${bg_3});
+   background-size: contain;
+   background-repeat: no-repeat;
+   @media (max-width: 900px) {
+      background-size: cover;
+   }
 
    @media ${device.md.max} {
       padding: 20px 40px;

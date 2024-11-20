@@ -29,7 +29,7 @@ export const SignUpBtn = styled(Button)`
 
    &:disabled {
       color: ${({ theme }) => theme.palette.grey[500]};
-      background-color: transparent;
+      background-color: ${({ theme }) => theme.palette.black.primary};
       border: 1px solid ${({ theme }) => theme.palette.white.secondary};
       cursor: not-allowed;
    }

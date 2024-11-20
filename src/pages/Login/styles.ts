@@ -1,6 +1,7 @@
 import { ReactComponent as Google } from '../../assets/img/google.svg'
 import { SignUpBtn } from '../../components/common/Buttons'
 import { PrivacyPolicyContainer } from '../SignUp/styles'
+import bg_3 from '../../assets/img/bg_3.png'
 import { device } from '../../theme'
 import { styled } from '@mui/system'
 import { Box } from '@mui/material'
@@ -23,6 +24,12 @@ export const LoginFormWrapper = styled(Box)`
    }
    @media (max-width: 600px) {
       padding: 20px;
+   }
+   background-image: url(${bg_3});
+   background-size: contain;
+   background-repeat: no-repeat;
+   @media (max-width: 900px) {
+      background-size: cover;
    }
 `
 export const LoginFormHeader = styled(Box)`

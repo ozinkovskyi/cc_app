@@ -1,3 +1,4 @@
+import bg_3 from '../../../../assets/img/bg_3.png'
 import { styled } from '@mui/system'
 import { Box } from '@mui/material'
 

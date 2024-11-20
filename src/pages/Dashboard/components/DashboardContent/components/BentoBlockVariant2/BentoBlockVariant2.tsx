@@ -184,6 +184,7 @@ const BentoBlockVariant2 = () => {
                            style={{
                               marginRight: `${Math.max(68 - index * 26, 0)}px`,
                               opacity: index % 2 === 0 ? '0.5' : '1',
+                              marginLeft: index % 2 === 0 ? '0' : '20px',
                            }}
                            content={message.content}
                            date={message.date}
