@@ -4,12 +4,14 @@ import {
    BentoBlockSecondRow,
    BentoBlockWrapper,
    BentoImgContainer,
+   BentoMsgContainer,
    BentoSubBlockContainer,
    BentoTag,
    BentoTagContainer,
    SpecialBentoBlockContainer,
 } from './styles'
 import { Typography } from '@mui/material'
+import BentoMsg from '../common/BentoMsg'
 import React from 'react'
 
 const BentoBlockVariant2 = () => {
@@ -65,6 +67,43 @@ const BentoBlockVariant2 = () => {
       ],
    ]
 
+   const messages1 = [
+      {
+         content:
+            'I have dedicated my life to creating new\n' +
+            'technologies, exploring the power of electricity, and\n' +
+            'solving the mysteries of the universe.',
+         date: '9:42',
+      },
+      {
+         content: 'Why did you decide to become an inventor?',
+         date: '10:34',
+      },
+      {
+         content:
+            'From a young age, I was fascinated by technology, mechanisms, and electricity.',
+         date: '10:34',
+      },
+   ]
+
+   const messages2 = [
+      {
+         content:
+            '"Education is the most powerful weapon which you can use to change the world"',
+         date: 'Nelson Mandela',
+      },
+      {
+         content:
+            '"One of the greatest discoveries a man makes, one of his great surprises, is to find he can do what he was afraid he couldn\'t do."',
+         date: 'Henry Ford',
+      },
+      {
+         content:
+            '"All grown-ups were once children, but only a few of them remember it"',
+         date: 'Antoine de Saint-Exupéry',
+      },
+   ]
+
    return (
       <BentoBlockWrapper>
          <BentoBlockFirstRow>
@@ -115,6 +154,19 @@ const BentoBlockVariant2 = () => {
             </BentoBlockContainer>
             <BentoSubBlockContainer>
                <BentoBlockContainer>
+                  <BentoMsgContainer>
+                     {messages1.map((message, index) => (
+                        <BentoMsg
+                           key={index}
+                           style={
+                              index % 2 === 0 ? { marginRight: '40px' } : {}
+                           }
+                           content={message.content}
+                           date={message.date}
+                        />
+                     ))}
+                  </BentoMsgContainer>
+
                   <Typography variant={'h1'}>
                      Conversations that Interest
                   </Typography>
@@ -125,6 +177,19 @@ const BentoBlockVariant2 = () => {
                   </Typography>
                </BentoBlockContainer>
                <BentoBlockContainer>
+                  <BentoMsgContainer>
+                     {messages2.map((message, index) => (
+                        <BentoMsg
+                           key={index}
+                           style={{
+                              marginRight: `${Math.max(68 - index * 26, 0)}px`,
+                              opacity: index % 2 === 0 ? '0.5' : '1',
+                           }}
+                           content={message.content}
+                           date={message.date}
+                        />
+                     ))}
+                  </BentoMsgContainer>
                   <Typography variant={'h1'}>Important Quotes </Typography>
                   <Typography variant={'h3'}>
                      Save valuable messages in Favorites during your

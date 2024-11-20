@@ -54,7 +54,7 @@ export const BentoBlockContainer = styled(Box)`
    h1 {
       font-size: 40px;
       font-weight: 800;
-      margin: 0 0 32px 0;
+      margin: 0 0 8px 0;
    }
 
    h3 {
@@ -132,7 +132,6 @@ export const BentoBlockSecondRow = styled(Box)`
    box-sizing: border-box;
    margin: 30px 0 0 0;
    display: flex;
-   height: 750px;
    gap: 30px;
 
    & > :first-of-type {
@@ -147,8 +146,6 @@ export const BentoBlockSecondRow = styled(Box)`
    }
 
    @media (max-width: 700px) {
-      height: 1320px;
-
       flex-direction: column;
       & > :first-of-type {
          flex: 3.3 1 0;
@@ -223,4 +220,13 @@ export const BentoImgContainer = styled(Box)`
       width: 100%;
       z-index: -1;
    }
+`
+
+export const BentoMsgContainer = styled(Box)`
+   display: flex;
+   flex-direction: column;
+   width: 100%;
+   gap: 12px;
+   align-items: flex-end;
+   margin: 0 0 24px 0;
 `
