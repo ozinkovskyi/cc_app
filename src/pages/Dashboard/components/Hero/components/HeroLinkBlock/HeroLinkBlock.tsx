@@ -15,7 +15,10 @@ import React from 'react'
 const HeroLinkBlock = () => {
    const handleIOSClick = () => {
       AnalyticsService.track(InteractionEvents.IOS_BTN_CLICKED, {})
-      window.open('https://testflight.apple.com/join/59zsAWTf', '_blank')
+      window.open(
+         'https://apps.apple.com/us/app/be-closer/id6557075843?l=en-GB',
+         '_blank'
+      )
    }
    const handleAndroidClick = () => {
       AnalyticsService.track(InteractionEvents.ANDROID_BTN_CLICKED, {})
