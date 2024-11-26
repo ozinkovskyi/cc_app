@@ -24,7 +24,16 @@ const DashboardFooter = () => {
       },
       {
          title: 'Downloads',
-         list: [{ label: 'IOS', onClick: () => null }],
+         list: [
+            {
+               label: 'IOS',
+               onClick: () =>
+                  window.open(
+                     'https://apps.apple.com/us/app/be-closer/id6557075843?l=en-GB',
+                     '_blank'
+                  ),
+            },
+         ],
       },
       {
          title: 'Copyright © 2024 by Be Closer \n' + 'All rights reserved.',
